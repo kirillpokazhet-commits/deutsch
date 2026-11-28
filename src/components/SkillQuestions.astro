@@ -1,0 +1,13 @@
+---
+interface Props { id: string; questions: string[][]; }
+const { id, questions } = Astro.props;
+---
+<ol class="skill-questions">
+  {questions.map(([question, answer], index) => (
+    <li>
+      <label for={id + '-' + index}>{question}</label>
+      <textarea id={id + '-' + index} rows="2" maxlength="1000" data-skill-input placeholder="Ваш ответ"></textarea>
+      <details class="model"><summary>Сверить ответ</summary><p lang="de">{answer}</p></details>
+    </li>
+  ))}
+</ol>

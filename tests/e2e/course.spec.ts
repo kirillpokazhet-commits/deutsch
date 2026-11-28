@@ -7,7 +7,7 @@ const exercises = JSON.parse(readFileSync(new URL('../../src/data/exercises.json
 test('маршрут, исправление ошибки и восстановление позиции', async ({ page, request }, testInfo) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Немецкий с нуля.' })).toBeVisible();
-  await expect(page.locator('[data-course-lesson]')).toHaveCount(8);
+  await expect(page.locator('[data-course-lesson]')).toHaveCount(50);
   await page.screenshot({ path: 'test-results/course-' + testInfo.project.name + '.png' });
   await page.getByRole('link', { name: 'Начать урок 1' }).click();
   await expect(page.getByRole('heading', { name: 'Числительные.' })).toBeVisible();
@@ -99,4 +99,45 @@ test('немецкие символы и перенос прогресса', asy
   } finally {
     await context.close();
   }
+});
+
+test('границы пяти блоков, независимые контрольные и практика C1', async ({ page, request }) => {
+  const boundaries = [
+    [8, 'Белый тест.'], [18, 'Жёлтый тест.'], [25, 'Оранжевый тест.'],
+    [35, 'Зелёный тест.'], [50, 'Чёрный тест.'],
+  ] as const;
+  for (const [lesson, title] of boundaries) {
+    await page.goto('./lessons/' + lesson + '/');
+    await page.getByRole('link', { name: /К белому тесту|К контрольной/ }).click();
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  }
+  const answer = page.locator('[data-answer]');
+  await answer.fill('schwarzer Entwurf');
+  await page.goto('./test/yellow/');
+  await expect(answer).toHaveValue('');
+  await answer.fill('gelber Entwurf');
+  await page.goto('./test/black/');
+  await expect(answer).toHaveValue('schwarzer Entwurf');
+  await page.goto('./test/yellow/');
+  await expect(answer).toHaveValue('gelber Entwurf');
+
+  await page.goto('./skills/final-c1/');
+  await expect(page.getByRole('heading', { name: 'Итоговая практика C1.' })).toBeVisible();
+  const audioSource = await page.locator('#listening audio').getAttribute('src');
+  const audioFile = await request.get(audioSource!, { headers: { Range: 'bytes=0-127' } });
+  expect([200, 206]).toContain(audioFile.status());
+  expect(audioFile.headers()['content-type']).toMatch(/audio/);
+  await page.evaluate(async () => {
+    const player = document.querySelector<HTMLAudioElement>('#listening audio')!;
+    player.muted = true;
+    await player.play();
+    player.pause();
+  });
+  await page.locator('#writing-answer').fill('Die Stadt sollte den Zugang zum Angebot verbessern.');
+  await page.getByRole('checkbox', { name: 'Текст написан и проверен по критериям' }).check();
+  await page.reload();
+  await expect(page.locator('#writing-answer')).toHaveValue('Die Stadt sollte den Zugang zum Angebot verbessern.');
+  await expect(page.locator('[data-skill-count]')).toHaveText('1 / 4');
+  await page.getByRole('link', { name: 'Все модули навыков' }).click();
+  await expect(page.getByRole('link', { name: /Итоговая практика C1.*1 \/ 4 навыков/ })).toBeVisible();
 });

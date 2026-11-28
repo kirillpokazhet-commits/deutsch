@@ -1,6 +1,6 @@
 import type { Group, Task } from './course';
 import { matchesAnswer } from './answers';
-import { loadProgress, reviewIds, saveProgress, type Mark, type Progress } from './progress';
+import { loadProgress, reviewIds, saveProgress, setTestDraft, testDraft, type Mark, type Progress } from './progress';
 
 type Mode = 'lesson' | 'test' | 'review';
 
@@ -13,6 +13,7 @@ export function startTrainer(root: HTMLElement) {
   const review = mode === 'review';
   const items = listed.flatMap(group => group.items);
   const groupByItem = new Map(listed.flatMap(group => group.items.map(task => [task.id, group.id] as const)));
+  const groupTitle = new Map(listed.map(group => [group.id, group.title] as const));
   const textarea = get<HTMLTextAreaElement>('answer');
   const selector = get<HTMLSelectElement>('group');
   const button = (name: string) => get<HTMLButtonElement>(name);
@@ -57,7 +58,7 @@ export function startTrainer(root: HTMLElement) {
   }
 
   function testSummary(state: Progress) {
-    const { answers, submitted } = state.test.value;
+    const { answers, submitted } = testDraft(state, route).value;
     const answered = items.filter(task => answers[task.id]?.trim()).length;
     const accepted = items.filter(task => state.attempts[task.id]?.value.mark === 'accepted').length;
     const repeated = items.filter(task => state.attempts[task.id]?.value.mark === 'review').length;
@@ -72,7 +73,8 @@ export function startTrainer(root: HTMLElement) {
   function render() {
     const task = queue[index];
     const state = loadProgress();
-    const submitted = test && state.test.value.submitted;
+    const draft = testDraft(state, route).value;
+    const submitted = test && draft.submitted;
     get('empty').hidden = Boolean(task);
     get('trainer-content').hidden = !task;
     get('total').textContent = review ? 'В очереди: ' + queue.length : queue.length + ' заданий';
@@ -87,12 +89,15 @@ export function startTrainer(root: HTMLElement) {
     button('forward').hidden = index === queue.length - 1 && !review;
 
     get('instruction').textContent = task.mode === 'spoken' ? 'ПРОИЗНЕСИТЕ ВСЛУХ'
-      : task.mode === 'exact' ? 'НАПИШИТЕ ПО-НЕМЕЦКИ' : 'ПЕРЕВЕДИТЕ НА НЕМЕЦКИЙ';
+      : task.mode === 'exact' ? 'НАПИШИТЕ ПО-НЕМЕЦКИ'
+      : task.mode === 'rewrite' ? 'ПРЕОБРАЗУЙТЕ ПО УСЛОВИЮ' : 'ПЕРЕВЕДИТЕ НА НЕМЕЦКИЙ';
+    get('task-context').hidden = !review;
+    if (review) get('task-context').textContent = groupTitle.get(groupByItem.get(task.id)!) ?? '';
     get('prompt').textContent = task.prompt;
     textarea.hidden = task.mode === 'spoken';
     textarea.required = task.mode !== 'spoken' && !test;
     textarea.readOnly = submitted;
-    textarea.value = test ? state.test.value.answers[task.id] ?? '' : review ? '' : state.attempts[task.id]?.value.answer ?? '';
+    textarea.value = test ? draft.answers[task.id] ?? '' : review ? '' : state.attempts[task.id]?.value.answer ?? '';
     get('keys').hidden = textarea.hidden || submitted;
     button('check').hidden = test;
     button('check').textContent = task.mode === 'spoken' ? 'Сверить произношение' : 'Проверить';
@@ -158,10 +163,11 @@ export function startTrainer(root: HTMLElement) {
       feedbackVisible = false;
       get('feedback').hidden = true;
     }
-    if (!test || loadProgress().test.value.submitted) return;
+    if (!test || testDraft(loadProgress(), route).value.submitted) return;
     update(state => {
-      state.test.value.answers[queue[index].id] = textarea.value;
-      state.test.at = Date.now();
+      const draft = testDraft(state, route).value;
+      draft.answers[queue[index].id] = textarea.value;
+      setTestDraft(state, route, draft);
     });
     testSummary(loadProgress());
   });
@@ -185,26 +191,27 @@ export function startTrainer(root: HTMLElement) {
 
   button('submit-test').addEventListener('click', () => {
     const state = loadProgress();
-    const answered = items.filter(task => state.test.value.answers[task.id]?.trim()).length;
-    if (!answered || state.test.value.submitted) return;
+    const current = testDraft(state, route).value;
+    const answered = items.filter(task => current.answers[task.id]?.trim()).length;
+    if (!answered || current.submitted) return;
     if (answered < items.length && !window.confirm('Заполнено ' + answered + ' из ' + items.length + '. Завершить попытку?')) return;
     update(progress => {
+      const draft = testDraft(progress, route).value;
       for (const task of items) {
-        const answer = progress.test.value.answers[task.id] ?? '';
+        const answer = draft.answers[task.id] ?? '';
         const mark = matchesAnswer(answer, task.answers) ? 'accepted' : answer.trim() ? 'compare' : 'review';
         const at = Date.now();
         progress.attempts[task.id] = { at, value: { answer, mark } };
         if (mark !== 'compare') progress.review[task.id] = { at, value: mark === 'review' };
       }
-      progress.test.value.submitted = true;
-      progress.test.at = Date.now();
+      setTestDraft(progress, route, { ...draft, submitted: true });
     });
     move(0);
   });
 
   button('restart-test').addEventListener('click', () => {
     if (!window.confirm('Начать новую попытку? Ответы в бланке будут очищены.')) return;
-    update(state => { state.test = { at: Date.now(), value: { answers: {}, submitted: false } }; });
+    update(state => setTestDraft(state, route, { answers: {}, submitted: false }));
     move(0);
   });
 

@@ -1,15 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Trainer from '../../components/Trainer.astro';
-import { exercises } from '../../lib/course';
-import { coursePath } from '../../lib/paths';
+import Checkpoint from '../../components/Checkpoint.astro';
+import { blocks } from '../../lib/blocks';
 ---
 <Layout title="Белый тест" active="test">
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Проверка</span></div>
-  <header class="lesson-hero test-hero">
-    <div><p class="eyebrow">ПОСЛЕ УРОКА 8</p><h1>Белый тест<span>.</span></h1><p>60 заданий на грамматику первого блока. Ответы откроются после завершения попытки. Можно остановиться и продолжить позже.</p></div>
-    <span class="lesson-hero-note" aria-hidden="true">✓</span>
-  </header>
-  <Trainer groups={exercises.white} route="white" mode="test" />
-  <p class="source-link"><a class="quiet-link" href={coursePath('media/pdf/white-test.pdf')} target="_blank" rel="noopener">Открыть исходный PDF с условиями ↗</a></p>
+  <Checkpoint block={blocks[0]} />
 </Layout>

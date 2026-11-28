@@ -1,12 +1,14 @@
 import { z } from 'astro:content';
 import records from '../data/exercises.json';
+import expanded from '../data/expanded-exercises.json';
 import { audioTitles } from '../data/audio';
 import { coursePath } from './paths';
+import { blocks, lessonCount } from './blocks';
 
 const taskSchema = z.object({
   id: z.string().min(1),
   prompt: z.string().min(1),
-  mode: z.enum(['exact', 'translate', 'spoken']),
+  mode: z.enum(['exact', 'translate', 'rewrite', 'spoken']),
   answers: z.array(z.string().min(1)).min(1),
 });
 const groupSchema = z.object({
@@ -15,7 +17,7 @@ const groupSchema = z.object({
   items: z.array(taskSchema).min(1),
 });
 const courseSchema = z.record(z.string(), z.array(groupSchema).min(1));
-export const exercises = courseSchema.parse(records);
+export const exercises = courseSchema.parse({ ...records, ...expanded });
 export type Task = z.infer<typeof taskSchema>;
 export type Group = z.infer<typeof groupSchema>;
 
@@ -29,7 +31,10 @@ export function getAudio(lesson: number) {
   });
 }
 
-const routeIds = ['1', '2', '3', '4', '5', '6', '7', '8', 'white'];
+const routeIds = [
+  ...Array.from({ length: lessonCount }, (_, index) => String(index + 1)),
+  ...blocks.map(block => block.test),
+];
 const ids = new Set<string>();
 for (const routeId of routeIds) {
   const groups = exercises[routeId];

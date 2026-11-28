@@ -13,7 +13,11 @@ export type Progress = {
   attempts: Record<string, Timed<Attempt>>;
   review: Record<string, Timed<boolean>>;
   test: Timed<Draft>;
+  tests?: Record<string, Timed<Draft>>;
+  skills?: Record<string, Timed<SkillWork>>;
 };
+
+export type SkillWork = { text: Record<string, string>; checks: Record<string, boolean> };
 
 const key = 'deutschkurs.progress.v1';
 const empty = (): Progress => ({
@@ -46,6 +50,10 @@ function validDraft(value: unknown): value is Draft {
   return object(value) && flag(value.submitted) && record(value.answers, word);
 }
 
+function validSkill(value: unknown): value is SkillWork {
+  return object(value) && record(value.text, word) && record(value.checks, flag);
+}
+
 export function readProgress(raw: string): Progress | undefined {
   try {
     const p: unknown = JSON.parse(raw);
@@ -53,6 +61,8 @@ export function readProgress(raw: string): Progress | undefined {
     if (!p.completedLessons.every(n => Number.isInteger(n) && n > 0)) return;
     if (!record(p.cursors, timed(word)) || !record(p.attempts, timed(validAttempt)) || !record(p.review, timed(flag))) return;
     if (!timed(validDraft)(p.test)) return;
+    if (p.tests !== undefined && !record(p.tests, timed(validDraft))) return;
+    if (p.skills !== undefined && !record(p.skills, timed(validSkill))) return;
     const location = p.lastLocation;
     if (location !== undefined && (!object(location) || !word(location.route) || !identifier(location.route) ||
       (location.task !== undefined && (!word(location.task) || !identifier(location.task))))) return;
@@ -102,7 +112,29 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     attempts: merge(a.attempts, b.attempts),
     review: merge(a.review, b.review),
     test: a.test.at >= b.test.at ? a.test : b.test,
+    tests: a.tests || b.tests ? merge(a.tests ?? {}, b.tests ?? {}) : undefined,
+    skills: a.skills || b.skills ? merge(a.skills ?? {}, b.skills ?? {}) : undefined,
   };
+}
+
+export function testDraft(progress: Progress, route: string): Timed<Draft> {
+  return route === 'white' ? progress.test : progress.tests?.[route] ?? {
+    at: 0, value: { answers: {}, submitted: false },
+  };
+}
+
+export function setTestDraft(progress: Progress, route: string, draft: Draft) {
+  const record = { at: Date.now(), value: draft };
+  if (route === 'white') progress.test = record;
+  else (progress.tests ??= {})[route] = record;
+}
+
+export function skillWork(progress: Progress, id: string): SkillWork {
+  return progress.skills?.[id]?.value ?? { text: {}, checks: {} };
+}
+
+export function updateSkill(progress: Progress, id: string, work: SkillWork) {
+  (progress.skills ??= {})[id] = { at: Date.now(), value: work };
 }
 
 export function lessonState(progress: Progress, number: number) {

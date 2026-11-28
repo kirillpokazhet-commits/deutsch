@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { coursePath } from '../../lib/paths';
+import reference from '../../data/reference.json';
+---
+<Layout title="Справочник" active="skills">
+  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Справочник</span></div>
+  <header class="lesson-hero"><div><h1>Справочник<span>.</span></h1><p>Формы неправильных глаголов и четыре комплекта на управление.</p></div></header>
+  <section class="panel">
+    <h2>Неправильные глаголы</h2>
+    <ul class="resource-links">
+      <li><a class="quiet-link" href={coursePath('media/pdf/verbs-2.pdf')} target="_blank" rel="noopener">Основной список ↗</a></li>
+      <li><a class="quiet-link" href={coursePath('media/pdf/verbs-1.pdf')} target="_blank" rel="noopener">Расширенный список ↗</a></li>
+    </ul>
+  </section>
+  <section class="panel practice-panel">
+    <h2>Управление глаголов</h2>
+    {reference.map(section => <details class="model reference-set"><summary>Часть {section.id}</summary><div class="source-text">{section.practice}</div><details class="model"><summary>Открыть ключ</summary><div class="source-text">{section.key}</div></details></details>)}
+  </section>
+</Layout>

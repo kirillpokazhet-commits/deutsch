@@ -1,0 +1,362 @@
+[
+  {
+    "id": "meeting",
+    "title": "Знакомство на языковой встрече",
+    "level": "Начало обучения",
+    "advanced": false,
+    "goal": "Прочитайте объявление, послушайте приветствие и представьтесь.",
+    "readingTitle": "Sprachtreff am Freitag",
+    "reading": "Hallo! Ich heiße Mia und wohne in Basel. Ich spiele gern Gitarre. Mein Freund Leon spielt nicht Gitarre, aber er singt gern. Wir lernen Deutsch und treffen uns am Freitag im Café. Du kannst gern kommen. Hast du Zeit?",
+    "readingQuestions": [
+      [
+        "Где живёт Миа и где проходит встреча?",
+        "Mia wohnt in Basel. Der Treff ist im Café."
+      ],
+      [
+        "Что любит делать Леон?",
+        "Er singt gern."
+      ]
+    ],
+    "transcript": "Hallo, ich bin Leon. Wie heißt du? Mia und ich lernen zusammen Deutsch. Wir treffen uns am Freitag im Café. Ich bin um sechs da. Spielst du auch ein Instrument? Schreib mir bitte.",
+    "listeningQuestions": [
+      [
+        "Как зовут говорящего?",
+        "Leon."
+      ],
+      [
+        "К какому часу он будет на месте?",
+        "Um sechs Uhr."
+      ]
+    ],
+    "writing": "Напишите Лeону 3–4 предложения. Представьтесь, назовите город и скажите, свободны ли в пятницу.",
+    "writingModel": "Hallo Leon! Ich heiße Olga und wohne in Zürich. Ich spiele gern Klavier. Am Freitag habe ich Zeit. Bis dann!",
+    "speaking": "Представьтесь за 30–45 секунд. Затем задайте собеседнику два вопроса. Если тренируетесь самостоятельно, ответьте на них за воображаемого собеседника.",
+    "speakingModel": "Wie heißt du? Wo wohnst du? – Ich heiße Anna. Ich wohne in Bern.",
+    "criteria": [
+      "В сообщении есть имя, город и ответ на приглашение.",
+      "В вопросе правильно расположены вопросительное слово и глагол.",
+      "В устном ответе хотя бы один раз используются sein и обычный глагол."
+    ]
+  },
+  {
+    "id": "appointment",
+    "title": "Перенос встречи",
+    "level": "A1–A2",
+    "advanced": false,
+    "goal": "Понять дату и маршрут, перенести встречу и уточнить место.",
+    "readingTitle": "E-Mail von Anne",
+    "reading": "Hallo Jo, am Dienstag komme ich erst um halb sieben nach Hause. Können wir uns stattdessen am Donnerstag, dem zwölften März, um Viertel nach fünf treffen? Neben dem Bahnhof gibt es ein kleines Café. Der Eingang ist rechts neben der Apotheke. Ich bringe das Buch für deine Schwester mit. Wenn du den Termin nicht schaffst, schreib mir bitte. Anna",
+    "readingQuestions": [
+      [
+        "На какую дату и время предложено перенести встречу?",
+        "Auf Donnerstag, den 12. März, um 17:15 Uhr."
+      ],
+      [
+        "Где расположен вход и для кого книга?",
+        "Rechts neben der Apotheke. Das Buch ist für Jos Schwester."
+      ]
+    ],
+    "transcript": "Hallo Jo. Hier ist Anne. Am Donnerstag komme ich mit dem Bus. Ich bin um Viertel vor fünf am Bahnhof. Warte bitte nicht im Café, sondern vor der Apotheke. Von dort gehen wir zusammen zum Café. Bring die Tasche bitte mit. Bis Donnerstag!",
+    "listeningQuestions": [
+      [
+        "Во сколько Анна будет на вокзале?",
+        "Um Viertel vor fünf, also um 16:45 Uhr."
+      ],
+      [
+        "Где ей нужно встретить Джо?",
+        "Vor der Apotheke."
+      ]
+    ],
+    "writing": "Вы не успеваете к этому времени. Напишите короткий ответ, предложите новое время на четверг и уточните место встречи.",
+    "writingModel": "Hallo Anne, um Viertel vor fünf kann ich leider nicht. Können wir uns um halb sechs vor der Apotheke treffen? Die Tasche bringe ich mit. Viele Grüße, Jo",
+    "speaking": "Разыграйте телефонный разговор. Перенесите время, уточните, где ждать, затем объясните, как пройти от аптеки до кафе.",
+    "speakingModel": "Kann ich um halb sechs kommen? Warte bitte vor der Apotheke. Das Café ist gleich neben dem Bahnhof.",
+    "criteria": [
+      "Время и дата переданы без двусмысленности.",
+      "Использованы um для часа и am для дня.",
+      "Положение и направление различаются через Dativ и Akkusativ."
+    ]
+  },
+  {
+    "id": "routine",
+    "title": "Рабочий день и правила",
+    "level": "A2",
+    "advanced": false,
+    "goal": "Сравнить варианты по объявлению и выбрать подходящее место.",
+    "readingTitle": "Zwei Arbeitsräume, zwei Regeln",
+    "reading": "Im Stadtteilzentrum gibt es zwei Arbeitsräume. Der kleinere Raum öffnet schon um sieben Uhr und ist am Vormittag meistens ruhig. Dort darf man nur draußen telefonieren. Der größere Raum öffnet um neun, bietet aber einen Drucker und einen Tisch für Besprechungen. Wer sich für den großen Raum interessiert, meldet sich vorher an. Beide Räume sind kostenlos. Ab Juni soll der kleinere Raum länger geöffnet bleiben, wenn genug Leute kommen.",
+    "readingQuestions": [
+      [
+        "Что лучше для ранней спокойной работы? Назовите причину.",
+        "Der kleinere Raum, weil er schon um sieben öffnet und vormittags meistens ruhig ist."
+      ],
+      [
+        "Что нужно сделать перед посещением большого зала?",
+        "Man muss sich vorher anmelden."
+      ]
+    ],
+    "transcript": "Ich stehe normalerweise früh auf und arbeite zuerst allein. Heute treffe ich mich aber um zehn mit zwei Kollegen. Wir brauchen einen großen Tisch und wollen etwas ausdrucken. Danach rufe ich meine Schwester an. Zum Telefonieren gehe ich lieber kurz nach draußen. Morgen arbeite ich wieder im kleineren Raum, weil ich dort morgens besser lesen kann.",
+    "listeningQuestions": [
+      [
+        "Почему говорящий выберет большой зал сегодня?",
+        "Er trifft zwei Kollegen. Sie brauchen einen Tisch und einen Drucker."
+      ],
+      [
+        "Где он будет работать завтра и почему?",
+        "Im kleineren Raum, weil er dort morgens besser lesen kann."
+      ]
+    ],
+    "writing": "Выберите зал на завтра. В 60–80 словах объясните коллегам свой выбор и правила. Используйте man и одну сравнительную степень.",
+    "writingModel": "Ich schlage den größeren Raum vor. Dort können wir zusammen arbeiten, und es gibt einen Drucker. Der kleinere Raum ist früher geöffnet und ruhiger, aber unser Treffen beginnt erst um zehn. Man muss sich für den größeren Raum anmelden. Ich rufe heute an.",
+    "speaking": "Сравните два зала по времени и оборудованию. Собеседник хочет поработать и позвонить. Посоветуйте вариант и объясните правила.",
+    "speakingModel": "Wenn du vor neun kommen möchtest, nimm den kleineren Raum. Für Besprechungen ist der größere Raum besser. Telefonieren kannst du draußen.",
+    "criteria": [
+      "В сравнении есть два конкретных критерия.",
+      "Правила сформулированы через man или darf.",
+      "Решение обосновано, собеседник понимает, что делать дальше."
+    ]
+  },
+  {
+    "id": "journey",
+    "title": "Поездка, которая пошла не по плану",
+    "level": "A2–B1",
+    "advanced": false,
+    "goal": "Восстановить последовательность событий и рассказать о поездке.",
+    "readingTitle": "Ein Umweg nach Freiburg",
+    "reading": "Letzten Samstag wollte ich eine Freundin in Freiburg besuchen. Am Bahnhof stellte ich fest, dass mein Zug ausfiel. Der Ersatzbus fuhr erst eine Stunde später, also bin ich mit zwei anderen Fahrgästen bis zur nächsten Stadt gefahren. Dort mussten wir kurz warten. Als wir schließlich ankamen, hatte das Café schon geschlossen. Meine Freundin hat mir vorgeschlagen, stattdessen bei ihr zu kochen. Ich war zwar müde, aber am Ende bin ich froh gewesen, dass ich nicht nach Hause zurückgefahren bin.",
+    "readingQuestions": [
+      [
+        "Что заставило рассказчика изменить маршрут?",
+        "Sein Zug fiel aus, und der Ersatzbus fuhr erst eine Stunde später."
+      ],
+      [
+        "Почему путешествие всё же удалось?",
+        "Er konnte seine Freundin treffen. Statt ins Café zu gehen, kochten sie bei ihr."
+      ]
+    ],
+    "transcript": "Ich war schon auf dem Weg zum Café, als du mir geschrieben hast. Weil dein Zug ausgefallen war, bin ich aber noch einkaufen gegangen. Ich wusste nicht, ob der Bus pünktlich sein würde. Deshalb habe ich erst zu Hause alles vorbereitet, damit wir sofort essen konnten, als du angekommen bist. Beim nächsten Mal hole ich dich am Bahnhof ab.",
+    "listeningQuestions": [
+      [
+        "Что подруга сделала, получив сообщение?",
+        "Sie ging noch einkaufen und bereitete zu Hause das Essen vor."
+      ],
+      [
+        "О чём она не могла знать и что предложила на будущее?",
+        "Sie wusste nicht, ob der Bus pünktlich sein würde. Nächstes Mal will sie die Person am Bahnhof abholen."
+      ]
+    ],
+    "writing": "Расскажите в 100–130 словах о поездке с неожиданным событием. Используйте прошедшие формы и два разных союза причины или цели.",
+    "writingModel": "Als ich am Bahnhof ankam, war der Zug schon weg. Ich wollte trotzdem zu meiner Freundin fahren, weil wir seit Wochen verabredet waren. Ich rief sie an, damit sie nicht umsonst wartete. Schließlich nahm ich den nächsten Bus.",
+    "speaking": "За 90 секунд перескажите происшествие от лица подруги. Собеседник спрашивает, зачем она пошла за покупками и что теперь сделает иначе.",
+    "speakingModel": "Ich bin einkaufen gegangen, weil das Café dann schon geschlossen hatte. Nächstes Mal werde ich ihn am Bahnhof abholen, damit wir uns nicht verpassen.",
+    "criteria": [
+      "Последовательность событий понятна без дополнительных вопросов.",
+      "Названы причина, реакция и результат.",
+      "Использованы Perfekt или Präteritum и хотя бы одно придаточное."
+    ]
+  },
+  {
+    "id": "proposal",
+    "title": "Предложение для учебной группы",
+    "level": "B1–B2",
+    "advanced": false,
+    "goal": "Прочитать предложение, взвесить возражения и подготовить компромисс.",
+    "readingTitle": "Ein Raum für das Lernen nach Feierabend",
+    "reading": "Der Verein möchte einen Lernraum am Abend öffnen. Viele Mitglieder arbeiten tagsüber, sodass die bisherigen Termine für sie kaum erreichbar sind. Vorgeschlagen wurden zwei Abende pro Woche, die von Ehrenamtlichen betreut würden. An einem Abend könnte ein Tandemtreffen stattfinden, während am anderen Einzelarbeit möglich wäre. Der Vorstand weist darauf hin, dass die Kosten zuerst geprüft werden müssten. Einige Mitglieder befürchten außerdem, dass die zusätzlichen Aufgaben auf wenige Personen verteilt würden. Deshalb wurde eine Probephase von sechs Wochen angeregt. Danach soll entschieden werden, ob das Angebot dauerhaft eingeführt wird.",
+    "readingQuestions": [
+      [
+        "Какие две потребности покрывают разные вечера?",
+        "Ein Abend dient dem Austausch im Tandem, der andere dem selbstständigen Lernen."
+      ],
+      [
+        "Зачем предложен испытательный период?",
+        "Die Kosten und die Belastung für Ehrenamtliche sollen in der Praxis überprüft werden."
+      ]
+    ],
+    "transcript": "Ich halte den Vorschlag für sinnvoll, allerdings würde ich mit einem wöchentlichen Termin beginnen. Je verlässlicher die Betreuung ist, desto eher kommen die Leute regelmäßig. Wir könnten die Anmeldung so organisieren, dass man vorher weiß, wie groß die Gruppe wird. Der Vorstand habe noch keine Entscheidung getroffen, hieß es gestern. Falls sich drei Personen zur Betreuung melden, wäre ein Start im nächsten Monat möglich.",
+    "listeningQuestions": [
+      [
+        "В чём отличие предложения говорящего от плана правления?",
+        "Er würde mit einem statt zwei Terminen pro Woche anfangen."
+      ],
+      [
+        "При каком условии возможен запуск?",
+        "Wenn sich drei Personen zur Betreuung melden."
+      ]
+    ],
+    "writing": "Напишите правлению предложение на 130–170 слов. Сошлитесь на два источника, сформулируйте компромисс и условие запуска.",
+    "writingModel": "Der Vorschlag von zwei Abenden berücksichtigt unterschiedliche Bedürfnisse. Zugleich ist der Einwand berechtigt, dass die Betreuung verlässlich organisiert werden muss. Ich würde daher zunächst einen Termin pro Woche anbieten und nach sechs Wochen prüfen, ob sich ein zweiter Termin lohnt.",
+    "speaking": "Представьте компромисс за 2 минуты. В паре обсудите возражение «одного вечера недостаточно». Согласуйте, как измерить результат.",
+    "speakingModel": "Ein Abend ist zunächst realistischer. Wenn die Nachfrage größer ist als erwartet und sich mehr Freiwillige melden, könnten wir das Angebot erweitern.",
+    "criteria": [
+      "Переданы позиции обоих источников и собственное решение.",
+      "Условия или последствия ясно выражены.",
+      "На возражение дан ответ с конкретным критерием для пересмотра."
+    ]
+  },
+  {
+    "id": "mobility",
+    "title": "Городская мобильность",
+    "level": "B2",
+    "advanced": true,
+    "goal": "Выделить тезис и ограничения аргумента, сопоставить статью и интервью.",
+    "readingTitle": "Was eine autofreie Straße leisten kann",
+    "reading": "In einem Innenstadtviertel soll eine Straße an zwei Tagen pro Woche für den Durchgangsverkehr gesperrt werden. Befürworter erhoffen sich weniger Lärm und mehr Platz für Fußgänger. Dass eine Sperrung diesen Effekt vor Ort haben kann, dürfte kaum jemand bestreiten. Unklar ist jedoch, ob sich der Verkehr lediglich in die Nebenstraßen verlagert. Gerade ältere Menschen, die dort wohnen, hätten wenig davon, wenn die Belastung vor ihrer Haustür steigt.\n\nAuch der Handel ist sich uneinig. Während einige Geschäfte mit mehr Laufkundschaft rechnen, sorgen sich andere um Lieferzeiten und Kundschaft aus dem Umland. Eine Auswertung allein anhand der Besucherzahlen würde daher zu kurz greifen. Sinnvoll wäre es, die Zufriedenheit der Anwohner, den Verkehrsfluss und die Erreichbarkeit der Geschäfte getrennt zu erfassen. Die Stadt sollte vor Beginn festlegen, welche Ergebnisse eine Ausweitung rechtfertigen würden. Andernfalls lässt sich beinahe jedes Resultat im Nachhinein als Erfolg darstellen.",
+    "readingQuestions": [
+      [
+        "Какое возражение автор выдвигает против оценки только по посетителям?",
+        "Besucherzahlen erfassen weder Verlagerung des Verkehrs noch die Lage der Anwohner oder der Lieferbetriebe."
+      ],
+      [
+        "Welche Haltung nimmt der Autor ein? Nenne eine sprachliche Stelle als Beleg.",
+        "Er befürwortet einen überprüfbaren Versuch unter klaren Bedingungen. Formulierungen wie „Sinnvoll wäre es“ und „vor Beginn festlegen“ zeigen, dass es ihm um die Auswertung geht."
+      ]
+    ],
+    "transcript": "Aus Sicht unseres Geschäfts ist entscheidend, ob die Straße für Lieferungen erreichbar bleibt. Ich habe nichts gegen den Versuch. Im Gegenteil: Wenn die Menschen länger im Viertel bleiben, kann das gut für uns sein. Allerdings kommen unsere Lieferungen nicht immer zur gleichen Zeit. Ein starres Zeitfenster nützt einem kleinen Laden wenig, wenn der Spediteur im Stau steht. Wir haben vorgeschlagen, vorübergehend eine gemeinsame Lieferzone einzurichten. Ob die funktioniert, lässt sich nach einigen Wochen beurteilen. Bevor die Stadt aber über eine Verlängerung entscheidet, sollte sie auch mit den Läden sprechen, die keine eigene Logistikabteilung haben.",
+    "listeningQuestions": [
+      [
+        "Welches konkrete Problem beschreibt die Person?",
+        "Lieferungen können sich verspäten. Ein starres Lieferzeitfenster ist deshalb für kleine Geschäfte unpraktisch."
+      ],
+      [
+        "Welche Lösung schlägt sie vor und wie beurteilt sie den Versuch?",
+        "Sie ist grundsätzlich offen dafür und schlägt eine gemeinsame Lieferzone als vorübergehende Lösung vor."
+      ]
+    ],
+    "writing": "Verfassen Sie einen Forumsbeitrag (170–220 Wörter). Nennen Sie je ein Argument aus Artikel und Interview, begründen Sie Ihre Position und schlagen Sie einen messbaren Erfolgsindikator vor.",
+    "writingModel": "Eine zeitlich begrenzte Sperrung kann sinnvoll sein, wenn die Wohnstraßen entlastet werden. Die Interviewpartnerin macht jedoch deutlich, dass die Erreichbarkeit kleiner Läden von flexiblen Liefermöglichkeiten abhängt. Ich würde eine gemeinsame Lieferzone erproben und wöchentlich erfassen, wie viele Lieferungen ohne zusätzliche Wartezeit abgewickelt werden. Parallel sollte die Stadt den Verkehr in den Nebenstraßen messen.",
+    "speaking": "Bereiten Sie eine Empfehlung für den Stadtteilrat vor (2–3 Minuten). Reagieren Sie anschließend auf die Gegenfrage: „Weshalb soll die Stadt einen Versuch finanzieren, wenn die Wirkung unsicher ist?“",
+    "speakingModel": "Gerade weil die Wirkung unsicher ist, sollte die Maßnahme befristet sein. Verglichen werden können die durchschnittliche Verkehrsbelastung und die Lieferprobleme vor und während des Versuchs.",
+    "criteria": [
+      "Beide Quellen werden korrekt wiedergegeben.",
+      "Die eigene Position ist durch ein Beispiel oder ein messbares Kriterium begründet.",
+      "Ein Gegenargument wird beantwortet und sprachlich mit der Hauptaussage verbunden."
+    ]
+  },
+  {
+    "id": "register",
+    "title": "Рабочее общение и регистр",
+    "level": "C1",
+    "advanced": true,
+    "goal": "Распознать косвенную оценку и выбрать подходящий регистр для разных адресатов.",
+    "readingTitle": "Wenn eine Rückmeldung zwischen den Zeilen steht",
+    "reading": "Bei der Einführung eines neuen Arbeitsablaufs verschickte die Projektleitung eine Einladung mit dem Satz: „Wir gehen davon aus, dass verbleibende Fragen im Termin abschließend geklärt werden können.“ Auf den ersten Blick klingt das offen. Tatsächlich signalisiert die Formulierung aber, dass die Diskussion mit dem Termin enden soll. Wer einen grundsätzlichen Einwand vorbringen möchte, fragt sich dann, ob dieser überhaupt noch erwünscht ist.\n\nZurückhaltende Sprache kann Beziehungen schützen, sie kann Verantwortung aber auch verschleiern. In einem Bereich, in dem jede Verzögerung andere Teams betrifft, hilft es wenig, lediglich auf eine gute Zusammenarbeit zu hoffen. Umgekehrt wäre es unnötig schroff, alle Entscheidungen als endgültig zu bezeichnen. Ein praktikabler Mittelweg wäre, Entscheidung und Rückmeldung zeitlich zu trennen. Das Team könnte ausdrücklich sagen, welche Punkte verhandelbar sind und bis wann Einwände geprüft werden. So ließe sich Höflichkeit mit Klarheit verbinden. Die eigentliche Aufgabe besteht darin, den Handlungsspielraum sichtbar zu machen, ohne widersprechende Personen bloßzustellen.",
+    "readingQuestions": [
+      [
+        "Was wird mit dem zitierten Satz angedeutet?",
+        "Die Projektleitung rechnet damit, die Diskussion an diesem Termin zu beenden; grundlegende Einwände erscheinen dadurch kaum noch erwünscht."
+      ],
+      [
+        "Warum ist die Alternative präziser?",
+        "Sie nennt verhandelbare Punkte und eine Frist. Die Adressaten wissen dadurch konkret, wo und wann sie Einfluss nehmen können."
+      ]
+    ],
+    "transcript": "Ich würde gern noch auf die Formulierung „abschließend“ eingehen. Als wir die Einladung verschickt haben, war uns bewusst, dass der Liefertermin feststeht. Über die Rollenverteilung wollten wir aber durchaus noch sprechen. Dass einige Kolleginnen die Einladung anders verstanden haben, überrascht mich im Nachhinein nicht. Dasselbe Wort bezog sich für uns auf den Zeitplan, für andere auf das ganze Vorhaben. Bevor wir den Plan vorstellen, sollten wir deshalb eine kurze Ergänzung verschicken. Darin würde ich ausdrücklich sagen, welche Entscheidungen bereits getroffen wurden und wo wir Rückmeldungen noch bis Mittwoch berücksichtigen können. Damit vermeiden wir, dass sich jemand im Termin zum ersten Mal äußern muss.",
+    "listeningQuestions": [
+      [
+        "Was war schon festgelegt und was blieb offen?",
+        "Der Liefertermin stand fest; über die Rollenverteilung konnte noch gesprochen werden."
+      ],
+      [
+        "Was soll die Ergänzung bewirken?",
+        "Sie soll die Grenze zwischen festen und offenen Entscheidungen erklären und Rückmeldungen vor dem Termin ermöglichen."
+      ]
+    ],
+    "writing": "Schreiben Sie zwei Fassungen: eine formelle Nachricht an die Projektleitung (120–160 Wörter) und eine kurze Nachricht an eine vertraute Kollegin. Bitten Sie in beiden um Klarstellung; variieren Sie Anrede, Ton und Wortwahl.",
+    "writingModel": "Sehr geehrte Frau Keller, aus der Einladung geht für mich noch nicht eindeutig hervor, ob die Rollenverteilung zur Diskussion steht. Könnten Sie bitte vor dem Termin erläutern, zu welchen Punkten Rückmeldungen erwünscht sind? Eine kurze schriftliche Klärung würde dem Team die Vorbereitung erleichtern. · Hallo Lea, weißt du, ob wir die Rollen noch besprechen können? Sonst würde ich vor dem Termin kurz nachfragen.",
+    "speaking": "Moderieren Sie ein kurzes Gespräch zwischen Leitung und Team. Fassen Sie eine Kritik neutral zusammen und formulieren Sie einen nächsten Schritt mit Frist. Beantworten Sie die Nachfrage: „Warum reicht es nicht, das einfach im Termin zu besprechen?“",
+    "speakingModel": "Einige haben „abschließend“ als Hinweis auf bereits getroffene Entscheidungen verstanden. Ich schlage vor, die noch offenen Punkte heute schriftlich zu nennen und Einwände bis Mittwoch zu sammeln.",
+    "criteria": [
+      "Die indirekte Aussage wird von der wörtlichen Aussage unterschieden.",
+      "Die beiden Texte passen zu ihren jeweiligen Adressaten.",
+      "Die mündliche Zusammenfassung bleibt neutral und nennt einen konkreten nächsten Schritt."
+    ]
+  },
+  {
+    "id": "evidence",
+    "title": "Данные, выводы и позиция автора",
+    "level": "C1",
+    "advanced": true,
+    "goal": "Оценить убедительность аргумента и письменно сопоставить два источника.",
+    "readingTitle": "Die Grenzen einer Erfolgsmeldung",
+    "reading": "Ein Weiterbildungszentrum meldet, seit der Einführung digitaler Beratungen hätten sich die Wartezeiten halbiert. Zugleich sei die Zufriedenheit der Befragten leicht gestiegen. Die Zahlen klingen erfreulich, doch sie beziehen sich auf Personen, die schließlich einen Termin wahrgenommen haben. Nicht erfasst wurden Menschen, die an der Anmeldung scheiterten oder nach einem ersten Versuch aufgaben. Es wäre daher voreilig, aus der Meldung auf einen verbesserten Zugang für alle zu schließen.\n\nDas bedeutet nicht, dass die digitale Beratung nutzlos sei. Wer weit entfernt wohnt oder tagsüber arbeitet, dürfte von kurzen Online-Terminen profitieren. Gerade deshalb wäre eine differenzierte Auswertung wichtig. Das Zentrum könnte getrennt erfassen, wer einen Termin sucht, wer einen Termin erhält und wer nach der Beratung tatsächlich den passenden Kurs findet. Ergänzend wären freiwillige Rückmeldungen von Menschen sinnvoll, die sich telefonisch oder vor Ort melden. Erst diese Kombination erlaubt es, Effizienz und Teilhabe voneinander zu unterscheiden und Zielkonflikte sichtbar zu machen.",
+    "readingQuestions": [
+      [
+        "Warum reicht der Hinweis auf höhere Zufriedenheit nicht aus?",
+        "Befragt wurden nur Personen, die einen Termin wahrgenommen haben. Schwierigkeiten vor dem Termin bleiben unsichtbar."
+      ],
+      [
+        "Welche Schlussfolgerung erlaubt der Text und welche weist er zurück?",
+        "Digitale Beratungen können bestimmten Gruppen helfen. Die Daten belegen keinen verbesserten Zugang für alle."
+      ]
+    ],
+    "transcript": "Bei uns im Zentrum waren die Wartezeiten im Frühjahr tatsächlich kürzer. Zugleich hatten wir aber mehr Mitarbeitende als im selben Zeitraum des Vorjahres. Ich würde beiden Faktoren eine Rolle zuschreiben, ohne schon sagen zu können, welcher stärker gewirkt hat. Ein anderer Punkt wird oft vergessen: Bis vor Kurzem konnte man nur online einen Termin reservieren. Auf Wunsch mehrerer Beratungsstellen haben wir die telefonische Buchung wieder eingeführt. Mich interessiert jetzt weniger, ob sich ein Kanal als Sieger bezeichnen lässt. Wichtiger ist die Frage, bei welchen Personen welcher Weg funktioniert. Darauf sollten wir die nächste Erhebung zuschneiden und die Ergebnisse dann nach Gruppen vergleichen.",
+    "listeningQuestions": [
+      [
+        "Welche zweite mögliche Ursache für kürzere Wartezeiten wird genannt?",
+        "Im Frühjahr standen mehr Mitarbeitende zur Verfügung als im Vorjahr."
+      ],
+      [
+        "Welche Auswertung will die Person als Nächstes?",
+        "Sie möchte nach Personengruppen vergleichen, für wen der jeweilige Buchungsweg funktioniert."
+      ]
+    ],
+    "writing": "Verfassen Sie eine Empfehlung für die Leitung (180–230 Wörter). Trennen Sie Beobachtung, plausible Erklärung und offene Frage. Entwickeln Sie zwei aussagekräftige Kennzahlen und nennen Sie eine Grenze Ihrer eigenen Empfehlung.",
+    "writingModel": "Die kürzeren Wartezeiten sind ein positives Signal, ihre Ursache bleibt jedoch offen. Die zusätzliche Personalausstattung kann ebenso eine Rolle gespielt haben wie die Digitalisierung. Künftig sollte erfasst werden, wie viele Terminwünsche zu einer Buchung führen und welcher Anteil anschließend einen passenden Kurs findet. Freiwillige Rückmeldungen sind hilfreich, können aber wiederum bestimmte Gruppen überrepräsentieren.",
+    "speaking": "Stellen Sie einer fiktiven Redaktionsrunde in drei Minuten vor, welche Schlagzeile die Daten rechtfertigen. Verteidigen Sie Ihre Formulierung gegen die Behauptung: „Kürzere Wartezeiten beweisen doch, dass die Digitalisierung erfolgreich war.“",
+    "speakingModel": "Wir können schreiben, dass die Wartezeiten nach der Umstellung gesunken sind. Das Wort „durch“ wäre zu stark, solange wir den Einfluss der zusätzlichen Mitarbeitenden nicht abschätzen können.",
+    "criteria": [
+      "Korrelation und Ursache werden sprachlich sauber getrennt.",
+      "Die Empfehlung bezieht sich nachvollziehbar auf Artikel und Interview.",
+      "Mindestens eine Grenze der eigenen Schlussfolgerung wird ausdrücklich genannt."
+    ]
+  },
+  {
+    "id": "final-c1",
+    "title": "Итоговая практика C1",
+    "level": "C1 · мини-пробник",
+    "advanced": true,
+    "goal": "Провести самостоятельную проверку четырёх навыков на новой теме.",
+    "readingTitle": "Leihen statt kaufen: ein Modell für die Stadt?",
+    "reading": "Ein Stadtteilprojekt verleiht Bohrmaschinen, Nähmaschinen und andere selten genutzte Geräte. Die Grundidee überzeugt: Wenn mehrere Haushalte ein Gerät teilen, nehmen Anschaffungen ab und Reparaturen werden wirtschaftlicher. Allerdings beruht die ökologische Rechnung auf einer unausgesprochenen Annahme: Das geliehene Gerät ersetzt einen Kauf. Wer sich ohne das Projekt gar kein Gerät beschafft hätte, nutzt nun möglicherweise mehr Ressourcen als zuvor.\n\nDiese Einschränkung ist kein Grund, das Projekt einzustellen. Sein Nutzen kann auch darin liegen, Menschen ohne eigenes Werkzeug Zugang zu Reparaturen zu eröffnen. Dieser soziale Effekt lässt sich nicht ohne Weiteres in eingesparten Geräten ausdrücken. Er sollte separat untersucht werden. Ein weiterer Prüfstein ist die Rückgabe: Sind Öffnungszeiten zu knapp oder Anfahrtswege zu lang, bleiben Geräte länger ungenutzt. Ein Angebot, das nur unter günstigen Bedingungen funktioniert, verdient noch kein stadtweites Etikett. Eine Ausweitung wäre eher gerechtfertigt, wenn sich die Idee auch in einem Viertel mit anderen Verkehrswegen und Arbeitszeiten bewährt.",
+    "readingQuestions": [
+      [
+        "Unter welcher Voraussetzung führt das Modell zu weniger Anschaffungen?",
+        "Das ausgeliehene Gerät muss einen Kauf ersetzen, der sonst tatsächlich erfolgt wäre."
+      ],
+      [
+        "Welche zwei Wirkungsarten unterscheidet der Text und warum?",
+        "Ökologische Einsparung und sozialer Zugang. Ein besserer Zugang kann entstehen, auch wenn nicht jeder Leihvorgang einen Kauf ersetzt."
+      ],
+      [
+        "Was impliziert der Autor mit dem „stadtweiten Etikett“?",
+        "Ein Erfolg unter günstigen Bedingungen darf nicht vorschnell als übertragbar auf die gesamte Stadt dargestellt werden."
+      ]
+    ],
+    "transcript": "Wenn man uns nach dem größten Hindernis fragt, denken viele an kaputte Geräte. In Wirklichkeit ist es meist die Rückgabe. Unsere Ausleihstelle ist nur zweimal pro Woche geöffnet. Wer Schicht arbeitet, verpasst dann leicht seinen Termin. Deshalb wollen wir die Rückgabe künftig mit der Stadtbibliothek organisieren. Die Nachfrage allein ist für mich kein ausreichendes Kriterium. Wir müssen auch wissen, wer bisher ausgeschlossen bleibt. Manche Menschen haben kein Auto und können schwere Geräte kaum mitnehmen. Andere wünschen sich vor der ersten Ausleihe eine kurze Einführung. Darum möchte ich vor einer Ausweitung zwei Dinge testen: wohnortnahe Rückgabepunkte und einen Beratungstermin am Wochenende. Erst wenn wir sehen, welche Hürde dadurch sinkt, sollten wir mehr Geld für weitere Standorte ausgeben.",
+    "listeningQuestions": [
+      [
+        "Was ist laut Gespräch das häufigste Hindernis?",
+        "Die Rückgabe bei wenigen Öffnungszeiten, insbesondere für Menschen mit Schichtarbeit."
+      ],
+      [
+        "Welche Gruppen kommen bislang schwer an das Angebot?",
+        "Menschen ohne Auto, Personen mit ungünstigen Arbeitszeiten und Menschen mit Beratungsbedarf bei der ersten Ausleihe."
+      ],
+      [
+        "Was soll vor einer Ausweitung geprüft werden?",
+        "Ob nahe Rückgabepunkte und Beratung am Wochenende konkrete Zugangshürden verringern."
+      ]
+    ],
+    "writing": "Nehmen Sie sich 25 Minuten. Schreiben Sie eine Stellungnahme für den Gemeinderat (200–250 Wörter). Fassen Sie beide Quellen knapp zusammen, formulieren Sie eine Entscheidung mit zwei überprüfbaren Bedingungen und würdigen Sie ein Gegenargument.",
+    "writingModel": "Ich empfehle eine begrenzte Ausweitung des Projekts. Der Artikel macht darauf aufmerksam, dass nicht jede Ausleihe einen Kauf ersetzt. Im Interview wird zugleich deutlich, dass der Zugang für Menschen ohne Auto oder mit Schichtarbeit verbessert werden kann. Ein zusätzlicher Standort sollte deshalb erst eingerichtet werden, wenn Rückgaben zuverlässiger werden und auch bislang unterrepräsentierte Gruppen das Angebot nutzen. Hohe Nachfrage allein rechtfertigt keine dauerhafte Finanzierung.",
+    "speaking": "Bereiten Sie 3 Minuten vor und sprechen Sie 3 Minuten. Erläutern Sie Zielkonflikt, Empfehlung und Prüfkriterien. Diskutieren Sie danach mit einer zweiten Person, ob ökologische Einsparungen oder sozialer Zugang Vorrang haben sollten. Antworten Sie auf eine unerwartete Rückfrage.",
+    "speakingModel": "Ich würde den Zugang als eigenständiges Ziel behandeln, ohne daraus automatisch ökologische Einsparungen abzuleiten. Für beide Ziele sollten getrennte Kriterien gelten. Wenn die Rückgabe erleichtert wird, wäre zu prüfen, ob das Angebot dadurch tatsächlich neue Gruppen erreicht.",
+    "criteria": [
+      "Text und Audio werden korrekt und mit eigenen Worten zusammengeführt.",
+      "Die Stellungnahme enthält Entscheidung, überprüfbare Bedingungen und ein Gegenargument.",
+      "Der mündliche Beitrag ist strukturiert und reagiert auf einen Einwand.",
+      "Wortwahl und Register passen zu einem Gemeinderat."
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Checkpoint from '../../components/Checkpoint.astro';
+import { blocks } from '../../lib/blocks';
+
+export function getStaticPaths() {
+  return blocks.filter(block => block.test !== 'white').map(block => ({ params: { id: block.test }, props: { block } }));
+}
+const { block } = Astro.props;
+---
+<Layout title={block.testTitle} active="test"><Checkpoint {block} /></Layout>

@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { blocks } from '../../lib/blocks';
+import { coursePath, testUrl } from '../../lib/paths';
+---
+<Layout title="Проверки" active="test">
+  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Проверки</span></div>
+  <header class="lesson-hero"><div><h1>Проверки<span>.</span></h1><p>Пять грамматических контрольных. У каждой свой черновик и разбор.</p></div></header>
+  <ol class="course-list">
+    {blocks.map(block => <li><a class="lesson-row" href={testUrl(block.test)}><span class="lesson-num" aria-hidden="true">✓</span><span class="lesson-label"><strong>{block.testTitle}</strong><small>После урока {block.last}</small></span><span class="row-status" aria-hidden="true">↗</span></a></li>)}
+  </ol>
+</Layout>

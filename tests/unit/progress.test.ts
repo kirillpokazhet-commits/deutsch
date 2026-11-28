@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { matchesAnswer } from '../../src/lib/answers';
-import { loadProgress, mergeProgress, readProgress, reviewIds } from '../../src/lib/progress';
+import { loadProgress, mergeProgress, readProgress, reviewIds, setTestDraft, skillWork, testDraft, updateSkill } from '../../src/lib/progress';
 
 describe('проверка ответа', () => {
   it('иначе обрабатывает незначимые пробелы и немецкие буквы', () => {
@@ -31,5 +31,18 @@ describe('сохранение прогресса', () => {
     const combined = mergeProgress(a, b);
     expect(combined.completedLessons).toEqual([1, 2]);
     expect(reviewIds(combined)).toEqual(['2-1-02']);
+  });
+
+  it('сохраняет существующую попытку белого теста и отдельные данные новых разделов', () => {
+    const old = loadProgress();
+    old.test = { at: 5, value: { answers: { 'white-1-01': 'Das ist ein Buch.' }, submitted: true } };
+    const backup = readProgress(JSON.stringify(old))!;
+    setTestDraft(backup, 'yellow', { answers: { 'yellow-1-01': 'Das ist keine Katze.' }, submitted: false });
+    updateSkill(backup, 'final-c1', { text: { 'writing-answer': 'Ein Vorschlag.' }, checks: { writing: true } });
+    const restored = readProgress(JSON.stringify(backup))!;
+    expect(testDraft(restored, 'white')).toEqual(old.test);
+    expect(testDraft(restored, 'yellow').value.answers['yellow-1-01']).toBe('Das ist keine Katze.');
+    expect(testDraft(restored, 'green').value.answers).toEqual({});
+    expect(skillWork(restored, 'final-c1').checks.writing).toBe(true);
   });
 });

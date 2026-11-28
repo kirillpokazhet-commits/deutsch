@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SkillQuestions from '../../components/SkillQuestions.astro';
+import { skills, skillSections } from '../../lib/skills';
+import { coursePath, lessonUrl, skillUrl } from '../../lib/paths';
+import { blocks } from '../../lib/blocks';
+
+export function getStaticPaths() {
+  return skills.map(skill => ({ params: { id: skill.id }, props: { skill } }));
+}
+const { skill } = Astro.props;
+const index = skills.findIndex(entry => entry.id === skill.id);
+const blockIndex = blocks.findIndex(block => block.skill === skill.id);
+const nextBlock = blockIndex >= 0 ? blocks[blockIndex + 1] : undefined;
+const nextSkill = skills[index + 1];
+const nextUrl = nextBlock ? lessonUrl(nextBlock.first) : nextSkill ? skillUrl(nextSkill.id) : coursePath('skills/');
+const nextLabel = nextBlock ? 'К следующему блоку' : nextSkill ? 'Следующий модуль' : 'К списку навыков';
+---
+<Layout title={skill.title} active="skills">
+  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><a href={coursePath('skills/')}>Навыки</a></div>
+  <header class="lesson-hero"><div><p class="eyebrow">{skill.level}</p><h1>{skill.title}<span>.</span></h1><p>{skill.goal}</p></div><span class="lesson-hero-note" aria-hidden="true">↗</span></header>
+  <nav class="lesson-nav" aria-label="Задания по навыкам">
+    {skillSections.map(section => <a href={'#' + section.id}>{section.label}</a>)}
+  </nav>
+  <div data-skill={skill.id} class="skill-stack">
+    <section class="panel" id="reading">
+      <div class="panel-head"><h2>Чтение</h2><span class="muted" lang="de">Lesen</span></div>
+      <h3 lang="de">{skill.readingTitle}</h3>
+      <p class="source-text skill-reading" lang="de">{skill.reading}</p>
+      <SkillQuestions id="reading" questions={skill.readingQuestions} />
+      <label class="skill-check"><input type="checkbox" data-skill-check="reading" /> Чтение выполнено и ответы сверены</label>
+    </section>
+    <section class="panel" id="listening">
+      <div class="panel-head"><h2>Аудирование</h2><span class="muted" lang="de">Hören</span></div>
+      <p>Первый раз послушайте целиком. Со второго прослушивания ответьте на вопросы.</p>
+      <audio class="skill-audio" controls preload="none" src={coursePath('media/listening/' + skill.id + '.wav')} aria-label="Учебная запись на немецком"></audio>
+      <p class="muted">Учебная запись с синтезированной речи.</p>
+      <SkillQuestions id="listening" questions={skill.listeningQuestions} />
+      <details class="model"><summary>Открыть транскрипт</summary><p class="source-text" lang="de">{skill.transcript}</p></details>
+      <label class="skill-check"><input type="checkbox" data-skill-check="listening" /> Аудирование выполнено и ответы сверены</label>
+    </section>
+    <section class="panel" id="writing">
+      <div class="panel-head"><h2>Письмо</h2><span class="muted" lang="de">Schreiben</span></div>
+      <label for="writing-answer">{skill.writing}</label>
+      <textarea id="writing-answer" rows="7" maxlength="5000" data-skill-input placeholder="Ваш текст на немецком" lang="de"></textarea>
+      <details class="model"><summary>Пример ответа</summary><p lang="de">{skill.writingModel}</p></details>
+      <label class="skill-check"><input type="checkbox" data-skill-check="writing" /> Текст написан и проверен по критериям</label>
+    </section>
+    <section class="panel" id="speaking">
+      <div class="panel-head"><h2>Говорение</h2><span class="muted" lang="de">Sprechen</span></div>
+      <label for="speaking-notes">{skill.speaking}</label>
+      <textarea id="speaking-notes" rows="3" maxlength="2000" data-skill-input placeholder="Заметки для выступления" lang="de"></textarea>
+      <div class="action-row resource-links">
+        <button class="button button-outline" data-record hidden>Записать ответ</button>
+        <button class="button button-outline" data-stop hidden>Остановить запись</button>
+      </div>
+      <p class="muted" data-record-status role="status"></p>
+      <audio class="skill-audio" controls hidden data-record-play aria-label="Ваш записанный ответ"></audio>
+      <details class="model"><summary>Пример формулировки</summary><p lang="de">{skill.speakingModel}</p></details>
+      <label class="skill-check"><input type="checkbox" data-skill-check="speaking" /> Устный ответ выполнен и проверен</label>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Критерии самопроверки</h2><span class="tag" data-skill-count>0 / 4</span></div>
+      <ul class="criteria">{skill.criteria.map(criterion => <li>{criterion}</li>)}</ul>
+      <p class="muted" data-skill-status role="status"></p>
+      <div class="finish-row">
+        <a class="quiet-link" href={coursePath('skills/')}>Все модули навыков</a>
+        <a class="button button-dark" href={nextUrl}>{nextLabel} <span aria-hidden="true">→</span></a>
+      </div>
+      {skill.id === 'final-c1' && <p class="section-note resource-links">Этот мини-пробник помогает выбрать темы для повторения. Полноформатную проверку можно пройти на сайте Goethe-Institut. <a class="quiet-link" href="https://www.goethe.de/de/spr/prf/ueb/pc1.html" target="_blank" rel="noopener">Официальные задания ↗</a></p>}
+    </section>
+  </div>
+</Layout>
+<script>
+  import { loadProgress, saveProgress, skillWork, updateSkill } from '../../lib/progress';
+  import { startRecorder } from '../../lib/recorder';
+
+  const root = document.querySelector<HTMLElement>('[data-skill]')!;
+  const id = root.dataset.skill!;
+  const text = [...root.querySelectorAll<HTMLTextAreaElement>('[data-skill-input]')];
+  const checks = [...root.querySelectorAll<HTMLInputElement>('[data-skill-check]')];
+  const state = loadProgress();
+  const work = skillWork(state, id);
+  text.forEach(input => { input.value = work.text[input.id] ?? ''; });
+  checks.forEach(input => { input.checked = work.checks[input.dataset.skillCheck!] ?? false; });
+
+  const status = root.querySelector('[data-skill-status]')!;
+  function updateCount() {
+    const count = checks.filter(input => input.checked).length;
+    root.querySelector('[data-skill-count]')!.textContent = count + ' / 4';
+    return count;
+  }
+  function save() {
+    const current = loadProgress();
+    current.lastLocation = { route: 'skill-' + id };
+    updateSkill(current, id, {
+      text: Object.fromEntries(text.map(input => [input.id, input.value])),
+      checks: Object.fromEntries(checks.map(input => [input.dataset.skillCheck!, input.checked])),
+    });
+    const ok = saveProgress(current);
+    const count = updateCount();
+    status.textContent = !ok ? 'Браузер не сохранил данные. Скопируйте ваш текст перед закрытием страницы.'
+      : count === 4 ? 'Все четыре задания отмечены. Прогресс сохранён.' : 'Прогресс сохранён.';
+  }
+  text.forEach(input => input.addEventListener('input', save));
+  checks.forEach(input => input.addEventListener('change', save));
+  updateCount();
+  state.lastLocation = { route: 'skill-' + id };
+  saveProgress(state);
+  startRecorder(root);
+</script>

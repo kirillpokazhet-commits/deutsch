@@ -1,12 +1,13 @@
 ---
 import '../styles/site.css';
 import { coursePath } from '../lib/paths';
-interface Props { title: string; active?: 'route' | 'review' | 'test'; }
+interface Props { title: string; active?: 'route' | 'review' | 'test' | 'skills'; }
 const { title, active = 'route' } = Astro.props;
 const nav = [
   { id: 'route', href: coursePath(), text: 'Мой маршрут' },
+  { id: 'skills', href: coursePath('skills/'), text: 'Навыки' },
   { id: 'review', href: coursePath('review/'), text: 'Повторение' },
-  { id: 'test', href: coursePath('test/'), text: 'Проверка' },
+  { id: 'test', href: coursePath('checks/'), text: 'Проверки' },
 ] as const;
 ---
 <!doctype html>

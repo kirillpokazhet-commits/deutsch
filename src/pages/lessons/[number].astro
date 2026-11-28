@@ -2,8 +2,12 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Trainer from '../../components/Trainer.astro';
+import Conversation from '../../components/Conversation.astro';
 import { exercises, getAudio } from '../../lib/course';
-import { coursePath, lessonUrl } from '../../lib/paths';
+import { coursePath, lessonUrl, testUrl } from '../../lib/paths';
+import { blockForLesson, lessonCount } from '../../lib/blocks';
+import { conversation } from '../../lib/conversation';
+import sourceKeys from '../../data/lesson-keys.json';
 
 export async function getStaticPaths() {
   return (await getCollection('lessons')).map(lesson => ({ params: { number: String(lesson.data.number) }, props: { lesson } }));
@@ -13,15 +17,18 @@ const { Content } = await render(lesson);
 const { number, title, subtitle, goal, practice } = lesson.data;
 const audio = getAudio(number);
 const groups = exercises[String(number)];
+const block = blockForLesson(number);
+const drills = conversation.filter(entry => entry.lesson === number);
+const key = (sourceKeys as Record<string, string>)[String(number)];
 ---
 <Layout title={title}>
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Урок {number} из 8</span></div>
+  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>{block.title}</span><span aria-hidden="true">/</span><span>Урок {number} из {lessonCount}</span></div>
   <header class="lesson-hero">
     <div><p class="eyebrow">УРОК {String(number).padStart(2,'0')}</p><h1>{title}<span>.</span></h1><p>{goal}</p></div>
-    <span class="lesson-hero-note" lang="de">{['eins','zwei','drei','vier','fünf','sechs','sieben','acht'][number - 1]}</span>
+    <span class="lesson-hero-note" aria-hidden="true" lang="de">{['eins','zwei','drei','vier','fünf','sechs','sieben','acht'][number - 1] ?? String(number).padStart(2, '0')}</span>
   </header>
   <nav class="lesson-nav" aria-label="На этой странице">
-    <a href="#theory">Теория</a>{audio.length > 0 && <a href="#audio">Аудио</a>}<a href="#exercises">Упражнения</a><a href="#practice">Речевая задача</a>
+    <a href="#theory">Теория</a>{audio.length > 0 && <a href="#audio">Аудио</a>}<a href="#exercises">Упражнения</a>{drills.length > 0 && <a href="#conversation">Разговорная практика</a>}<a href="#practice">Речевая задача</a>
   </nav>
   <div class="lesson-grid">
     <article class="panel text-content" id="theory">
@@ -37,6 +44,8 @@ const groups = exercises[String(number)];
     </section>}
   </div>
   <Trainer {groups} route={String(number)} />
+  {key && <details class="panel practice-panel source-answers"><summary>Ключ к заданиям в исходном PDF</summary><div class="source-text">{key}</div></details>}
+  {drills.length > 0 && <section class="panel practice-panel" id="conversation"><h2>Разговорная практика</h2>{drills.map(entry => <Conversation {entry} />)}</section>}
   <section class="panel practice-panel" id="practice" aria-labelledby="practice-title">
     <div class="panel-head"><h2 id="practice-title">Речевая задача</h2></div>
     <p>{practice.prompt}</p>
@@ -44,7 +53,7 @@ const groups = exercises[String(number)];
     <div class="finish-row">
       <button class="button button-dark" id="finish-lesson" data-lesson={number}>Отметить урок пройденным</button>
       <p class="muted" id="finish-status" role="status"></p>
-      <a class="button button-outline" href={number === 8 ? coursePath('test/') : lessonUrl(number + 1)}>{number === 8 ? 'К белому тесту' : 'Следующий урок'} <span aria-hidden="true">→</span></a>
+      <a class="button button-outline" href={number === block.last ? testUrl(block.test) : lessonUrl(number + 1)}>{number === 8 ? 'К белому тесту' : number === block.last ? 'К контрольной' : 'Следующий урок'} <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </Layout>
