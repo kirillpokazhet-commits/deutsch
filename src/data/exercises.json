@@ -1,0 +1,4187 @@
+{
+  "1": [
+    {
+      "id": "1-1",
+      "title": "Лексика и числительные",
+      "items": [
+        {
+          "id": "1-1-01",
+          "prompt": "1",
+          "mode": "exact",
+          "answers": [
+            "eins"
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "prompt": "2",
+          "mode": "exact",
+          "answers": [
+            "zwei"
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "prompt": "3",
+          "mode": "exact",
+          "answers": [
+            "drei"
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "prompt": "4",
+          "mode": "exact",
+          "answers": [
+            "vier"
+          ]
+        },
+        {
+          "id": "1-1-05",
+          "prompt": "5",
+          "mode": "exact",
+          "answers": [
+            "fünf"
+          ]
+        },
+        {
+          "id": "1-1-06",
+          "prompt": "6",
+          "mode": "exact",
+          "answers": [
+            "sechs"
+          ]
+        },
+        {
+          "id": "1-1-07",
+          "prompt": "7",
+          "mode": "exact",
+          "answers": [
+            "sieben"
+          ]
+        },
+        {
+          "id": "1-1-08",
+          "prompt": "8",
+          "mode": "exact",
+          "answers": [
+            "acht"
+          ]
+        },
+        {
+          "id": "1-1-09",
+          "prompt": "9",
+          "mode": "exact",
+          "answers": [
+            "neun"
+          ]
+        },
+        {
+          "id": "1-1-10",
+          "prompt": "10",
+          "mode": "exact",
+          "answers": [
+            "zehn"
+          ]
+        },
+        {
+          "id": "1-1-11",
+          "prompt": "11",
+          "mode": "exact",
+          "answers": [
+            "elf"
+          ]
+        },
+        {
+          "id": "1-1-12",
+          "prompt": "12",
+          "mode": "exact",
+          "answers": [
+            "zwölf"
+          ]
+        },
+        {
+          "id": "1-1-13",
+          "prompt": "13",
+          "mode": "exact",
+          "answers": [
+            "dreizehn"
+          ]
+        },
+        {
+          "id": "1-1-14",
+          "prompt": "14",
+          "mode": "exact",
+          "answers": [
+            "vierzehn"
+          ]
+        },
+        {
+          "id": "1-1-15",
+          "prompt": "15",
+          "mode": "exact",
+          "answers": [
+            "fünfzehn"
+          ]
+        },
+        {
+          "id": "1-1-16",
+          "prompt": "16",
+          "mode": "exact",
+          "answers": [
+            "sechzehn"
+          ]
+        },
+        {
+          "id": "1-1-17",
+          "prompt": "17",
+          "mode": "exact",
+          "answers": [
+            "siebzehn"
+          ]
+        },
+        {
+          "id": "1-1-18",
+          "prompt": "18",
+          "mode": "exact",
+          "answers": [
+            "achtzehn"
+          ]
+        },
+        {
+          "id": "1-1-19",
+          "prompt": "19",
+          "mode": "exact",
+          "answers": [
+            "neunzehn"
+          ]
+        },
+        {
+          "id": "1-1-20",
+          "prompt": "20",
+          "mode": "exact",
+          "answers": [
+            "zwanzig"
+          ]
+        },
+        {
+          "id": "1-1-21",
+          "prompt": "играть",
+          "mode": "exact",
+          "answers": [
+            "spielen"
+          ]
+        },
+        {
+          "id": "1-1-22",
+          "prompt": "стоять",
+          "mode": "exact",
+          "answers": [
+            "stehen"
+          ]
+        },
+        {
+          "id": "1-1-23",
+          "prompt": "спать",
+          "mode": "exact",
+          "answers": [
+            "schlafen"
+          ]
+        },
+        {
+          "id": "1-1-24",
+          "prompt": "охотиться",
+          "mode": "exact",
+          "answers": [
+            "jagen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-2",
+      "title": "Чтение числительных вслух",
+      "items": [
+        {
+          "id": "1-2-01",
+          "prompt": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20",
+          "mode": "spoken",
+          "answers": [
+            "eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf, dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn, zwanzig"
+          ]
+        },
+        {
+          "id": "1-2-02",
+          "prompt": "10, 9, 8, 7, 6, 5, 4, 3, 2, 1",
+          "mode": "spoken",
+          "answers": [
+            "zehn, neun, acht, sieben, sechs, fünf, vier, drei, zwei, eins"
+          ]
+        },
+        {
+          "id": "1-2-03",
+          "prompt": "1, 10, 2, 9, 3, 8, 4, 7, 5, 6",
+          "mode": "spoken",
+          "answers": [
+            "eins, zehn, zwei, neun, drei, acht, vier, sieben, fünf, sechs"
+          ]
+        },
+        {
+          "id": "1-2-04",
+          "prompt": "11, 20, 12, 19, 13, 18, 14, 17, 15, 16",
+          "mode": "spoken",
+          "answers": [
+            "elf, zwanzig, zwölf, neunzehn, dreizehn, achtzehn, vierzehn, siebzehn, fünfzehn, sechzehn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-3",
+      "title": "Чтение глаголов",
+      "items": [
+        {
+          "id": "1-3-01",
+          "prompt": "spielen\nich spiele · du spielst · er spielt · sie spielt",
+          "mode": "spoken",
+          "answers": [
+            "Обратите внимание на ударение в корне. Сравните чтение с объяснениями урока."
+          ]
+        },
+        {
+          "id": "1-3-02",
+          "prompt": "stehen\nich stehe · du stehst · er steht · sie steht",
+          "mode": "spoken",
+          "answers": [
+            "Обратите внимание на ударение в корне. Сравните чтение с объяснениями урока."
+          ]
+        },
+        {
+          "id": "1-3-03",
+          "prompt": "schlafen\nich schlafe · du schläfst · er schläft · sie schläft",
+          "mode": "spoken",
+          "answers": [
+            "Обратите внимание на ударение в корне. Сравните чтение с объяснениями урока."
+          ]
+        },
+        {
+          "id": "1-3-04",
+          "prompt": "jagen\nich jage · du jagst · er jagt · sie jagt",
+          "mode": "spoken",
+          "answers": [
+            "Обратите внимание на ударение в корне. Сравните чтение с объяснениями урока."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-4",
+      "title": "Чтение слов и сочетаний",
+      "items": [
+        {
+          "id": "1-4-01",
+          "prompt": "Eins, zwei, drei, ein, eine, mein, dein, sein.",
+          "mode": "spoken",
+          "answers": [
+            "ei (ein, mein) — звучит примерно как «ай»."
+          ]
+        },
+        {
+          "id": "1-4-02",
+          "prompt": "Vier, sieben, sie, die, wieder.",
+          "mode": "spoken",
+          "answers": [
+            "ie (vier, wieder) — долгий звук «и»."
+          ]
+        },
+        {
+          "id": "1-4-03",
+          "prompt": "Fünf, dünn, müde, über.",
+          "mode": "spoken",
+          "answers": [
+            "ü (fünf, müde) — положение языка как для «и», губы округлены."
+          ]
+        },
+        {
+          "id": "1-4-04",
+          "prompt": "Sechs, wachsen, Lachs.",
+          "mode": "spoken",
+          "answers": [
+            "chs (sechs, Lachs) — звучит как «кс»."
+          ]
+        },
+        {
+          "id": "1-4-05",
+          "prompt": "Acht, machen, lachen, Sachen, aufwachen.",
+          "mode": "spoken",
+          "answers": [
+            "ch после a (acht, machen) — звук близок к русскому «х»."
+          ]
+        },
+        {
+          "id": "1-4-06",
+          "prompt": "Neun, neu, Freund, freundlich, Eule.",
+          "mode": "spoken",
+          "answers": [
+            "eu (neun, Freund) — звучит примерно как «ой»."
+          ]
+        },
+        {
+          "id": "1-4-07",
+          "prompt": "Zehn, lahm, Kahn, sehen, drehen.",
+          "mode": "spoken",
+          "answers": [
+            "h после гласной (zehn, sehen) — в этих словах отдельного звука не даёт."
+          ]
+        },
+        {
+          "id": "1-4-08",
+          "prompt": "Zwölf, Öl, Wörter, böse, schön.",
+          "mode": "spoken",
+          "answers": [
+            "ö (Öl, schön) — положение языка как для «э», губы округлены."
+          ]
+        },
+        {
+          "id": "1-4-09",
+          "prompt": "Sechzehn, möchten, Löcher, Licht.",
+          "mode": "spoken",
+          "answers": [
+            "ch после e, i, ö (sechzehn, Licht, Löcher) — звук как в ich."
+          ]
+        },
+        {
+          "id": "1-4-10",
+          "prompt": "Zwanzig, wichtig, richtig.",
+          "mode": "spoken",
+          "answers": [
+            "-ig в конце слова (zwanzig, wichtig) — в стандартном произношении Германии конечное g звучит как ch в ich."
+          ]
+        },
+        {
+          "id": "1-4-11",
+          "prompt": "Bär, Märchen, Mädchen, Käse, März.",
+          "mode": "spoken",
+          "answers": [
+            "ä (Bär, Mädchen) — звук близок к «э»."
+          ]
+        }
+      ]
+    }
+  ],
+  "2": [
+    {
+      "id": "2-1",
+      "title": "Тренировка произношения",
+      "items": [
+        {
+          "id": "2-1-01",
+          "prompt": "Повторите вслух пять рядов слов по дорожке 06. Выполняйте это задание несколько дней подряд.",
+          "mode": "spoken",
+          "answers": [
+            "Проверьте отдельно ich и das Dach. Во втором слове ch произносится иначе."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-2",
+      "title": "Личные местоимения",
+      "items": [
+        {
+          "id": "2-2-01",
+          "prompt": "я",
+          "mode": "exact",
+          "answers": [
+            "ich"
+          ]
+        },
+        {
+          "id": "2-2-02",
+          "prompt": "ты",
+          "mode": "exact",
+          "answers": [
+            "du"
+          ]
+        },
+        {
+          "id": "2-2-03",
+          "prompt": "он",
+          "mode": "exact",
+          "answers": [
+            "er"
+          ]
+        },
+        {
+          "id": "2-2-04",
+          "prompt": "она",
+          "mode": "exact",
+          "answers": [
+            "sie"
+          ]
+        },
+        {
+          "id": "2-2-05",
+          "prompt": "оно",
+          "mode": "exact",
+          "answers": [
+            "es"
+          ]
+        },
+        {
+          "id": "2-2-06",
+          "prompt": "мы",
+          "mode": "exact",
+          "answers": [
+            "wir"
+          ]
+        },
+        {
+          "id": "2-2-07",
+          "prompt": "вы (обращение к группе на «ты»)",
+          "mode": "exact",
+          "answers": [
+            "ihr"
+          ]
+        },
+        {
+          "id": "2-2-08",
+          "prompt": "они",
+          "mode": "exact",
+          "answers": [
+            "sie"
+          ]
+        },
+        {
+          "id": "2-2-09",
+          "prompt": "Вы (вежливое обращение)",
+          "mode": "exact",
+          "answers": [
+            "Sie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-3",
+      "title": "Прочитайте пять рядов",
+      "items": [
+        {
+          "id": "2-3-01",
+          "prompt": "Ich, mich, dich, wichtig, richtig, wirklich.",
+          "mode": "spoken",
+          "answers": [
+            "Сверьтесь с дорожкой 06. В ich и mich слышится мягкий ch."
+          ]
+        },
+        {
+          "id": "2-3-02",
+          "prompt": "Er, wer, wir, hier, ihr, mir, dir, sicher.",
+          "mode": "spoken",
+          "answers": [
+            "Сравните r после гласной в er и wir."
+          ]
+        },
+        {
+          "id": "2-3-03",
+          "prompt": "Der Tisch, das Dach, die Tasche, die Tür, die Nummer, die Nacht, nein, nicht.",
+          "mode": "spoken",
+          "answers": [
+            "Сравните ch в Dach и nicht, а также sch в Tisch."
+          ]
+        },
+        {
+          "id": "2-3-04",
+          "prompt": "Hamburg, hier, Halle, hoch, Hallo.",
+          "mode": "spoken",
+          "answers": [
+            "В начале слов слышен звук h."
+          ]
+        },
+        {
+          "id": "2-3-05",
+          "prompt": "Er, wer, sehr, der, Herr, mehr.",
+          "mode": "spoken",
+          "answers": [
+            "Сверьте долготу гласных по аудио."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-4",
+      "title": "Чтение смешанного ряда",
+      "items": [
+        {
+          "id": "2-4-01",
+          "prompt": "Richtig, wir, ich, du, die Tür, die Tasche, jagen, tanzen, spielen, zehn, drei, vier, der Vater, die Mutter, ruhig, vorsichtig, voll, früh, toll, sie, ihr, mich, er, ja, nein, wer?, wie?, neun, falsch, neunzehn, neunzig.",
+          "mode": "spoken",
+          "answers": [
+            "Прочитайте ряд ещё раз в более ровном темпе. Сверьте трудные звуки по дорожке 06."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-5",
+      "title": "Запишите числительные словами",
+      "items": [
+        {
+          "id": "2-5-01",
+          "prompt": "1",
+          "mode": "exact",
+          "answers": [
+            "eins"
+          ]
+        },
+        {
+          "id": "2-5-02",
+          "prompt": "21",
+          "mode": "exact",
+          "answers": [
+            "einundzwanzig"
+          ]
+        },
+        {
+          "id": "2-5-03",
+          "prompt": "2",
+          "mode": "exact",
+          "answers": [
+            "zwei"
+          ]
+        },
+        {
+          "id": "2-5-04",
+          "prompt": "32",
+          "mode": "exact",
+          "answers": [
+            "zweiunddreißig"
+          ]
+        },
+        {
+          "id": "2-5-05",
+          "prompt": "3",
+          "mode": "exact",
+          "answers": [
+            "drei"
+          ]
+        },
+        {
+          "id": "2-5-06",
+          "prompt": "43",
+          "mode": "exact",
+          "answers": [
+            "dreiundvierzig"
+          ]
+        },
+        {
+          "id": "2-5-07",
+          "prompt": "4",
+          "mode": "exact",
+          "answers": [
+            "vier"
+          ]
+        },
+        {
+          "id": "2-5-08",
+          "prompt": "54",
+          "mode": "exact",
+          "answers": [
+            "vierundfünfzig"
+          ]
+        },
+        {
+          "id": "2-5-09",
+          "prompt": "5",
+          "mode": "exact",
+          "answers": [
+            "fünf"
+          ]
+        },
+        {
+          "id": "2-5-10",
+          "prompt": "65",
+          "mode": "exact",
+          "answers": [
+            "fünfundsechzig"
+          ]
+        },
+        {
+          "id": "2-5-11",
+          "prompt": "76",
+          "mode": "exact",
+          "answers": [
+            "sechsundsiebzig"
+          ]
+        },
+        {
+          "id": "2-5-12",
+          "prompt": "87",
+          "mode": "exact",
+          "answers": [
+            "siebenundachtzig"
+          ]
+        },
+        {
+          "id": "2-5-13",
+          "prompt": "98",
+          "mode": "exact",
+          "answers": [
+            "achtundneunzig"
+          ]
+        },
+        {
+          "id": "2-5-14",
+          "prompt": "114",
+          "mode": "exact",
+          "answers": [
+            "einhundertvierzehn",
+            "hundertvierzehn"
+          ]
+        },
+        {
+          "id": "2-5-15",
+          "prompt": "125",
+          "mode": "exact",
+          "answers": [
+            "einhundertfünfundzwanzig",
+            "hundertfünfundzwanzig"
+          ]
+        },
+        {
+          "id": "2-5-16",
+          "prompt": "238",
+          "mode": "exact",
+          "answers": [
+            "zweihundertachtunddreißig"
+          ]
+        },
+        {
+          "id": "2-5-17",
+          "prompt": "341",
+          "mode": "exact",
+          "answers": [
+            "dreihunderteinundvierzig"
+          ]
+        },
+        {
+          "id": "2-5-18",
+          "prompt": "456",
+          "mode": "exact",
+          "answers": [
+            "vierhundertsechsundfünfzig"
+          ]
+        },
+        {
+          "id": "2-5-19",
+          "prompt": "1568",
+          "mode": "exact",
+          "answers": [
+            "eintausendfünfhundertachtundsechzig",
+            "tausendfünfhundertachtundsechzig"
+          ]
+        },
+        {
+          "id": "2-5-20",
+          "prompt": "1671",
+          "mode": "exact",
+          "answers": [
+            "eintausendsechshunderteinundsiebzig",
+            "tausendsechshunderteinundsiebzig"
+          ]
+        },
+        {
+          "id": "2-5-21",
+          "prompt": "1789",
+          "mode": "exact",
+          "answers": [
+            "eintausendsiebenhundertneunundachtzig",
+            "tausendsiebenhundertneunundachtzig"
+          ]
+        },
+        {
+          "id": "2-5-22",
+          "prompt": "1812",
+          "mode": "exact",
+          "answers": [
+            "eintausendachthundertzwölf",
+            "tausendachthundertzwölf"
+          ]
+        },
+        {
+          "id": "2-5-23",
+          "prompt": "2341",
+          "mode": "exact",
+          "answers": [
+            "zweitausenddreihunderteinundvierzig"
+          ]
+        },
+        {
+          "id": "2-5-24",
+          "prompt": "3506",
+          "mode": "exact",
+          "answers": [
+            "dreitausendfünfhundertsechs"
+          ]
+        }
+      ]
+    }
+  ],
+  "4": [
+    {
+      "id": "4-conjugate",
+      "title": "Спряжение новых глаголов",
+      "items": [
+        {
+          "id": "4-conjugate-01",
+          "prompt": "Проспрягайте machen, spielen и tanzen во всех лицах. Затем повторите с новыми глаголами из PDF.",
+          "mode": "spoken",
+          "answers": [
+            "ich mache · du machst · er/sie/es macht · wir machen · ihr macht · sie/Sie machen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-1",
+      "title": "Глагол и местоимение",
+      "items": [
+        {
+          "id": "4-1-01",
+          "prompt": "Я делаю",
+          "mode": "translate",
+          "answers": [
+            "Ich mache."
+          ]
+        },
+        {
+          "id": "4-1-02",
+          "prompt": "Ты играешь",
+          "mode": "translate",
+          "answers": [
+            "Du spielst."
+          ]
+        },
+        {
+          "id": "4-1-03",
+          "prompt": "Мы стоим.",
+          "mode": "translate",
+          "answers": [
+            "Wir stehen."
+          ]
+        },
+        {
+          "id": "4-1-04",
+          "prompt": "Вы (Sie) лежите",
+          "mode": "translate",
+          "answers": [
+            "Sie liegen."
+          ]
+        },
+        {
+          "id": "4-1-05",
+          "prompt": "Он идет",
+          "mode": "translate",
+          "answers": [
+            "Er geht."
+          ]
+        },
+        {
+          "id": "4-1-06",
+          "prompt": "Она сидит",
+          "mode": "translate",
+          "answers": [
+            "Sie sitzt."
+          ]
+        },
+        {
+          "id": "4-1-07",
+          "prompt": "Мы танцуем",
+          "mode": "translate",
+          "answers": [
+            "Wir tanzen."
+          ]
+        },
+        {
+          "id": "4-1-08",
+          "prompt": "Вы (Ihr) слышите",
+          "mode": "translate",
+          "answers": [
+            "Ihr hört."
+          ]
+        },
+        {
+          "id": "4-1-09",
+          "prompt": "Вы (Sie) поете",
+          "mode": "translate",
+          "answers": [
+            "Sie singen."
+          ]
+        },
+        {
+          "id": "4-1-10",
+          "prompt": "Они пишут",
+          "mode": "translate",
+          "answers": [
+            "Sie schreiben."
+          ]
+        },
+        {
+          "id": "4-1-11",
+          "prompt": "Я пью",
+          "mode": "translate",
+          "answers": [
+            "Ich trinke."
+          ]
+        },
+        {
+          "id": "4-1-12",
+          "prompt": "Ты заказываешь",
+          "mode": "translate",
+          "answers": [
+            "Du bestellst."
+          ]
+        },
+        {
+          "id": "4-1-13",
+          "prompt": "Он покупает",
+          "mode": "translate",
+          "answers": [
+            "Er kauft."
+          ]
+        },
+        {
+          "id": "4-1-14",
+          "prompt": "Она продает",
+          "mode": "translate",
+          "answers": [
+            "Sie verkauft."
+          ]
+        },
+        {
+          "id": "4-1-15",
+          "prompt": "Вы (Ihr) спрашиваете",
+          "mode": "translate",
+          "answers": [
+            "Ihr fragt."
+          ]
+        },
+        {
+          "id": "4-1-16",
+          "prompt": "Мы отвечаем",
+          "mode": "translate",
+          "answers": [
+            "Wir antworten."
+          ]
+        },
+        {
+          "id": "4-1-17",
+          "prompt": "Я играю",
+          "mode": "translate",
+          "answers": [
+            "Ich spiele."
+          ]
+        },
+        {
+          "id": "4-1-18",
+          "prompt": "Мы делаем",
+          "mode": "translate",
+          "answers": [
+            "Wir machen."
+          ]
+        },
+        {
+          "id": "4-1-19",
+          "prompt": "Ты стоишь",
+          "mode": "translate",
+          "answers": [
+            "Du stehst."
+          ]
+        },
+        {
+          "id": "4-1-20",
+          "prompt": "Они лежат",
+          "mode": "translate",
+          "answers": [
+            "Sie liegen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-2",
+      "title": "Глагол и обстоятельство",
+      "items": [
+        {
+          "id": "4-2-01",
+          "prompt": "Он танцует хорошо",
+          "mode": "translate",
+          "answers": [
+            "Er tanzt gut."
+          ]
+        },
+        {
+          "id": "4-2-02",
+          "prompt": "Вы (Sie) сидите далеко.",
+          "mode": "translate",
+          "answers": [
+            "Sie sitzen weit."
+          ]
+        },
+        {
+          "id": "4-2-03",
+          "prompt": "Она поет громко.",
+          "mode": "translate",
+          "answers": [
+            "Sie singt laut."
+          ]
+        },
+        {
+          "id": "4-2-04",
+          "prompt": "Вы (Sie) идете быстро.",
+          "mode": "translate",
+          "answers": [
+            "Sie gehen schnell."
+          ]
+        },
+        {
+          "id": "4-2-05",
+          "prompt": "Вы (Ihr) продаете хорошо.",
+          "mode": "translate",
+          "answers": [
+            "Ihr verkauft gut."
+          ]
+        },
+        {
+          "id": "4-2-06",
+          "prompt": "Они покупают машину.",
+          "mode": "translate",
+          "answers": [
+            "Sie kaufen das Auto."
+          ]
+        },
+        {
+          "id": "4-2-07",
+          "prompt": "Я пишу красиво.",
+          "mode": "translate",
+          "answers": [
+            "Ich schreibe schön."
+          ]
+        },
+        {
+          "id": "4-2-08",
+          "prompt": "Ты заказываешь книгу.",
+          "mode": "translate",
+          "answers": [
+            "Du bestellst das Buch."
+          ]
+        },
+        {
+          "id": "4-2-09",
+          "prompt": "Вы (Ihr) спрашиваете тихо.",
+          "mode": "translate",
+          "answers": [
+            "Ihr fragt leise."
+          ]
+        },
+        {
+          "id": "4-2-10",
+          "prompt": "Они отвечают громко.",
+          "mode": "translate",
+          "answers": [
+            "Sie antworten laut."
+          ]
+        },
+        {
+          "id": "4-2-11",
+          "prompt": "Ты получаешь много.",
+          "mode": "translate",
+          "answers": [
+            "Du bekommst viel."
+          ]
+        },
+        {
+          "id": "4-2-12",
+          "prompt": "Он получает мало.",
+          "mode": "translate",
+          "answers": [
+            "Er bekommt wenig."
+          ]
+        },
+        {
+          "id": "4-2-13",
+          "prompt": "Мы покупаем дешево.",
+          "mode": "translate",
+          "answers": [
+            "Wir kaufen billig."
+          ]
+        },
+        {
+          "id": "4-2-14",
+          "prompt": "Они продают дорого.",
+          "mode": "translate",
+          "answers": [
+            "Sie verkaufen teuer."
+          ]
+        },
+        {
+          "id": "4-2-15",
+          "prompt": "Вы (Ihr) играете хорошо.",
+          "mode": "translate",
+          "answers": [
+            "Ihr spielt gut."
+          ]
+        },
+        {
+          "id": "4-2-16",
+          "prompt": "Я пою громко.",
+          "mode": "translate",
+          "answers": [
+            "Ich singe laut."
+          ]
+        },
+        {
+          "id": "4-2-17",
+          "prompt": "Ты поешь тихо.",
+          "mode": "translate",
+          "answers": [
+            "Du singst leise."
+          ]
+        },
+        {
+          "id": "4-2-18",
+          "prompt": "Она отвечает быстро.",
+          "mode": "translate",
+          "answers": [
+            "Sie antwortet schnell."
+          ]
+        },
+        {
+          "id": "4-2-19",
+          "prompt": "Я играю хорошо.",
+          "mode": "translate",
+          "answers": [
+            "Ich spiele gut."
+          ]
+        },
+        {
+          "id": "4-2-20",
+          "prompt": "Мы много танцуем.",
+          "mode": "translate",
+          "answers": [
+            "Wir tanzen viel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-3",
+      "title": "Подлежащее с артиклем",
+      "items": [
+        {
+          "id": "4-3-01",
+          "prompt": "Папа пишет быстро",
+          "mode": "translate",
+          "answers": [
+            "Der Vater schreibt schnell."
+          ]
+        },
+        {
+          "id": "4-3-02",
+          "prompt": "Мама поет красиво",
+          "mode": "translate",
+          "answers": [
+            "Die Mutter singt schön."
+          ]
+        },
+        {
+          "id": "4-3-03",
+          "prompt": "Брат играет хорошо",
+          "mode": "translate",
+          "answers": [
+            "Der Bruder spielt gut."
+          ]
+        },
+        {
+          "id": "4-3-04",
+          "prompt": "Сестра танцует хорошо",
+          "mode": "translate",
+          "answers": [
+            "Die Schwester tanzt gut."
+          ]
+        },
+        {
+          "id": "4-3-05",
+          "prompt": "Бабушка лежит",
+          "mode": "translate",
+          "answers": [
+            "Die Oma liegt."
+          ]
+        },
+        {
+          "id": "4-3-06",
+          "prompt": "Дедушка сидит",
+          "mode": "translate",
+          "answers": [
+            "Der Opa sitzt."
+          ]
+        },
+        {
+          "id": "4-3-07",
+          "prompt": "Мужчина продает дорого",
+          "mode": "translate",
+          "answers": [
+            "Der Mann verkauft teuer."
+          ]
+        },
+        {
+          "id": "4-3-08",
+          "prompt": "Женщина покупает дешево",
+          "mode": "translate",
+          "answers": [
+            "Die Frau kauft billig."
+          ]
+        },
+        {
+          "id": "4-3-09",
+          "prompt": "Мальчик поет громко",
+          "mode": "translate",
+          "answers": [
+            "Der Junge singt laut."
+          ]
+        },
+        {
+          "id": "4-3-10",
+          "prompt": "Девочка танцует плохо",
+          "mode": "translate",
+          "answers": [
+            "Das Mädchen tanzt schlecht."
+          ]
+        },
+        {
+          "id": "4-3-11",
+          "prompt": "Кошка лежит",
+          "mode": "translate",
+          "answers": [
+            "Die Katze liegt."
+          ]
+        },
+        {
+          "id": "4-3-12",
+          "prompt": "Собака играет",
+          "mode": "translate",
+          "answers": [
+            "Der Hund spielt."
+          ]
+        },
+        {
+          "id": "4-3-13",
+          "prompt": "Мама заказывает книгу",
+          "mode": "translate",
+          "answers": [
+            "Die Mutter bestellt ein Buch."
+          ]
+        },
+        {
+          "id": "4-3-14",
+          "prompt": "Папа покупает машину",
+          "mode": "translate",
+          "answers": [
+            "Der Vater kauft ein Auto."
+          ]
+        },
+        {
+          "id": "4-3-15",
+          "prompt": "Дедушка спрашивает громко",
+          "mode": "translate",
+          "answers": [
+            "Der Opa fragt laut."
+          ]
+        },
+        {
+          "id": "4-3-16",
+          "prompt": "Бабушка отвечает тихо",
+          "mode": "translate",
+          "answers": [
+            "Die Oma antwortet leise."
+          ]
+        },
+        {
+          "id": "4-3-17",
+          "prompt": "Брат пишет медленно",
+          "mode": "translate",
+          "answers": [
+            "Der Bruder schreibt langsam."
+          ]
+        },
+        {
+          "id": "4-3-18",
+          "prompt": "Сестра слышит",
+          "mode": "translate",
+          "answers": [
+            "Die Schwester hört."
+          ]
+        },
+        {
+          "id": "4-3-19",
+          "prompt": "Собака пьет много",
+          "mode": "translate",
+          "answers": [
+            "Der Hund trinkt viel."
+          ]
+        },
+        {
+          "id": "4-3-20",
+          "prompt": "Кошка прыгает высоко",
+          "mode": "translate",
+          "answers": [
+            "Die Katze springt hoch."
+          ]
+        }
+      ]
+    }
+  ],
+  "5": [
+    {
+      "id": "5-1",
+      "title": "Спряжение новых глаголов",
+      "items": [
+        {
+          "id": "5-1-01",
+          "prompt": "Проспрягайте geben, fahren и lesen. Отметьте, в каких лицах меняется гласная.",
+          "mode": "spoken",
+          "answers": [
+            "du gibst · er gibt / du fährst · er fährt / du liest · er liest. Сравните: wir geben, wir fahren, wir lesen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5-2",
+      "title": "Чередование e → i / ie",
+      "items": [
+        {
+          "id": "5-2-01",
+          "prompt": "Ты ешь много",
+          "mode": "translate",
+          "answers": [
+            "Du isst viel."
+          ]
+        },
+        {
+          "id": "5-2-02",
+          "prompt": "Она ест мало",
+          "mode": "translate",
+          "answers": [
+            "Sie isst wenig."
+          ]
+        },
+        {
+          "id": "5-2-03",
+          "prompt": "Ты даешь книгу",
+          "mode": "translate",
+          "answers": [
+            "Du gibst ein Buch."
+          ]
+        },
+        {
+          "id": "5-2-04",
+          "prompt": "Она дает машину",
+          "mode": "translate",
+          "answers": [
+            "Sie gibt ein Auto."
+          ]
+        },
+        {
+          "id": "5-2-05",
+          "prompt": "Ты берешь машину",
+          "mode": "translate",
+          "answers": [
+            "Du nimmst ein Auto."
+          ]
+        },
+        {
+          "id": "5-2-06",
+          "prompt": "Он берет книгу",
+          "mode": "translate",
+          "answers": [
+            "Er nimmt ein Buch."
+          ]
+        },
+        {
+          "id": "5-2-07",
+          "prompt": "Ты встречаешь подругу",
+          "mode": "translate",
+          "answers": [
+            "Du triffst eine Freundin."
+          ]
+        },
+        {
+          "id": "5-2-08",
+          "prompt": "Он встречает ребенка",
+          "mode": "translate",
+          "answers": [
+            "Er trifft ein Kind."
+          ]
+        },
+        {
+          "id": "5-2-09",
+          "prompt": "Ты говоришь быстро",
+          "mode": "translate",
+          "answers": [
+            "Du sprichst schnell."
+          ]
+        },
+        {
+          "id": "5-2-10",
+          "prompt": "Она говорит медленно",
+          "mode": "translate",
+          "answers": [
+            "Sie spricht langsam."
+          ]
+        },
+        {
+          "id": "5-2-11",
+          "prompt": "Ты забываешь редко",
+          "mode": "translate",
+          "answers": [
+            "Du vergisst selten."
+          ]
+        },
+        {
+          "id": "5-2-12",
+          "prompt": "Он забывает часто",
+          "mode": "translate",
+          "answers": [
+            "Er vergisst oft."
+          ]
+        },
+        {
+          "id": "5-2-13",
+          "prompt": "Ты помогаешь сегодня",
+          "mode": "translate",
+          "answers": [
+            "Du hilfst heute."
+          ]
+        },
+        {
+          "id": "5-2-14",
+          "prompt": "Он помогает завтра",
+          "mode": "translate",
+          "answers": [
+            "Er hilft morgen."
+          ]
+        },
+        {
+          "id": "5-2-15",
+          "prompt": "Ты говоришь громко",
+          "mode": "translate",
+          "answers": [
+            "Du sprichst laut."
+          ]
+        },
+        {
+          "id": "5-2-16",
+          "prompt": "Она говорит тихо",
+          "mode": "translate",
+          "answers": [
+            "Sie spricht leise."
+          ]
+        },
+        {
+          "id": "5-2-17",
+          "prompt": "Ты бросаешь далеко",
+          "mode": "translate",
+          "answers": [
+            "Du wirfst weit."
+          ]
+        },
+        {
+          "id": "5-2-18",
+          "prompt": "Она бросает близко",
+          "mode": "translate",
+          "answers": [
+            "Sie wirft nah."
+          ]
+        },
+        {
+          "id": "5-2-19",
+          "prompt": "Ты видишь хорошо",
+          "mode": "translate",
+          "answers": [
+            "Du siehst gut."
+          ]
+        },
+        {
+          "id": "5-2-20",
+          "prompt": "Она видит плохо",
+          "mode": "translate",
+          "answers": [
+            "Sie sieht schlecht."
+          ]
+        },
+        {
+          "id": "5-2-21",
+          "prompt": "Ты читаешь правильно",
+          "mode": "translate",
+          "answers": [
+            "Du liest richtig."
+          ]
+        },
+        {
+          "id": "5-2-22",
+          "prompt": "Она читает неправильно",
+          "mode": "translate",
+          "answers": [
+            "Sie liest falsch."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5-3",
+      "title": "Чередование a → ä и глагол laufen",
+      "items": [
+        {
+          "id": "5-3-01",
+          "prompt": "Ты бегаешь медленно",
+          "mode": "translate",
+          "answers": [
+            "Du läufst langsam."
+          ]
+        },
+        {
+          "id": "5-3-02",
+          "prompt": "Она бегает быстро",
+          "mode": "translate",
+          "answers": [
+            "Sie läuft schnell."
+          ]
+        },
+        {
+          "id": "5-3-03",
+          "prompt": "Ты падаешь часто",
+          "mode": "translate",
+          "answers": [
+            "Du fällst oft."
+          ]
+        },
+        {
+          "id": "5-3-04",
+          "prompt": "Она падает редко",
+          "mode": "translate",
+          "answers": [
+            "Sie fällt selten."
+          ]
+        },
+        {
+          "id": "5-3-05",
+          "prompt": "Ты спишь много",
+          "mode": "translate",
+          "answers": [
+            "Du schläfst viel."
+          ]
+        },
+        {
+          "id": "5-3-06",
+          "prompt": "Он спит мало",
+          "mode": "translate",
+          "answers": [
+            "Er schläft wenig."
+          ]
+        },
+        {
+          "id": "5-3-07",
+          "prompt": "Ты растешь быстро",
+          "mode": "translate",
+          "answers": [
+            "Du wächst schnell."
+          ]
+        },
+        {
+          "id": "5-3-08",
+          "prompt": "Она растет медленно",
+          "mode": "translate",
+          "answers": [
+            "Sie wächst langsam."
+          ]
+        },
+        {
+          "id": "5-3-09",
+          "prompt": "Ты моешь машину",
+          "mode": "translate",
+          "answers": [
+            "Du wäschst das Auto."
+          ]
+        },
+        {
+          "id": "5-3-10",
+          "prompt": "Она моет квартиру",
+          "mode": "translate",
+          "answers": [
+            "Sie wäscht die Wohnung."
+          ]
+        },
+        {
+          "id": "5-3-11",
+          "prompt": "Ты едешь быстро",
+          "mode": "translate",
+          "answers": [
+            "Du fährst schnell."
+          ]
+        },
+        {
+          "id": "5-3-12",
+          "prompt": "Она едет медленно",
+          "mode": "translate",
+          "answers": [
+            "Sie fährt langsam."
+          ]
+        },
+        {
+          "id": "5-3-13",
+          "prompt": "Ты ловишь книгу",
+          "mode": "translate",
+          "answers": [
+            "Du fängst das Buch."
+          ]
+        },
+        {
+          "id": "5-3-14",
+          "prompt": "Она ловит кошку",
+          "mode": "translate",
+          "answers": [
+            "Sie fängt die Katze."
+          ]
+        },
+        {
+          "id": "5-3-15",
+          "prompt": "Она спит долго",
+          "mode": "translate",
+          "answers": [
+            "Sie schläft lange."
+          ]
+        },
+        {
+          "id": "5-3-16",
+          "prompt": "Он сейчас спит",
+          "mode": "translate",
+          "answers": [
+            "Er schläft jetzt."
+          ]
+        },
+        {
+          "id": "5-3-17",
+          "prompt": "Ты ездишь правильно",
+          "mode": "translate",
+          "answers": [
+            "Du fährst richtig."
+          ]
+        },
+        {
+          "id": "5-3-18",
+          "prompt": "Он ездит неправильно",
+          "mode": "translate",
+          "answers": [
+            "Er fährt falsch."
+          ]
+        },
+        {
+          "id": "5-3-19",
+          "prompt": "Ты носишь брюки",
+          "mode": "translate",
+          "answers": [
+            "Du trägst die Hose."
+          ]
+        },
+        {
+          "id": "5-3-20",
+          "prompt": "Она носит платье",
+          "mode": "translate",
+          "answers": [
+            "Sie trägt das Kleid."
+          ]
+        }
+      ]
+    }
+  ],
+  "6": [
+    {
+      "id": "6-1",
+      "title": "Спряжение модальных глаголов",
+      "items": [
+        {
+          "id": "6-1-01",
+          "prompt": "Проспрягайте können, dürfen, müssen, sollen, wollen и употребите формы möchten с личными местоимениями.",
+          "mode": "spoken",
+          "answers": [
+            "Например: ich kann, du kannst, er kann, wir können, ihr könnt, sie können."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6-2",
+      "title": "Können или dürfen",
+      "items": [
+        {
+          "id": "6-2-01",
+          "prompt": "Ему можно быстро бегать",
+          "mode": "translate",
+          "answers": [
+            "Er darf schnell laufen."
+          ]
+        },
+        {
+          "id": "6-2-02",
+          "prompt": "Она умеет красиво петь",
+          "mode": "translate",
+          "answers": [
+            "Sie kann schön singen."
+          ]
+        },
+        {
+          "id": "6-2-03",
+          "prompt": "Нам можно громко петь",
+          "mode": "translate",
+          "answers": [
+            "Wir dürfen laut singen."
+          ]
+        },
+        {
+          "id": "6-2-04",
+          "prompt": "Он умеет быстро бегать",
+          "mode": "translate",
+          "answers": [
+            "Er kann schnell laufen."
+          ]
+        },
+        {
+          "id": "6-2-05",
+          "prompt": "Им можно тихо поиграть",
+          "mode": "translate",
+          "answers": [
+            "Sie dürfen leise spielen."
+          ]
+        },
+        {
+          "id": "6-2-06",
+          "prompt": "Ему можно спросить",
+          "mode": "translate",
+          "answers": [
+            "Er darf fragen."
+          ]
+        },
+        {
+          "id": "6-2-07",
+          "prompt": "Мы умеем хорошо танцевать",
+          "mode": "translate",
+          "answers": [
+            "Wir können gut tanzen."
+          ]
+        },
+        {
+          "id": "6-2-08",
+          "prompt": "Я могу ответить",
+          "mode": "translate",
+          "answers": [
+            "Ich kann antworten."
+          ]
+        },
+        {
+          "id": "6-2-09",
+          "prompt": "Она может быстро читать",
+          "mode": "translate",
+          "answers": [
+            "Sie kann schnell lesen."
+          ]
+        },
+        {
+          "id": "6-2-10",
+          "prompt": "Он может много выпить",
+          "mode": "translate",
+          "answers": [
+            "Er kann viel trinken."
+          ]
+        },
+        {
+          "id": "6-2-11",
+          "prompt": "Отец умеет быстро ездить",
+          "mode": "translate",
+          "answers": [
+            "Der Vater kann schnell fahren."
+          ]
+        },
+        {
+          "id": "6-2-12",
+          "prompt": "Мама умеет хорошо готовить",
+          "mode": "translate",
+          "answers": [
+            "Die Mutter kann gut kochen."
+          ]
+        },
+        {
+          "id": "6-2-13",
+          "prompt": "Дедушка может долго спать",
+          "mode": "translate",
+          "answers": [
+            "Der Opa kann lange schlafen."
+          ]
+        },
+        {
+          "id": "6-2-14",
+          "prompt": "Брат может высоко прыгать",
+          "mode": "translate",
+          "answers": [
+            "Der Bruder kann hoch springen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6-3",
+      "title": "Sollen или müssen",
+      "items": [
+        {
+          "id": "6-3-01",
+          "prompt": "Он обязан учить немецкий",
+          "mode": "translate",
+          "answers": [
+            "Er soll Deutsch lernen."
+          ]
+        },
+        {
+          "id": "6-3-02",
+          "prompt": "Она обязана хорошо танцевать",
+          "mode": "translate",
+          "answers": [
+            "Sie soll gut tanzen."
+          ]
+        },
+        {
+          "id": "6-3-03",
+          "prompt": "Я должен хорошо учиться",
+          "mode": "translate",
+          "answers": [
+            "Ich muss gut lernen."
+          ]
+        },
+        {
+          "id": "6-3-04",
+          "prompt": "Я должен сегодня играть",
+          "mode": "translate",
+          "answers": [
+            "Ich muss heute spielen."
+          ]
+        },
+        {
+          "id": "6-3-05",
+          "prompt": "Ты обязан завтра помочь",
+          "mode": "translate",
+          "answers": [
+            "Du sollst morgen helfen."
+          ]
+        },
+        {
+          "id": "6-3-06",
+          "prompt": "Она должна сегодня написать",
+          "mode": "translate",
+          "answers": [
+            "Sie muss heute schreiben."
+          ]
+        },
+        {
+          "id": "6-3-07",
+          "prompt": "Вам (ihr) надо покушать",
+          "mode": "translate",
+          "answers": [
+            "Ihr müsst essen."
+          ]
+        },
+        {
+          "id": "6-3-08",
+          "prompt": "Они обязаны прийти!",
+          "mode": "translate",
+          "answers": [
+            "Sie sollen kommen!"
+          ]
+        },
+        {
+          "id": "6-3-09",
+          "prompt": "Ты должен помочь",
+          "mode": "translate",
+          "answers": [
+            "Du musst helfen."
+          ]
+        },
+        {
+          "id": "6-3-10",
+          "prompt": "Мы обязаны работать",
+          "mode": "translate",
+          "answers": [
+            "Wir sollen arbeiten."
+          ]
+        },
+        {
+          "id": "6-3-11",
+          "prompt": "Ты обязан учить немецкий!",
+          "mode": "translate",
+          "answers": [
+            "Du sollst Deutsch lernen."
+          ]
+        },
+        {
+          "id": "6-3-12",
+          "prompt": "Она обязана помочь",
+          "mode": "translate",
+          "answers": [
+            "Sie soll helfen."
+          ]
+        },
+        {
+          "id": "6-3-13",
+          "prompt": "Тебе надо учить немецкий",
+          "mode": "translate",
+          "answers": [
+            "Du musst Deutsch lernen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6-4",
+      "title": "Mögen, möchten или wollen",
+      "items": [
+        {
+          "id": "6-4-01",
+          "prompt": "Я люблю пиццу",
+          "mode": "translate",
+          "answers": [
+            "Ich mag Pizza"
+          ]
+        },
+        {
+          "id": "6-4-02",
+          "prompt": "Я хочу купить пиццу",
+          "mode": "translate",
+          "answers": [
+            "Ich will Pizza kaufen."
+          ]
+        },
+        {
+          "id": "6-4-03",
+          "prompt": "Я хотел бы заказать пиццу",
+          "mode": "translate",
+          "answers": [
+            "Ich möchte Pizza bestellen."
+          ]
+        },
+        {
+          "id": "6-4-04",
+          "prompt": "Она любит учить английский",
+          "mode": "translate",
+          "answers": [
+            "Sie mag Englisch lernen."
+          ]
+        },
+        {
+          "id": "6-4-05",
+          "prompt": "Он хотел бы учить немецкий",
+          "mode": "translate",
+          "answers": [
+            "Er möchte Deutsch lernen."
+          ]
+        },
+        {
+          "id": "6-4-06",
+          "prompt": "Она хотела бы танцевать",
+          "mode": "translate",
+          "answers": [
+            "Sie möchte tanzen."
+          ]
+        },
+        {
+          "id": "6-4-07",
+          "prompt": "Мы хотим сегодня купить велосипед",
+          "mode": "translate",
+          "answers": [
+            "Wir wollen heute ein Fahrrad kaufen."
+          ]
+        },
+        {
+          "id": "6-4-08",
+          "prompt": "Он хочет есть",
+          "mode": "translate",
+          "answers": [
+            "Er will essen."
+          ]
+        },
+        {
+          "id": "6-4-09",
+          "prompt": "Ты любишь петь",
+          "mode": "translate",
+          "answers": [
+            "Du magst singen."
+          ]
+        },
+        {
+          "id": "6-4-10",
+          "prompt": "Я хочу пить",
+          "mode": "translate",
+          "answers": [
+            "Ich will trinken."
+          ]
+        },
+        {
+          "id": "6-4-11",
+          "prompt": "Мы хотим купить машину",
+          "mode": "translate",
+          "answers": [
+            "Wir wollen ein Auto kaufen."
+          ]
+        },
+        {
+          "id": "6-4-12",
+          "prompt": "Мы хотели бы выпить колы",
+          "mode": "translate",
+          "answers": [
+            "Wir möchten Cola trinken."
+          ]
+        },
+        {
+          "id": "6-4-13",
+          "prompt": "Они хотят помочь",
+          "mode": "translate",
+          "answers": [
+            "Sie wollen helfen."
+          ]
+        },
+        {
+          "id": "6-4-14",
+          "prompt": "Я люблю учить немецкий",
+          "mode": "translate",
+          "answers": [
+            "Ich mag Deutsch lernen."
+          ]
+        },
+        {
+          "id": "6-4-15",
+          "prompt": "Вы (ihr) любите танцевать",
+          "mode": "translate",
+          "answers": [
+            "Ihr mögt tanzen."
+          ]
+        },
+        {
+          "id": "6-4-16",
+          "prompt": "Они хотят купить машину",
+          "mode": "translate",
+          "answers": [
+            "Sie wollen ein Auto kaufen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6-5",
+      "title": "Спряжение wissen",
+      "items": [
+        {
+          "id": "6-5-01",
+          "prompt": "Скажите «я знаю это» и «этого я не знаю». Повторите c du, er, sie, wir, ihr и sie.",
+          "mode": "spoken",
+          "answers": [
+            "Ich weiß das. Du weißt das. Er weiß das. Sie weiß das. Wir wissen das. Ihr wisst das. Sie wissen das.\nDas weiß ich nicht. Das weißt du nicht. Das weiß er nicht. Das weiß sie nicht. Das wissen wir nicht. Das wisst ihr nicht. Das wissen sie nicht."
+          ]
+        }
+      ]
+    }
+  ],
+  "7": [
+    {
+      "id": "7-1",
+      "title": "Притяжательные формы по образцу",
+      "items": [
+        {
+          "id": "7-1-01",
+          "prompt": "Скажите «это мой …» с каждым новым предметом одежды из PDF. Затем повторите с du и wir.",
+          "mode": "spoken",
+          "answers": [
+            "Das ist mein Anzug. Das ist deine Mütze. Das sind unsere Schuhe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7-2",
+      "title": "Чей это предмет",
+      "items": [
+        {
+          "id": "7-2-01",
+          "prompt": "Это мой костюм",
+          "mode": "translate",
+          "answers": [
+            "Das ist mein Anzug."
+          ]
+        },
+        {
+          "id": "7-2-02",
+          "prompt": "Это твой свитер",
+          "mode": "translate",
+          "answers": [
+            "Das ist dein Pullover."
+          ]
+        },
+        {
+          "id": "7-2-03",
+          "prompt": "Это его шляпа",
+          "mode": "translate",
+          "answers": [
+            "Das ist sein Hut."
+          ]
+        },
+        {
+          "id": "7-2-04",
+          "prompt": "Это ее юбка",
+          "mode": "translate",
+          "answers": [
+            "Das ist ihr Rock."
+          ]
+        },
+        {
+          "id": "7-2-05",
+          "prompt": "Это наше пальто",
+          "mode": "translate",
+          "answers": [
+            "Das ist unser Mantel."
+          ]
+        },
+        {
+          "id": "7-2-06",
+          "prompt": "Это ваш шарф",
+          "mode": "translate",
+          "answers": [
+            "Das ist euer Schal."
+          ]
+        },
+        {
+          "id": "7-2-07",
+          "prompt": "Это их рубашка",
+          "mode": "translate",
+          "answers": [
+            "Das ist ihr Hemd."
+          ]
+        },
+        {
+          "id": "7-2-08",
+          "prompt": "Это мое платье",
+          "mode": "translate",
+          "answers": [
+            "Das ist mein Kleid."
+          ]
+        },
+        {
+          "id": "7-2-09",
+          "prompt": "Это твоя футболка",
+          "mode": "translate",
+          "answers": [
+            "Das ist dein T-Shirt."
+          ]
+        },
+        {
+          "id": "7-2-10",
+          "prompt": "Это ее блузка",
+          "mode": "translate",
+          "answers": [
+            "Das ist ihre Bluse."
+          ]
+        },
+        {
+          "id": "7-2-11",
+          "prompt": "Это его штаны",
+          "mode": "translate",
+          "answers": [
+            "Das ist seine Hose"
+          ]
+        },
+        {
+          "id": "7-2-12",
+          "prompt": "Это наша куртка",
+          "mode": "translate",
+          "answers": [
+            "Das ist unsere Jacke"
+          ]
+        },
+        {
+          "id": "7-2-13",
+          "prompt": "Это ваша одежда",
+          "mode": "translate",
+          "answers": [
+            "Das ist eure Kleidung."
+          ]
+        },
+        {
+          "id": "7-2-14",
+          "prompt": "Это их шапка",
+          "mode": "translate",
+          "answers": [
+            "Das ist ihre Mütze."
+          ]
+        },
+        {
+          "id": "7-2-15",
+          "prompt": "Это ее колготки",
+          "mode": "translate",
+          "answers": [
+            "Das ist ihre Strumpfhose."
+          ]
+        },
+        {
+          "id": "7-2-16",
+          "prompt": "Это мои джинсы (Pl)",
+          "mode": "translate",
+          "answers": [
+            "Das sind meine Jeans."
+          ]
+        },
+        {
+          "id": "7-2-17",
+          "prompt": "Это мои ботинки (Pl)",
+          "mode": "translate",
+          "answers": [
+            "Das sind meine Schuhe."
+          ]
+        },
+        {
+          "id": "7-2-18",
+          "prompt": "Это твои носки (Pl)",
+          "mode": "translate",
+          "answers": [
+            "Das sind deine Socken."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7-3",
+      "title": "Описываем одежду",
+      "items": [
+        {
+          "id": "7-3-01",
+          "prompt": "Мои носки старые",
+          "mode": "translate",
+          "answers": [
+            "Meine Socken sind alt."
+          ]
+        },
+        {
+          "id": "7-3-02",
+          "prompt": "Наша шапка красивая",
+          "mode": "translate",
+          "answers": [
+            "Unsere Mütze ist schön."
+          ]
+        },
+        {
+          "id": "7-3-03",
+          "prompt": "Ее колготки дешевые",
+          "mode": "translate",
+          "answers": [
+            "Ihre Strumpfhose ist billig."
+          ]
+        },
+        {
+          "id": "7-3-04",
+          "prompt": "Твои ботинки новые (Pl)",
+          "mode": "translate",
+          "answers": [
+            "Deine Schuhe sind neu."
+          ]
+        },
+        {
+          "id": "7-3-05",
+          "prompt": "Его джинсы дорогие (Pl)",
+          "mode": "translate",
+          "answers": [
+            "Seine Jeans sind teuer."
+          ]
+        },
+        {
+          "id": "7-3-06",
+          "prompt": "Ваша одежда грязная",
+          "mode": "translate",
+          "answers": [
+            "Eure Kleidung ist schmutzig."
+          ]
+        },
+        {
+          "id": "7-3-07",
+          "prompt": "Их куртка чистая",
+          "mode": "translate",
+          "answers": [
+            "Ihre Jacke ist sauber."
+          ]
+        },
+        {
+          "id": "7-3-08",
+          "prompt": "Мои штаны новые",
+          "mode": "translate",
+          "answers": [
+            "Meine Hose ist neu."
+          ]
+        },
+        {
+          "id": "7-3-09",
+          "prompt": "Твоя блузка старая",
+          "mode": "translate",
+          "answers": [
+            "Deine Bluse ist alt."
+          ]
+        },
+        {
+          "id": "7-3-10",
+          "prompt": "Его футболка дешевая",
+          "mode": "translate",
+          "answers": [
+            "Sein T-Shirt ist billig."
+          ]
+        },
+        {
+          "id": "7-3-11",
+          "prompt": "Ее платье дорогое",
+          "mode": "translate",
+          "answers": [
+            "Ihr Kleid ist teuer."
+          ]
+        },
+        {
+          "id": "7-3-12",
+          "prompt": "Моя рубашка белая",
+          "mode": "translate",
+          "answers": [
+            "Mein Hemd ist weiß."
+          ]
+        },
+        {
+          "id": "7-3-13",
+          "prompt": "Твой шарф черный",
+          "mode": "translate",
+          "answers": [
+            "Dein Schal ist schwarz."
+          ]
+        },
+        {
+          "id": "7-3-14",
+          "prompt": "Его пальто серое",
+          "mode": "translate",
+          "answers": [
+            "Sein Mantel ist grau."
+          ]
+        },
+        {
+          "id": "7-3-15",
+          "prompt": "Ее юбка коричневая",
+          "mode": "translate",
+          "answers": [
+            "Ihr Rock ist braun."
+          ]
+        },
+        {
+          "id": "7-3-16",
+          "prompt": "Его шляпа зеленая",
+          "mode": "translate",
+          "answers": [
+            "Sein Hut ist grün."
+          ]
+        },
+        {
+          "id": "7-3-17",
+          "prompt": "Мой свитер красный",
+          "mode": "translate",
+          "answers": [
+            "Mein Pullover ist rot."
+          ]
+        },
+        {
+          "id": "7-3-18",
+          "prompt": "Его костюм зеленый",
+          "mode": "translate",
+          "answers": [
+            "Sein Anzug ist grün."
+          ]
+        },
+        {
+          "id": "7-3-19",
+          "prompt": "Их одежда оранжевая",
+          "mode": "translate",
+          "answers": [
+            "Ihre Kleidung ist orange."
+          ]
+        },
+        {
+          "id": "7-3-20",
+          "prompt": "Ее джинсы голубые (Pl)",
+          "mode": "translate",
+          "answers": [
+            "Ihre Jeans sind blau."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7-4",
+      "title": "Передаём значение «свой»",
+      "items": [
+        {
+          "id": "7-4-01",
+          "prompt": "У моего папы есть машина. Он продает свою машину.",
+          "mode": "translate",
+          "answers": [
+            "Mein Vater hat ein Auto. Er verkauft sein Auto."
+          ]
+        },
+        {
+          "id": "7-4-02",
+          "prompt": "У моего друга есть велосипед. Он продает свой велосипед.",
+          "mode": "translate",
+          "answers": [
+            "Mein Freund hat ein Rad. Er verkauft sein Rad."
+          ]
+        },
+        {
+          "id": "7-4-03",
+          "prompt": "У меня есть дом. Я продаю свой дом.",
+          "mode": "translate",
+          "answers": [
+            "Ich habe ein Haus. Ich verkaufe mein Haus."
+          ]
+        },
+        {
+          "id": "7-4-04",
+          "prompt": "У твоей сестры есть кошка. Она продает свою кошку.",
+          "mode": "translate",
+          "answers": [
+            "Deine Schwester hat eine Katze. Sie verkauft ihre Katze."
+          ]
+        },
+        {
+          "id": "7-4-05",
+          "prompt": "У тебя есть сестра. Ты любишь свою сестру.",
+          "mode": "translate",
+          "answers": [
+            "Du hast eine Schwester. Du magst deine Schwester."
+          ]
+        },
+        {
+          "id": "7-4-06",
+          "prompt": "У его брата есть дом. Он продает свой дом.",
+          "mode": "translate",
+          "answers": [
+            "Sein Bruder hat ein Haus. Er verkauft sein Haus."
+          ]
+        },
+        {
+          "id": "7-4-07",
+          "prompt": "У ее мамы есть машина. Она продает свою машину.",
+          "mode": "translate",
+          "answers": [
+            "Ihre Mutter hat ein Auto. Sie verkauft ihr Auto."
+          ]
+        },
+        {
+          "id": "7-4-08",
+          "prompt": "У нас есть квартира. Мы продаем свою квартиру.",
+          "mode": "translate",
+          "answers": [
+            "Wir haben eine Wohnung. Wir verkaufen unsere Wohnung."
+          ]
+        },
+        {
+          "id": "7-4-09",
+          "prompt": "У вас есть корабль. Вы продаете свой корабль.",
+          "mode": "translate",
+          "answers": [
+            "Ihr habt ein Schiff. Ihr verkauft euer Schiff."
+          ]
+        },
+        {
+          "id": "7-4-10",
+          "prompt": "У наших друзей есть квартира. Они продают свою квартиру.",
+          "mode": "translate",
+          "answers": [
+            "Unsere Freunde haben eine Wohnung. Sie verkaufen ihre Wohnung."
+          ]
+        }
+      ]
+    }
+  ],
+  "3": [
+    {
+      "id": "3-1",
+      "title": "Формы sein",
+      "items": [
+        {
+          "id": "3-1-01",
+          "prompt": "Я хороший.",
+          "mode": "translate",
+          "answers": [
+            "Ich bin gut."
+          ]
+        },
+        {
+          "id": "3-1-02",
+          "prompt": "Ты умный.",
+          "mode": "translate",
+          "answers": [
+            "Du bist klug."
+          ]
+        },
+        {
+          "id": "3-1-03",
+          "prompt": "Он старый",
+          "mode": "translate",
+          "answers": [
+            "Er ist alt"
+          ]
+        },
+        {
+          "id": "3-1-04",
+          "prompt": "Она красивая",
+          "mode": "translate",
+          "answers": [
+            "Sie ist schön"
+          ]
+        },
+        {
+          "id": "3-1-05",
+          "prompt": "Оно большое",
+          "mode": "translate",
+          "answers": [
+            "Es ist groß"
+          ]
+        },
+        {
+          "id": "3-1-06",
+          "prompt": "Мы молодые",
+          "mode": "translate",
+          "answers": [
+            "Wir sind jung."
+          ]
+        },
+        {
+          "id": "3-1-07",
+          "prompt": "Вы (Ihr) веселые",
+          "mode": "translate",
+          "answers": [
+            "Ihr seid lustig."
+          ]
+        },
+        {
+          "id": "3-1-08",
+          "prompt": "Они глупые",
+          "mode": "translate",
+          "answers": [
+            "Sie sind dumm"
+          ]
+        },
+        {
+          "id": "3-1-09",
+          "prompt": "Ты далеко",
+          "mode": "translate",
+          "answers": [
+            "Du bist weit"
+          ]
+        },
+        {
+          "id": "3-1-10",
+          "prompt": "Она близко",
+          "mode": "translate",
+          "answers": [
+            "Sie ist nah"
+          ]
+        },
+        {
+          "id": "3-1-11",
+          "prompt": "Он высокий",
+          "mode": "translate",
+          "answers": [
+            "Er ist groß."
+          ]
+        },
+        {
+          "id": "3-1-12",
+          "prompt": "Мы умные",
+          "mode": "translate",
+          "answers": [
+            "Wir sind klug"
+          ]
+        },
+        {
+          "id": "3-1-13",
+          "prompt": "Вы (Sie) старые",
+          "mode": "translate",
+          "answers": [
+            "Sie sind alt."
+          ]
+        },
+        {
+          "id": "3-1-14",
+          "prompt": "Я веселый.",
+          "mode": "translate",
+          "answers": [
+            "Ich bin lustig."
+          ]
+        },
+        {
+          "id": "3-1-15",
+          "prompt": "Ты высокий.",
+          "mode": "translate",
+          "answers": [
+            "Du bist groß."
+          ]
+        },
+        {
+          "id": "3-1-16",
+          "prompt": "Мы близко.",
+          "mode": "translate",
+          "answers": [
+            "Wir sind nah"
+          ]
+        },
+        {
+          "id": "3-1-17",
+          "prompt": "Ты веселый.",
+          "mode": "translate",
+          "answers": [
+            "Du bist lustig"
+          ]
+        },
+        {
+          "id": "3-1-18",
+          "prompt": "Она далеко.",
+          "mode": "translate",
+          "answers": [
+            "Sie ist weit"
+          ]
+        },
+        {
+          "id": "3-1-19",
+          "prompt": "Он скучный.",
+          "mode": "translate",
+          "answers": [
+            "Er ist langweilig"
+          ]
+        },
+        {
+          "id": "3-1-20",
+          "prompt": "Они старые.",
+          "mode": "translate",
+          "answers": [
+            "Sie sind alt"
+          ]
+        },
+        {
+          "id": "3-1-21",
+          "prompt": "Вы (Ihr) молодые.",
+          "mode": "translate",
+          "answers": [
+            "Ihr seid jung."
+          ]
+        },
+        {
+          "id": "3-1-22",
+          "prompt": "Ты большой",
+          "mode": "translate",
+          "answers": [
+            "Du bist groß"
+          ]
+        },
+        {
+          "id": "3-1-23",
+          "prompt": "Я маленький.",
+          "mode": "translate",
+          "answers": [
+            "Ich bin klein"
+          ]
+        },
+        {
+          "id": "3-1-24",
+          "prompt": "Мы большие.",
+          "mode": "translate",
+          "answers": [
+            "Wir sind groß"
+          ]
+        },
+        {
+          "id": "3-1-25",
+          "prompt": "Я умный.",
+          "mode": "translate",
+          "answers": [
+            "Ich bin klug"
+          ]
+        },
+        {
+          "id": "3-1-26",
+          "prompt": "Ты низкий.",
+          "mode": "translate",
+          "answers": [
+            "Du bist klein."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-2",
+      "title": "Определённый артикль и sein",
+      "items": [
+        {
+          "id": "3-2-01",
+          "prompt": "Машина плохая.",
+          "mode": "translate",
+          "answers": [
+            "Das Auto ist schlecht."
+          ]
+        },
+        {
+          "id": "3-2-02",
+          "prompt": "Дом большой.",
+          "mode": "translate",
+          "answers": [
+            "Das Haus ist groß."
+          ]
+        },
+        {
+          "id": "3-2-03",
+          "prompt": "Квартира хорошая.",
+          "mode": "translate",
+          "answers": [
+            "Die Wohnung ist gut."
+          ]
+        },
+        {
+          "id": "3-2-04",
+          "prompt": "Комната маленькая.",
+          "mode": "translate",
+          "answers": [
+            "Das Zimmer ist klein."
+          ]
+        },
+        {
+          "id": "3-2-05",
+          "prompt": "Мужчина молодой.",
+          "mode": "translate",
+          "answers": [
+            "Der Mann ist jung."
+          ]
+        },
+        {
+          "id": "3-2-06",
+          "prompt": "Дом новый.",
+          "mode": "translate",
+          "answers": [
+            "Das Haus ist neu."
+          ]
+        },
+        {
+          "id": "3-2-07",
+          "prompt": "Бабушка старая.",
+          "mode": "translate",
+          "answers": [
+            "Die Oma ist alt."
+          ]
+        },
+        {
+          "id": "3-2-08",
+          "prompt": "Собака умная.",
+          "mode": "translate",
+          "answers": [
+            "Der Hund ist klug."
+          ]
+        },
+        {
+          "id": "3-2-09",
+          "prompt": "Кошка глупая.",
+          "mode": "translate",
+          "answers": [
+            "Die Katze ist dumm."
+          ]
+        },
+        {
+          "id": "3-2-10",
+          "prompt": "Мальчик веселый.",
+          "mode": "translate",
+          "answers": [
+            "Der Junge ist lustig"
+          ]
+        },
+        {
+          "id": "3-2-11",
+          "prompt": "Девочка грустная.",
+          "mode": "translate",
+          "answers": [
+            "Das Mädchen ist traurig."
+          ]
+        },
+        {
+          "id": "3-2-12",
+          "prompt": "Кошка толстая.",
+          "mode": "translate",
+          "answers": [
+            "Die Katze ist dick."
+          ]
+        },
+        {
+          "id": "3-2-13",
+          "prompt": "Собака худая.",
+          "mode": "translate",
+          "answers": [
+            "Der Hund ist dünn."
+          ]
+        },
+        {
+          "id": "3-2-14",
+          "prompt": "Мама красивая.",
+          "mode": "translate",
+          "answers": [
+            "Die Mutter ist schön."
+          ]
+        },
+        {
+          "id": "3-2-15",
+          "prompt": "Ребенок красивый.",
+          "mode": "translate",
+          "answers": [
+            "Das Kind ist schön."
+          ]
+        },
+        {
+          "id": "3-2-16",
+          "prompt": "Дом высокий.",
+          "mode": "translate",
+          "answers": [
+            "Das Haus ist hoch."
+          ]
+        },
+        {
+          "id": "3-2-17",
+          "prompt": "Мальчик низкий.",
+          "mode": "translate",
+          "answers": [
+            "Der Junge ist klein."
+          ]
+        },
+        {
+          "id": "3-2-18",
+          "prompt": "Дом близко.",
+          "mode": "translate",
+          "answers": [
+            "Das Haus ist nah."
+          ]
+        },
+        {
+          "id": "3-2-19",
+          "prompt": "Машина далеко.",
+          "mode": "translate",
+          "answers": [
+            "Das Auto ist weit."
+          ]
+        },
+        {
+          "id": "3-2-20",
+          "prompt": "Машина быстрая.",
+          "mode": "translate",
+          "answers": [
+            "Das Auto ist schnell."
+          ]
+        },
+        {
+          "id": "3-2-21",
+          "prompt": "Автобус медленный.",
+          "mode": "translate",
+          "answers": [
+            "Der Bus ist langsam."
+          ]
+        },
+        {
+          "id": "3-2-22",
+          "prompt": "Книга интересная.",
+          "mode": "translate",
+          "answers": [
+            "Das Buch ist interessant."
+          ]
+        },
+        {
+          "id": "3-2-23",
+          "prompt": "Фильм скучный.",
+          "mode": "translate",
+          "answers": [
+            "Der Film ist langweilig."
+          ]
+        },
+        {
+          "id": "3-2-24",
+          "prompt": "Машина тяжелая.",
+          "mode": "translate",
+          "answers": [
+            "Das Auto ist schwer."
+          ]
+        },
+        {
+          "id": "3-2-25",
+          "prompt": "Велосипед медленный.",
+          "mode": "translate",
+          "answers": [
+            "Das Fahrrad ist langsam."
+          ]
+        },
+        {
+          "id": "3-2-26",
+          "prompt": "Книга легкая.",
+          "mode": "translate",
+          "answers": [
+            "Das Buch ist leicht."
+          ]
+        },
+        {
+          "id": "3-2-27",
+          "prompt": "Комната большая.",
+          "mode": "translate",
+          "answers": [
+            "Das Zimmer ist groß."
+          ]
+        },
+        {
+          "id": "3-2-28",
+          "prompt": "Корабль быстрый.",
+          "mode": "translate",
+          "answers": [
+            "Das Schiff ist schnell."
+          ]
+        },
+        {
+          "id": "3-2-29",
+          "prompt": "Брат умный.",
+          "mode": "translate",
+          "answers": [
+            "Der Bruder ist klug."
+          ]
+        },
+        {
+          "id": "3-2-30",
+          "prompt": "Сестра веселая.",
+          "mode": "translate",
+          "answers": [
+            "Die Schwester ist lustig."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-3",
+      "title": "Неопределённый артикль и haben",
+      "items": [
+        {
+          "id": "3-3-01",
+          "prompt": "У меня есть сестра.",
+          "mode": "translate",
+          "answers": [
+            "Ich habe eine Schwester."
+          ]
+        },
+        {
+          "id": "3-3-02",
+          "prompt": "У тебя есть кошка",
+          "mode": "translate",
+          "answers": [
+            "Du hast eine Katze."
+          ]
+        },
+        {
+          "id": "3-3-03",
+          "prompt": "У него есть машина.",
+          "mode": "translate",
+          "answers": [
+            "Er hat ein Auto."
+          ]
+        },
+        {
+          "id": "3-3-04",
+          "prompt": "У нее есть велосипед.",
+          "mode": "translate",
+          "answers": [
+            "Sie hat ein Fahrrad."
+          ]
+        },
+        {
+          "id": "3-3-05",
+          "prompt": "У нас есть дом.",
+          "mode": "translate",
+          "answers": [
+            "Wir haben ein Haus."
+          ]
+        },
+        {
+          "id": "3-3-06",
+          "prompt": "У Вас (Sie) есть машина.",
+          "mode": "translate",
+          "answers": [
+            "Sie haben ein Auto."
+          ]
+        },
+        {
+          "id": "3-3-07",
+          "prompt": "У вас (Ihr) есть ребенок.",
+          "mode": "translate",
+          "answers": [
+            "Ihr habt ein Kind."
+          ]
+        },
+        {
+          "id": "3-3-08",
+          "prompt": "У него есть комната.",
+          "mode": "translate",
+          "answers": [
+            "Er hat ein Zimmer."
+          ]
+        },
+        {
+          "id": "3-3-09",
+          "prompt": "У нее есть кошка.",
+          "mode": "translate",
+          "answers": [
+            "Sie hat eine Katze."
+          ]
+        },
+        {
+          "id": "3-3-10",
+          "prompt": "У меня есть книга.",
+          "mode": "translate",
+          "answers": [
+            "Ich habe ein Buch."
+          ]
+        },
+        {
+          "id": "3-3-11",
+          "prompt": "У тебя есть жена.",
+          "mode": "translate",
+          "answers": [
+            "Du hast eine Frau."
+          ]
+        },
+        {
+          "id": "3-3-12",
+          "prompt": "У нас есть корабль",
+          "mode": "translate",
+          "answers": [
+            "Wir haben ein Schiff."
+          ]
+        },
+        {
+          "id": "3-3-13",
+          "prompt": "У них есть комната.",
+          "mode": "translate",
+          "answers": [
+            "Sie haben ein Zimmer."
+          ]
+        },
+        {
+          "id": "3-3-14",
+          "prompt": "У Вас (Sie) есть кошка.",
+          "mode": "translate",
+          "answers": [
+            "Sie haben eine Katze."
+          ]
+        },
+        {
+          "id": "3-3-15",
+          "prompt": "У тебя есть сестра.",
+          "mode": "translate",
+          "answers": [
+            "Du hast eine Schwester."
+          ]
+        },
+        {
+          "id": "3-3-16",
+          "prompt": "У них есть машина.",
+          "mode": "translate",
+          "answers": [
+            "Sie haben ein Auto."
+          ]
+        },
+        {
+          "id": "3-3-17",
+          "prompt": "У тебя есть бабушка.",
+          "mode": "translate",
+          "answers": [
+            "Du hast eine Oma."
+          ]
+        },
+        {
+          "id": "3-3-18",
+          "prompt": "У него есть квартира.",
+          "mode": "translate",
+          "answers": [
+            "Er hat eine Wohnung."
+          ]
+        },
+        {
+          "id": "3-3-19",
+          "prompt": "У нее есть дом.",
+          "mode": "translate",
+          "answers": [
+            "Sie hat ein Haus."
+          ]
+        },
+        {
+          "id": "3-3-20",
+          "prompt": "У тебя есть квартира.",
+          "mode": "translate",
+          "answers": [
+            "Du hast eine Wohnung."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-4",
+      "title": "Род и местоимения",
+      "items": [
+        {
+          "id": "3-4-01",
+          "prompt": "У нас есть машина. Она новая.",
+          "mode": "translate",
+          "answers": [
+            "Wir haben ein Auto. Es ist neu."
+          ]
+        },
+        {
+          "id": "3-4-02",
+          "prompt": "У меня есть кошка. Она красивая.",
+          "mode": "translate",
+          "answers": [
+            "Ich habe eine Katze. Sie ist schön."
+          ]
+        },
+        {
+          "id": "3-4-03",
+          "prompt": "У тебя есть корабль. Он большой.",
+          "mode": "translate",
+          "answers": [
+            "Du hast ein Schiff. Es ist groß."
+          ]
+        },
+        {
+          "id": "3-4-04",
+          "prompt": "У вас (Ihr) есть бабушка. Она старая.",
+          "mode": "translate",
+          "answers": [
+            "Ihr habt eine Oma. Sie ist alt."
+          ]
+        },
+        {
+          "id": "3-4-05",
+          "prompt": "У него есть ребенок. Он маленький.",
+          "mode": "translate",
+          "answers": [
+            "Er hat ein Kind. Es ist klein."
+          ]
+        },
+        {
+          "id": "3-4-06",
+          "prompt": "У меня есть сестра. Она веселая.",
+          "mode": "translate",
+          "answers": [
+            "Ich habe eine Schwester. Sie ist lustig."
+          ]
+        },
+        {
+          "id": "3-4-07",
+          "prompt": "У нее есть корабль. Он медленный.",
+          "mode": "translate",
+          "answers": [
+            "Sie hat ein Schiff. Es ist langsam."
+          ]
+        },
+        {
+          "id": "3-4-08",
+          "prompt": "У нас есть квартира. Она большая.",
+          "mode": "translate",
+          "answers": [
+            "Wir haben eine Wohnung. Sie ist groß."
+          ]
+        },
+        {
+          "id": "3-4-09",
+          "prompt": "У меня есть дом. Он красивый.",
+          "mode": "translate",
+          "answers": [
+            "Ich habe ein Haus. Es ist schön."
+          ]
+        },
+        {
+          "id": "3-4-10",
+          "prompt": "У тебя есть комната. Она большая.",
+          "mode": "translate",
+          "answers": [
+            "Du hast ein Zimmer. Es ist groß."
+          ]
+        },
+        {
+          "id": "3-4-11",
+          "prompt": "У меня есть книга. Она интересная.",
+          "mode": "translate",
+          "answers": [
+            "Ich habe ein Buch. Es ist interessant."
+          ]
+        },
+        {
+          "id": "3-4-12",
+          "prompt": "У него есть велосипед. Он маленький.",
+          "mode": "translate",
+          "answers": [
+            "Er hat ein Rad. Es ist klein."
+          ]
+        },
+        {
+          "id": "3-4-13",
+          "prompt": "У них есть сестра. Она молодая.",
+          "mode": "translate",
+          "answers": [
+            "Sie haben eine Schwester. Sie ist jung."
+          ]
+        }
+      ]
+    }
+  ],
+  "8": [
+    {
+      "id": "8-1",
+      "title": "Вопросы без вопросительного слова",
+      "items": [
+        {
+          "id": "8-1-01",
+          "prompt": "Ты сильный?",
+          "mode": "translate",
+          "answers": [
+            "Bist du stark?"
+          ]
+        },
+        {
+          "id": "8-1-02",
+          "prompt": "Она молодая?",
+          "mode": "translate",
+          "answers": [
+            "Ist sie jung?"
+          ]
+        },
+        {
+          "id": "8-1-03",
+          "prompt": "Он сильный?",
+          "mode": "translate",
+          "answers": [
+            "Ist er stark?"
+          ]
+        },
+        {
+          "id": "8-1-04",
+          "prompt": "Твой папа умный?",
+          "mode": "translate",
+          "answers": [
+            "Ist dein Vater klug?"
+          ]
+        },
+        {
+          "id": "8-1-05",
+          "prompt": "Ее мама красивая?",
+          "mode": "translate",
+          "answers": [
+            "Ist ihre Mutter schön?"
+          ]
+        },
+        {
+          "id": "8-1-06",
+          "prompt": "У вас (ihr) есть квартира?",
+          "mode": "translate",
+          "answers": [
+            "Habt ihr eine Wohnung?"
+          ]
+        },
+        {
+          "id": "8-1-07",
+          "prompt": "У тебя есть машина?",
+          "mode": "translate",
+          "answers": [
+            "Hast du ein Auto?"
+          ]
+        },
+        {
+          "id": "8-1-08",
+          "prompt": "У твоего папы есть сестра?",
+          "mode": "translate",
+          "answers": [
+            "Hat dein Vater eine Schwester?"
+          ]
+        },
+        {
+          "id": "8-1-09",
+          "prompt": "У его сестры есть кошка?",
+          "mode": "translate",
+          "answers": [
+            "Hat seine Schwester eine Katze?"
+          ]
+        },
+        {
+          "id": "8-1-10",
+          "prompt": "Ты спишь?",
+          "mode": "translate",
+          "answers": [
+            "Schläfst du?"
+          ]
+        },
+        {
+          "id": "8-1-11",
+          "prompt": "Он ездит быстро?",
+          "mode": "translate",
+          "answers": [
+            "Fährt er schnell?"
+          ]
+        },
+        {
+          "id": "8-1-12",
+          "prompt": "Ты покупаешь мою машину?",
+          "mode": "translate",
+          "answers": [
+            "Kaufst du mein Auto?"
+          ]
+        },
+        {
+          "id": "8-1-13",
+          "prompt": "Она поет хорошо?",
+          "mode": "translate",
+          "answers": [
+            "Singt sie gut?"
+          ]
+        },
+        {
+          "id": "8-1-14",
+          "prompt": "Ты едешь?",
+          "mode": "translate",
+          "answers": [
+            "Fährst du?"
+          ]
+        },
+        {
+          "id": "8-1-15",
+          "prompt": "Вы (Sie) пьете чай?",
+          "mode": "translate",
+          "answers": [
+            "Trinken Sie Tee?"
+          ]
+        },
+        {
+          "id": "8-1-16",
+          "prompt": "Ты читаешь?",
+          "mode": "translate",
+          "answers": [
+            "Liest du?"
+          ]
+        },
+        {
+          "id": "8-1-17",
+          "prompt": "Ты хочешь поиграть?",
+          "mode": "translate",
+          "answers": [
+            "Willst du spielen?"
+          ]
+        },
+        {
+          "id": "8-1-18",
+          "prompt": "Ей можно здесь бегать?",
+          "mode": "translate",
+          "answers": [
+            "Darf sie hier laufen?"
+          ]
+        },
+        {
+          "id": "8-1-19",
+          "prompt": "Вы (Ihr) можете помочь?",
+          "mode": "translate",
+          "answers": [
+            "Könnt ihr helfen?"
+          ]
+        },
+        {
+          "id": "8-1-20",
+          "prompt": "Ты хочешь тоже заказать?",
+          "mode": "translate",
+          "answers": [
+            "Willst du auch bestellen?"
+          ]
+        },
+        {
+          "id": "8-1-21",
+          "prompt": "Должен ли я помочь?",
+          "mode": "translate",
+          "answers": [
+            "Soll ich helfen?"
+          ]
+        },
+        {
+          "id": "8-1-22",
+          "prompt": "Ты должен учить немецкий?",
+          "mode": "translate",
+          "answers": [
+            "Musst du Deutsch lernen?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8-2",
+      "title": "Вопросительное слово и порядок слов",
+      "items": [
+        {
+          "id": "8-2-01",
+          "prompt": "Почему ты такой сильный?",
+          "mode": "translate",
+          "answers": [
+            "Warum bist du so stark?"
+          ]
+        },
+        {
+          "id": "8-2-02",
+          "prompt": "Почему он такой слабый?",
+          "mode": "translate",
+          "answers": [
+            "Warum ist er so schwach?"
+          ]
+        },
+        {
+          "id": "8-2-03",
+          "prompt": "Как давно у тебя эта машина?",
+          "mode": "translate",
+          "answers": [
+            "Wie lange hast du dein Auto?"
+          ]
+        },
+        {
+          "id": "8-2-04",
+          "prompt": "Когда ты спишь?",
+          "mode": "translate",
+          "answers": [
+            "Wann schläfst du?"
+          ]
+        },
+        {
+          "id": "8-2-05",
+          "prompt": "Где ты покупаешь машину?",
+          "mode": "translate",
+          "answers": [
+            "Wo kaufst du das Auto?"
+          ]
+        },
+        {
+          "id": "8-2-06",
+          "prompt": "Где ты едешь?",
+          "mode": "translate",
+          "answers": [
+            "Wo fährst du?"
+          ]
+        },
+        {
+          "id": "8-2-07",
+          "prompt": "Где ты хочешь играть?",
+          "mode": "translate",
+          "answers": [
+            "Wo willst du spielen?"
+          ]
+        },
+        {
+          "id": "8-2-08",
+          "prompt": "Кому можно здесь бегать?",
+          "mode": "translate",
+          "answers": [
+            "Wer darf hier laufen?"
+          ]
+        },
+        {
+          "id": "8-2-09",
+          "prompt": "Когда вы (ihr) можете помочь?",
+          "mode": "translate",
+          "answers": [
+            "Wann könnt ihr helfen?"
+          ]
+        },
+        {
+          "id": "8-2-10",
+          "prompt": "Что ты хочешь заказать?",
+          "mode": "translate",
+          "answers": [
+            "Was möchtest du bestellen?"
+          ]
+        },
+        {
+          "id": "8-2-11",
+          "prompt": "Кому я должен помочь?",
+          "mode": "translate",
+          "answers": [
+            "Wem soll ich helfen?"
+          ]
+        },
+        {
+          "id": "8-2-12",
+          "prompt": "Почему я должен учить немецкий?",
+          "mode": "translate",
+          "answers": [
+            "Warum soll ich Deutsch lernen?"
+          ]
+        },
+        {
+          "id": "8-2-13",
+          "prompt": "Кто хочет танцевать?",
+          "mode": "translate",
+          "answers": [
+            "Wer will tanzen?"
+          ]
+        },
+        {
+          "id": "8-2-14",
+          "prompt": "Что ты хочешь заказать?",
+          "mode": "translate",
+          "answers": [
+            "Was möchtest du bestellen?"
+          ]
+        },
+        {
+          "id": "8-2-15",
+          "prompt": "Кому ты даришь машину?",
+          "mode": "translate",
+          "answers": [
+            "Wem schenkst du das Auto?"
+          ]
+        },
+        {
+          "id": "8-2-16",
+          "prompt": "Где он живет?",
+          "mode": "translate",
+          "answers": [
+            "Wo wohnt er?"
+          ]
+        },
+        {
+          "id": "8-2-17",
+          "prompt": "Где она играет?",
+          "mode": "translate",
+          "answers": [
+            "Wo spielt sie?"
+          ]
+        },
+        {
+          "id": "8-2-18",
+          "prompt": "Как долго он учит немецкий?",
+          "mode": "translate",
+          "answers": [
+            "Wie lange lernt er Deutsch?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8-3",
+      "title": "Вопросы с du и er",
+      "items": [
+        {
+          "id": "8-3-01",
+          "prompt": "Как тебя зовут?",
+          "mode": "translate",
+          "answers": [
+            "Wie heißt du?"
+          ]
+        },
+        {
+          "id": "8-3-02",
+          "prompt": "Где ты живешь?",
+          "mode": "translate",
+          "answers": [
+            "Wo wohnst du?"
+          ]
+        },
+        {
+          "id": "8-3-03",
+          "prompt": "Что ты делаешь?",
+          "mode": "translate",
+          "answers": [
+            "Was machst du?"
+          ]
+        },
+        {
+          "id": "8-3-04",
+          "prompt": "Кому ты помогаешь?",
+          "mode": "translate",
+          "answers": [
+            "Wem hilfst du?"
+          ]
+        },
+        {
+          "id": "8-3-05",
+          "prompt": "Кого ты любишь?",
+          "mode": "translate",
+          "answers": [
+            "Wen liebst du?"
+          ]
+        },
+        {
+          "id": "8-3-06",
+          "prompt": "Откуда ты едешь?",
+          "mode": "translate",
+          "answers": [
+            "Woher fährst du?"
+          ]
+        },
+        {
+          "id": "8-3-07",
+          "prompt": "Куда ты идешь?",
+          "mode": "translate",
+          "answers": [
+            "Wohin gehst du?"
+          ]
+        },
+        {
+          "id": "8-3-08",
+          "prompt": "Сколько ты уже учишь немецкий?",
+          "mode": "translate",
+          "answers": [
+            "Wie lange lernst du schon Deutsch?"
+          ]
+        },
+        {
+          "id": "8-3-09",
+          "prompt": "Сколько ты спишь?",
+          "mode": "translate",
+          "answers": [
+            "Wie lange schläfst du?"
+          ]
+        },
+        {
+          "id": "8-3-10",
+          "prompt": "Когда ты приедешь?",
+          "mode": "translate",
+          "answers": [
+            "Wann kommst du?"
+          ]
+        },
+        {
+          "id": "8-3-11",
+          "prompt": "Как его зовут?",
+          "mode": "translate",
+          "answers": [
+            "Wie heißt er?"
+          ]
+        },
+        {
+          "id": "8-3-12",
+          "prompt": "Где он живет?",
+          "mode": "translate",
+          "answers": [
+            "Wo wohnt er?"
+          ]
+        },
+        {
+          "id": "8-3-13",
+          "prompt": "Что он делает?",
+          "mode": "translate",
+          "answers": [
+            "Was macht er?"
+          ]
+        },
+        {
+          "id": "8-3-14",
+          "prompt": "Кому он помогает?",
+          "mode": "translate",
+          "answers": [
+            "Wem hilft er?"
+          ]
+        },
+        {
+          "id": "8-3-15",
+          "prompt": "Кого он любит?",
+          "mode": "translate",
+          "answers": [
+            "Wen liebt er?"
+          ]
+        },
+        {
+          "id": "8-3-16",
+          "prompt": "Откуда он едет?",
+          "mode": "translate",
+          "answers": [
+            "Woher fährt er?"
+          ]
+        },
+        {
+          "id": "8-3-17",
+          "prompt": "Куда он идет?",
+          "mode": "translate",
+          "answers": [
+            "Wohin geht er?"
+          ]
+        },
+        {
+          "id": "8-3-18",
+          "prompt": "Сколько он уже учит немецкий?",
+          "mode": "translate",
+          "answers": [
+            "Wie lange lernt er schon Deutsch?"
+          ]
+        },
+        {
+          "id": "8-3-19",
+          "prompt": "Сколько он спит?",
+          "mode": "translate",
+          "answers": [
+            "Wie lange schläft er?"
+          ]
+        },
+        {
+          "id": "8-3-20",
+          "prompt": "Когда он приедет?",
+          "mode": "translate",
+          "answers": [
+            "Wann kommt er?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8-4",
+      "title": "Вопросы с другими местоимениями",
+      "items": [
+        {
+          "id": "8-4-01",
+          "prompt": "Возьмите первые десять вопросов из предыдущего раздела и задайте каждый с sie (она), ihr (вы) и sie (они).",
+          "mode": "spoken",
+          "answers": [
+            "Wie heißt sie? Wie heißt ihr? Wie heißen sie? · Wo wohnt sie? Wo wohnt ihr? Wo wohnen sie?"
+          ]
+        }
+      ]
+    }
+  ],
+  "white": [
+    {
+      "id": "white-1",
+      "title": "Sein и haben",
+      "items": [
+        {
+          "id": "white-1-01",
+          "prompt": "У меня есть сестра. Она хорошая.",
+          "mode": "translate",
+          "answers": [
+            "Ich habe eine Schwester. Sie ist gut."
+          ]
+        },
+        {
+          "id": "white-1-02",
+          "prompt": "У тебя есть ребенок. Он милый.",
+          "mode": "translate",
+          "answers": [
+            "Du hast ein Kind. Es ist nett."
+          ]
+        },
+        {
+          "id": "white-1-03",
+          "prompt": "У него есть корабль. Он белый.",
+          "mode": "translate",
+          "answers": [
+            "Er hat ein Schiff. Es ist weiß."
+          ]
+        },
+        {
+          "id": "white-1-04",
+          "prompt": "У нее есть кукла. Она новая.",
+          "mode": "translate",
+          "answers": [
+            "Sie hat eine Puppe. Sie ist neu."
+          ]
+        },
+        {
+          "id": "white-1-05",
+          "prompt": "У нас есть велосипед. Он красивый.",
+          "mode": "translate",
+          "answers": [
+            "Wir haben ein Rad. Es ist schön.",
+            "Wir haben ein Fahrrad. Es ist schön."
+          ]
+        },
+        {
+          "id": "white-1-06",
+          "prompt": "У вас есть машина. Она старая.",
+          "mode": "translate",
+          "answers": [
+            "Ihr habt ein Auto. Es ist alt."
+          ]
+        },
+        {
+          "id": "white-1-07",
+          "prompt": "У них есть друзья. Они веселые.",
+          "mode": "translate",
+          "answers": [
+            "Sie haben Freunde. Sie sind lustig."
+          ]
+        },
+        {
+          "id": "white-1-08",
+          "prompt": "У них есть книга. Она интересная.",
+          "mode": "translate",
+          "answers": [
+            "Sie haben ein Buch. Es ist interessant."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-2",
+      "title": "Спряжение глаголов",
+      "items": [
+        {
+          "id": "white-2-01",
+          "prompt": "Я ем много. Она ест мало.",
+          "mode": "translate",
+          "answers": [
+            "Ich esse viel. Sie isst wenig."
+          ]
+        },
+        {
+          "id": "white-2-02",
+          "prompt": "Ты берешь машину. Я беру велосипед.",
+          "mode": "translate",
+          "answers": [
+            "Du nimmst das Auto. Ich nehme das Fahrrad.",
+            "Du nimmst das Auto. Ich nehme ein Fahrrad.",
+            "Du nimmst ein Auto. Ich nehme ein Rad."
+          ]
+        },
+        {
+          "id": "white-2-03",
+          "prompt": "Он говорит громко. Я говорю тихо.",
+          "mode": "translate",
+          "answers": [
+            "Er spricht laut. Ich spreche leise."
+          ]
+        },
+        {
+          "id": "white-2-04",
+          "prompt": "Я вижу хорошо. Ты видишь плохо.",
+          "mode": "translate",
+          "answers": [
+            "Ich sehe gut. Du siehst schlecht."
+          ]
+        },
+        {
+          "id": "white-2-05",
+          "prompt": "Ты читаешь быстро. Мы читаем медленно.",
+          "mode": "translate",
+          "answers": [
+            "Du liest schnell. Wir lesen langsam."
+          ]
+        },
+        {
+          "id": "white-2-06",
+          "prompt": "Он помогает всегда. Ты помогаешь редко.",
+          "mode": "translate",
+          "answers": [
+            "Er hilft immer. Du hilfst selten."
+          ]
+        },
+        {
+          "id": "white-2-07",
+          "prompt": "Я ношу брюки. Она носит платье.",
+          "mode": "translate",
+          "answers": [
+            "Ich trage eine Hose. Sie trägt ein Kleid.",
+            "Ich trage die Hose. Sie trägt das Kleid."
+          ]
+        },
+        {
+          "id": "white-2-08",
+          "prompt": "Я ношу джинсы. Ты носишь рубашку.",
+          "mode": "translate",
+          "answers": [
+            "Ich trage Jeans. Du trägst ein Hemd.",
+            "Ich trage Jeans. Du trägst das Hemd."
+          ]
+        },
+        {
+          "id": "white-2-09",
+          "prompt": "Мы едем сегодня. Он едет завтра.",
+          "mode": "translate",
+          "answers": [
+            "Wir fahren heute. Er fährt morgen."
+          ]
+        },
+        {
+          "id": "white-2-10",
+          "prompt": "Ты спишь много. Она спит мало.",
+          "mode": "translate",
+          "answers": [
+            "Du schläfst viel. Sie schläft wenig."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-3",
+      "title": "Модальные глаголы",
+      "items": [
+        {
+          "id": "white-3-01",
+          "prompt": "Я могу хорошо танцевать.",
+          "mode": "translate",
+          "answers": [
+            "Ich kann gut tanzen."
+          ]
+        },
+        {
+          "id": "white-3-02",
+          "prompt": "Мне можно громко петь.",
+          "mode": "translate",
+          "answers": [
+            "Ich darf laut singen."
+          ]
+        },
+        {
+          "id": "white-3-03",
+          "prompt": "Мы хотим играть.",
+          "mode": "translate",
+          "answers": [
+            "Wir wollen spielen."
+          ]
+        },
+        {
+          "id": "white-3-04",
+          "prompt": "Я хотел бы заказать книжку.",
+          "mode": "translate",
+          "answers": [
+            "Ich möchte ein Buch bestellen."
+          ]
+        },
+        {
+          "id": "white-3-05",
+          "prompt": "Она должна учить немецкий.",
+          "mode": "translate",
+          "answers": [
+            "Sie muss Deutsch lernen."
+          ]
+        },
+        {
+          "id": "white-3-06",
+          "prompt": "Ты обязан хорошо учиться.",
+          "mode": "translate",
+          "answers": [
+            "Du sollst gut lernen."
+          ]
+        },
+        {
+          "id": "white-3-07",
+          "prompt": "Мне нравится кола.",
+          "mode": "translate",
+          "answers": [
+            "Ich mag Cola."
+          ]
+        },
+        {
+          "id": "white-3-08",
+          "prompt": "Ему нравится работать.",
+          "mode": "translate",
+          "answers": [
+            "Er mag arbeiten."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-4",
+      "title": "Притяжательные формы",
+      "items": [
+        {
+          "id": "white-4-01",
+          "prompt": "Это его друг.",
+          "mode": "translate",
+          "answers": [
+            "Das ist sein Freund."
+          ]
+        },
+        {
+          "id": "white-4-02",
+          "prompt": "Мой друг хороший.",
+          "mode": "translate",
+          "answers": [
+            "Mein Freund ist gut."
+          ]
+        },
+        {
+          "id": "white-4-03",
+          "prompt": "Твоя сестра красивая.",
+          "mode": "translate",
+          "answers": [
+            "Deine Schwester ist schön."
+          ]
+        },
+        {
+          "id": "white-4-04",
+          "prompt": "Ее квартира новая.",
+          "mode": "translate",
+          "answers": [
+            "Ihre Wohnung ist neu."
+          ]
+        },
+        {
+          "id": "white-4-05",
+          "prompt": "Наш дом большой.",
+          "mode": "translate",
+          "answers": [
+            "Unser Haus ist groß"
+          ]
+        },
+        {
+          "id": "white-4-06",
+          "prompt": "Их ребенок милый.",
+          "mode": "translate",
+          "answers": [
+            "Ihr Kind ist nett."
+          ]
+        },
+        {
+          "id": "white-4-07",
+          "prompt": "Ваш велосипед плохой.",
+          "mode": "translate",
+          "answers": [
+            "Euer Fahrrad ist schlecht."
+          ]
+        },
+        {
+          "id": "white-4-08",
+          "prompt": "Моя шапка чистая.",
+          "mode": "translate",
+          "answers": [
+            "Meine Mütze ist sauber."
+          ]
+        },
+        {
+          "id": "white-4-09",
+          "prompt": "Твое пальто грязное.",
+          "mode": "translate",
+          "answers": [
+            "Dein Mantel ist schmutzig."
+          ]
+        },
+        {
+          "id": "white-4-10",
+          "prompt": "Его куртка белая.",
+          "mode": "translate",
+          "answers": [
+            "Seine Jacke ist weiß."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-5",
+      "title": "Вопросы",
+      "items": [
+        {
+          "id": "white-5-01",
+          "prompt": "У тебя есть кошка?",
+          "mode": "translate",
+          "answers": [
+            "Hast du eine Katze?"
+          ]
+        },
+        {
+          "id": "white-5-02",
+          "prompt": "У него есть корабль?",
+          "mode": "translate",
+          "answers": [
+            "Hat er ein Schiff?"
+          ]
+        },
+        {
+          "id": "white-5-03",
+          "prompt": "Его сестра красивая?",
+          "mode": "translate",
+          "answers": [
+            "Ist seine Schwester schön?"
+          ]
+        },
+        {
+          "id": "white-5-04",
+          "prompt": "Твоя машина хорошая?",
+          "mode": "translate",
+          "answers": [
+            "Ist dein Auto gut?"
+          ]
+        },
+        {
+          "id": "white-5-05",
+          "prompt": "Ты ешь много?",
+          "mode": "translate",
+          "answers": [
+            "Isst du viel?"
+          ]
+        },
+        {
+          "id": "white-5-06",
+          "prompt": "Почему ты говоришь громко?",
+          "mode": "translate",
+          "answers": [
+            "Warum sprichst du laut?"
+          ]
+        },
+        {
+          "id": "white-5-07",
+          "prompt": "Ты можешь быстро читать?",
+          "mode": "translate",
+          "answers": [
+            "Kannst du schnell lesen?"
+          ]
+        },
+        {
+          "id": "white-5-08",
+          "prompt": "Она читает быстро?",
+          "mode": "translate",
+          "answers": [
+            "Liest sie schnell?"
+          ]
+        },
+        {
+          "id": "white-5-09",
+          "prompt": "Он может помочь?",
+          "mode": "translate",
+          "answers": [
+            "Kann er helfen?"
+          ]
+        },
+        {
+          "id": "white-5-10",
+          "prompt": "Почему ты всегда носишь шапку?",
+          "mode": "translate",
+          "answers": [
+            "Warum trägst du immer eine Mütze?"
+          ]
+        },
+        {
+          "id": "white-5-11",
+          "prompt": "Это его друг?",
+          "mode": "translate",
+          "answers": [
+            "Ist das sein Freund?"
+          ]
+        },
+        {
+          "id": "white-5-12",
+          "prompt": "Ее квартира новая?",
+          "mode": "translate",
+          "answers": [
+            "Ist ihre Wohnung neu?"
+          ]
+        },
+        {
+          "id": "white-5-13",
+          "prompt": "Его костюм дорогой?",
+          "mode": "translate",
+          "answers": [
+            "Ist sein Anzug teuer?"
+          ]
+        },
+        {
+          "id": "white-5-14",
+          "prompt": "Где ты живешь?",
+          "mode": "translate",
+          "answers": [
+            "Wo wohnst du?"
+          ]
+        },
+        {
+          "id": "white-5-15",
+          "prompt": "Что ты любишь делать?",
+          "mode": "translate",
+          "answers": [
+            "Was magst du machen?"
+          ]
+        },
+        {
+          "id": "white-5-16",
+          "prompt": "Когда ты поможешь?",
+          "mode": "translate",
+          "answers": [
+            "Wann hilfst du?"
+          ]
+        },
+        {
+          "id": "white-5-17",
+          "prompt": "Откуда ты идешь?",
+          "mode": "translate",
+          "answers": [
+            "Woher kommst du?"
+          ]
+        },
+        {
+          "id": "white-5-18",
+          "prompt": "Куда ты едешь?",
+          "mode": "translate",
+          "answers": [
+            "Wohin fährst du?"
+          ]
+        },
+        {
+          "id": "white-5-19",
+          "prompt": "Как ты учишь немецкий?",
+          "mode": "translate",
+          "answers": [
+            "Wie lernst du Deutsch?"
+          ]
+        },
+        {
+          "id": "white-5-20",
+          "prompt": "Где мой шарф?",
+          "mode": "translate",
+          "answers": [
+            "Wo ist mein Schal?"
+          ]
+        },
+        {
+          "id": "white-5-21",
+          "prompt": "Ты продаешь свою машину?",
+          "mode": "translate",
+          "answers": [
+            "Verkaufst du dein Auto?"
+          ]
+        },
+        {
+          "id": "white-5-22",
+          "prompt": "Она продает свое платье?",
+          "mode": "translate",
+          "answers": [
+            "Verkauft sie ihr Kleid?"
+          ]
+        },
+        {
+          "id": "white-5-23",
+          "prompt": "Вы хотите продать свой дом?",
+          "mode": "translate",
+          "answers": [
+            "Wollt ihr euer Haus verkaufen?"
+          ]
+        },
+        {
+          "id": "white-5-24",
+          "prompt": "Что она делает?",
+          "mode": "translate",
+          "answers": [
+            "Was macht sie?"
+          ]
+        }
+      ]
+    }
+  ]
+}

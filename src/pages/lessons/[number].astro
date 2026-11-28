@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Trainer from '../../components/Trainer.astro';
+import { exercises, getAudio } from '../../lib/course';
+import { coursePath, lessonUrl } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  return (await getCollection('lessons')).map(lesson => ({ params: { number: String(lesson.data.number) }, props: { lesson } }));
+}
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+const { number, title, subtitle, goal, practice } = lesson.data;
+const audio = getAudio(number);
+const groups = exercises[String(number)];
+---
+<Layout title={title}>
+  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Урок {number} из 8</span></div>
+  <header class="lesson-hero">
+    <div><p class="eyebrow">УРОК {String(number).padStart(2,'0')}</p><h1>{title}<span>.</span></h1><p>{goal}</p></div>
+    <span class="lesson-hero-note" lang="de">{['eins','zwei','drei','vier','fünf','sechs','sieben','acht'][number - 1]}</span>
+  </header>
+  <nav class="lesson-nav" aria-label="На этой странице">
+    <a href="#theory">Теория</a>{audio.length > 0 && <a href="#audio">Аудио</a>}<a href="#exercises">Упражнения</a><a href="#practice">Речевая задача</a>
+  </nav>
+  <div class="lesson-grid">
+    <article class="panel text-content" id="theory">
+      <div class="panel-head"><h2>Теория</h2><a class="quiet-link" href={coursePath('media/pdf/lesson-' + number + '.pdf')} target="_blank" rel="noopener">Исходный PDF ↗</a></div>
+      <p class="section-note">{subtitle}</p>
+      <Content />
+    </article>
+    {audio.length > 0 && <section class="panel audio-panel" id="audio" aria-labelledby="audio-title">
+      <div class="panel-head"><h2 id="audio-title">Аудио</h2><span class="muted">{audio.length}</span></div>
+      <ul class="track-list">
+        {audio.map((track, i) => <li><details open={i === 0}><summary><span class="track-number">{track.id}</span>{track.title}</summary><audio controls preload="none" src={track.url} aria-label={track.title}></audio></details></li>)}
+      </ul>
+    </section>}
+  </div>
+  <Trainer {groups} route={String(number)} />
+  <section class="panel practice-panel" id="practice" aria-labelledby="practice-title">
+    <div class="panel-head"><h2 id="practice-title">Речевая задача</h2></div>
+    <p>{practice.prompt}</p>
+    <details class="model"><summary>Показать пример</summary><p lang="de">{practice.model}</p></details>
+    <div class="finish-row">
+      <button class="button button-dark" id="finish-lesson" data-lesson={number}>Отметить урок пройденным</button>
+      <p class="muted" id="finish-status" role="status"></p>
+      <a class="button button-outline" href={number === 8 ? coursePath('test/') : lessonUrl(number + 1)}>{number === 8 ? 'К белому тесту' : 'Следующий урок'} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Layout>
+<script>
+  import { loadProgress, saveProgress } from '../../lib/progress';
+  const finish = document.querySelector<HTMLButtonElement>('#finish-lesson')!;
+  const status = document.querySelector<HTMLElement>('#finish-status')!;
+  const n = Number(finish.dataset.lesson);
+  function render() {
+    const completed = loadProgress().completedLessons.includes(n);
+    finish.disabled = completed;
+    finish.textContent = completed ? '✓ Урок пройден' : 'Отметить урок пройденным';
+  }
+  const progress = loadProgress();
+  if (progress.lastLocation?.route !== String(n)) {
+    const previous = progress.cursors[String(n)]?.value;
+    progress.lastLocation = { route: String(n), task: previous };
+    saveProgress(progress);
+  }
+  finish.addEventListener('click', () => {
+    const state = loadProgress();
+    if (!state.completedLessons.includes(n)) state.completedLessons.push(n);
+    if (!saveProgress(state)) status.textContent = 'Не удалось записать прогресс в браузер. Его можно выгрузить в разделе «Данные прогресса».';
+    else status.textContent = 'Прогресс сохранён.';
+    render();
+  });
+  document.addEventListener('play', event => {
+    if (!(event.target instanceof HTMLAudioElement)) return;
+    for (const other of document.querySelectorAll('audio')) if (other !== event.target) other.pause();
+  }, true);
+  render();
+</script>

@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { coursePath } from '../../lib/paths';
+---
+<Layout title="Данные прогресса">
+  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Данные прогресса</span></div>
+  <header class="lesson-hero">
+    <div><p class="eyebrow">НАСТРОЙКИ</p><h1>Данные прогресса<span>.</span></h1><p>Прогресс хранится в текущем браузере. Скачайте копию, чтобы перенести её на другое устройство.</p></div>
+  </header>
+  <section class="panel progress-panel">
+    <h2>Резервная копия</h2>
+    <div class="action-row">
+      <button id="export-progress" class="button button-dark">Скачать прогресс</button>
+      <label for="import-progress" class="button button-outline">Загрузить сохранённый прогресс</label>
+      <input type="file" accept=".json,application/json" class="sr-only" id="import-progress" />
+    </div>
+    <p class="muted">Загруженная копия объединится с прогрессом в этом браузере. Для совпадающих записей сохранится более свежая версия.</p>
+    <p id="transfer-status" role="status"></p>
+  </section>
+</Layout>
+<script>
+  import { loadProgress, mergeProgress, readProgress, saveProgress } from '../../lib/progress';
+
+  const status = document.querySelector('#transfer-status')!;
+  document.querySelector('#export-progress')!.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(loadProgress(), null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'deutschkurs-progress.json';
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = 'Копия подготовлена.';
+  });
+
+  const input = document.querySelector<HTMLInputElement>('#import-progress')!;
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      const incoming = readProgress(await file.text());
+      if (!incoming) throw new Error('invalid progress');
+      const merged = mergeProgress(loadProgress(), incoming);
+      status.textContent = saveProgress(merged)
+        ? 'Прогресс загружен. Можно вернуться к маршруту.'
+        : 'Копия загружена на время этой сессии. Браузер не сохранил её между страницами.';
+    } catch {
+      status.textContent = 'Не удалось прочитать файл. Выберите JSON, скачанный из Deutschkurs.';
+    }
+  });
+</script>

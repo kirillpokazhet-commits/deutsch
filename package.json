@@ -1,0 +1,23 @@
+{
+  "name": "deutsch-kurs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:media": "node scripts/sync-media.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@playwright/test": "^1.56.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

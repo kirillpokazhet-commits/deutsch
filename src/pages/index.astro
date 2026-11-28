@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { exercises, getAudio } from '../lib/course';
+import { coursePath, lessonUrl } from '../lib/paths';
+const lessons = (await getCollection('lessons')).sort((a, b) => a.data.number - b.data.number);
+---
+<Layout title="Мой маршрут">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow"><span></span> Блок 1 · Первые фразы</p>
+      <h1>Немецкий<br />с нуля<span>.</span></h1>
+      <p>От первых звуков до своего первого диалога. Восемь уроков, практика и белый тест.</p>
+      <a class="button button-yellow" id="resume" href={lessonUrl(1)}>Начать урок 1 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-grid"></div>
+      <div class="flash flash-back"><b>Wie geht’s?</b></div>
+      <div class="flash flash-front"><b>Hallo!</b><i>Привет</i></div>
+      <div class="art-star">✳</div>
+    </div>
+  </section>
+  <div class="route-grid">
+    <section aria-labelledby="route-title" id="route">
+      <div class="section-heading"><div><p class="eyebrow">МОЙ МАРШРУТ</p><h2 id="route-title">Первые фразы</h2></div><span class="muted">8 уроков</span></div>
+      <ol class="course-list">
+        {lessons.map(({ data }) => (
+          <li>
+            <a class="lesson-row" href={lessonUrl(data.number)} data-course-lesson={data.number}>
+              <span class="lesson-num" aria-hidden="true">{String(data.number).padStart(2, '0')}</span>
+              <span class="lesson-label"><strong>{data.title}</strong><small>{data.subtitle}</small></span>
+              {getAudio(data.number).length > 0 && <span class="tag audio-tag">Аудио</span>}
+              <span class="row-status" data-lesson-status aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+        <li><a href={coursePath('test/')} class="lesson-row test-row"><span class="lesson-num" aria-hidden="true">✓</span><span class="lesson-label"><strong>Белый тест</strong><small>{exercises.white.reduce((n,g) => n+g.items.length,0)} заданий · грамматика блока</small></span><span class="row-status" aria-hidden="true">↗</span></a></li>
+      </ol>
+    </section>
+    <aside class="route-aside">
+      <section class="stat-card" aria-labelledby="stat-title">
+        <p class="eyebrow" id="stat-title">ПРОГРЕСС БЛОКА</p>
+        <div class="stat"><strong id="completed-count">0</strong><span> / 8</span></div>
+        <label class="sr-only" for="lesson-progress">Пройдено уроков</label>
+        <progress id="lesson-progress" value="0" max="8"></progress>
+        <p id="progress-caption">Пройдено 0 из 8 уроков</p>
+      </section>
+      <a class="aside-link" href={coursePath('review/')}><span class="aside-icon" aria-hidden="true">↻</span><span><strong>Повторение</strong><small id="review-caption">Здесь появятся отмеченные задания</small></span><span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</Layout>
+<script>
+  import { loadProgress, lessonState, reviewIds } from '../lib/progress';
+  import { coursePath, lessonUrl } from '../lib/paths';
+
+  const progress = loadProgress();
+  const done = new Set(progress.completedLessons);
+  const count = [...done].filter(number => number >= 1 && number <= 8).length;
+  document.querySelector('#completed-count')!.textContent = String(count);
+  document.querySelector<HTMLProgressElement>('#lesson-progress')!.value = count;
+  document.querySelector('#progress-caption')!.textContent = 'Пройдено ' + count + ' из 8 уроков';
+  for (const link of document.querySelectorAll<HTMLElement>('[data-course-lesson]')) {
+    const n = Number(link.dataset.courseLesson);
+    const state = lessonState(progress, n);
+    if (state === 'done') {
+      link.querySelector('[data-lesson-status]')!.textContent = '✓';
+      link.setAttribute('aria-label', link.querySelector('strong')!.textContent + ', пройдено');
+    }
+  }
+  const resume = document.querySelector<HTMLAnchorElement>('#resume')!;
+  const next = [1,2,3,4,5,6,7,8].find(n => !done.has(n));
+  const active = progress.lastLocation;
+  if (active && (active.route === 'white' || (active.route !== 'review' && !done.has(Number(active.route))))) {
+    resume.href = active.route === 'white' ? coursePath('test/') : lessonUrl(Number(active.route)) + (active.task ? '#exercises' : '');
+    resume.firstChild!.textContent = active.route === 'white' ? 'Открыть белый тест ' : 'Продолжить урок ' + active.route + ' ';
+  } else if (next) {
+    resume.href = lessonUrl(next);
+    resume.firstChild!.textContent = 'Начать урок ' + next + ' ';
+  } else {
+    resume.href = coursePath('test/');
+    resume.firstChild!.textContent = 'Открыть белый тест ';
+  }
+  const reviewCount = reviewIds(progress).length;
+  if (reviewCount) document.querySelector('#review-caption')!.textContent = 'Заданий в очереди: ' + reviewCount;
+</script>
