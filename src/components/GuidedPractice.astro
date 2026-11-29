@@ -1,0 +1,66 @@
+---
+import type { PracticeSet } from '../lib/guided';
+import { coursePath } from '../lib/paths';
+
+interface Props { sets: PracticeSet[]; lesson?: number; nextUrl?: string; preview?: boolean }
+const { sets, lesson, nextUrl, preview = false } = Astro.props;
+const data = JSON.stringify(sets).replaceAll('<', '\\u003c');
+---
+<section class="panel guided-panel" id={lesson ? 'guided' : 'guided-review'} aria-labelledby="guided-heading"
+  data-guided data-lesson={lesson} data-base={coursePath()} data-guided-preview={preview ? '' : undefined}>
+  <script is:inline type="application/json" data-sets set:html={data}></script>
+  <h2 id="guided-heading">{lesson ? 'Практика без печати' : 'Повторение без печати'}</h2>
+  {lesson
+    ? <p class="muted">Выбирайте ответы и собирайте фразы.</p>
+    : <p class="muted">До пяти заданий за один подход.</p>}
+  <noscript><p>Включите JavaScript, чтобы выполнять задания.</p></noscript>
+  <div data-guided-empty hidden>
+    <p>Здесь появятся задания, которые стоит повторить.</p>
+    <a class="button button-outline" href={coursePath('course/')}>Открыть курс</a>
+  </div>
+  <div data-guided-body hidden>
+    {lesson && <label class="group-label guided-set">Набор <select data-set></select></label>}
+    <div data-guided-question>
+      <p class="muted" data-guided-position></p>
+      <h3 data-guided-prompt tabindex="-1"></h3>
+      <p data-guided-context class="guided-context"></p>
+      <div data-guided-audio></div>
+      <div class="guided-selection" data-guided-selection></div>
+      <div class="guided-options" data-guided-options></div>
+      <div class="action-row guided-actions">
+        <button class="button button-dark" type="button" data-guided-check>Проверить</button>
+        <button class="button button-outline" type="button" data-guided-undo hidden>Убрать последнее</button>
+        <button class="button button-outline" type="button" data-guided-before>Назад</button>
+        <button class="button button-outline" type="button" data-guided-skip>Пропустить</button>
+      </div>
+      <div class="feedback guided-feedback" data-guided-feedback hidden>
+        <p class="feedback-label" data-guided-result tabindex="-1"></p>
+        <p class="guided-solution" data-guided-solution></p>
+        <p data-guided-explanation></p>
+        <div class="action-row guided-actions">
+          <a class="button button-outline" data-guided-rule href={lesson ? '#theory' : coursePath('course/')}>К правилу</a>
+          <button class="button button-outline" type="button" data-guided-retry>Попробовать снова</button>
+          <button class="button button-outline" type="button" data-guided-mark hidden>Добавить в повторение</button>
+          <button class="button button-dark" type="button" data-guided-next>Дальше</button>
+        </div>
+      </div>
+    </div>
+    <div data-guided-summary hidden>
+      <h3 tabindex="-1" data-guided-summary-title></h3>
+      <p data-guided-summary-count></p>
+      <div class="action-row guided-actions">
+        {lesson && <button class="button button-dark" type="button" data-guided-more>Ещё практика</button>}
+        {lesson && <button class="button button-outline" type="button" data-guided-finish>Отметить урок пройденным</button>}
+        {lesson && nextUrl && <a class="button button-outline" href={nextUrl}>Дальше по курсу</a>}
+        {lesson && <button class="button button-outline" type="button" data-guided-back>К заданиям набора</button>}
+        {!lesson && <a class="button button-dark" href={coursePath()}>На сегодня</a>}
+        {!lesson && <a class="button button-outline" href={coursePath('review/')}>Открыть следующую подборку</a>}
+      </div>
+    </div>
+    <p class="muted" data-guided-storage role="status" hidden>Браузер не сохранил ответ. Он доступен, пока страница открыта.</p>
+  </div>
+</section>
+<script>
+  import { startGuidedPractice } from '../lib/guided-player';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-guided]')) startGuidedPractice(root);
+</script>

@@ -5,10 +5,13 @@
   "scripts": {
     "sync:media": "node scripts/sync-media.mjs",
     "dev": "astro dev",
+    "design:lab": "node scripts/design-lab.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:design": "node scripts/check-design.mjs",
     "test": "vitest run",
+    "test:design": "playwright test --config playwright.design.config.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -17,6 +20,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
     "@playwright/test": "^1.56.0",
+    "axe-core": "4.14.1",
+    "postcss": "8.5.34",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"
   }

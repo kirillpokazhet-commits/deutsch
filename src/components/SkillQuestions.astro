@@ -1,13 +1,36 @@
 ---
-interface Props { id: string; questions: string[][]; }
-const { id, questions } = Astro.props;
+interface Props { id: string; questions: string[][]; alternatives?: string[][] }
+const { id, questions, alternatives } = Astro.props;
 ---
 <ol class="skill-questions">
-  {questions.map(([question, answer], index) => (
-    <li>
-      <label for={id + '-' + index}>{question}</label>
-      <textarea id={id + '-' + index} rows="2" maxlength="1000" data-skill-input placeholder="Ваш ответ"></textarea>
+  {questions.map(([question, answer], index) => {
+    const field = id + '-' + index;
+    const options = alternatives?.[index];
+    const placed = options ? [...options] : [];
+    if (options) {
+      const slot = [...answer].reduce((sum, char) => sum + char.charCodeAt(0), index) % (options.length + 1);
+      placed.splice(slot, 0, answer);
+    }
+    return <li>
+      {options ? <>
+        <fieldset class="skill-options" data-skill-choice-group>
+          <legend>{question}</legend>
+          {placed.map(option => <label>
+            <input name={field + '-choice'} type="radio" value={option} data-skill-choice data-correct={option === answer ? 'yes' : 'no'} />
+            <span lang="de">{option}</span>
+          </label>)}
+          <p role="status" data-skill-choice-status></p>
+        </fieldset>
+        <details class="model">
+          <summary>Записать свой ответ</summary>
+          <label for={field}>{question}</label>
+          <textarea id={field} rows="2" maxlength="1000" data-skill-input></textarea>
+        </details>
+      </> : <>
+        <label for={field}>{question}</label>
+        <textarea id={field} rows="2" maxlength="1000" data-skill-input placeholder="Ваш ответ"></textarea>
+      </>}
       <details class="model"><summary>Сверить ответ</summary><p lang="de">{answer}</p></details>
-    </li>
-  ))}
+    </li>;
+  })}
 </ol>

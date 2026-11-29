@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; }
+const { href } = Astro.props;
+---
+<a class="quiet-link" href={href} target="_blank" rel="noopener">
+  <slot /> <Icon name="arrow-up-right" inline /><span class="sr-only"> (откроется в новой вкладке)</span>
+</a>

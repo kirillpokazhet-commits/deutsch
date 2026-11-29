@@ -1,0 +1,365 @@
+/* Deutschkurs · Swiss Modernism. Канонические токены.
+   Правила применения и проверенные сочетания описаны в docs/design/DESIGN.md. */
+:root {
+  /* Примитивы · цвета */
+  --ds-p-color-neutral-0: #FFFFFF;
+  --ds-p-color-neutral-50: #F3F1F0;
+  --ds-p-color-neutral-200: #D5D1D0;
+  --ds-p-color-neutral-500: #817A7A;
+  --ds-p-color-neutral-700: #545254;
+  --ds-p-color-neutral-900: #181819;
+  --ds-p-color-red-50: #FAEEEF;
+  --ds-p-color-red-700: #B32130;
+  --ds-p-color-red-800: #941725;
+  --ds-p-color-green-50: #E7F2E9;
+  --ds-p-color-green-800: #245C40;
+  --ds-p-color-amber-50: #F7EFDC;
+  --ds-p-color-amber-800: #554710;
+  --ds-p-color-rust-50: #FBECE8;
+  --ds-p-color-rust-800: #8C3022;
+  --ds-p-color-blue-50: #EDF3F5;
+  --ds-p-color-blue-800: #264858;
+
+  /* Примитивы · отступы в rem при базе 16 px */
+  --ds-p-space-0: 0;
+  --ds-p-space-2: 0.125rem;
+  --ds-p-space-4: 0.25rem;
+  --ds-p-space-8: 0.5rem;
+  --ds-p-space-12: 0.75rem;
+  --ds-p-space-16: 1rem;
+  --ds-p-space-20: 1.25rem;
+  --ds-p-space-24: 1.5rem;
+  --ds-p-space-28: 1.75rem;
+  --ds-p-space-32: 2rem;
+  --ds-p-space-36: 2.25rem;
+  --ds-p-space-40: 2.5rem;
+  --ds-p-space-44: 2.75rem;
+  --ds-p-space-48: 3rem;
+  --ds-p-space-56: 3.5rem;
+  --ds-p-space-64: 4rem;
+  --ds-p-space-68: 4.25rem;
+  --ds-p-space-80: 5rem;
+  --ds-p-space-96: 6rem;
+
+  /* Примитивы · типографика */
+  --ds-p-font-family: 'Inter Variable', system-ui, sans-serif;
+  --ds-p-font-size-12: 0.75rem;
+  --ds-p-font-size-13: 0.8125rem;
+  --ds-p-font-size-14: 0.875rem;
+  --ds-p-font-size-14-4: 0.9rem;
+  --ds-p-font-size-16: 1rem;
+  --ds-p-font-size-18: 1.125rem;
+  --ds-p-font-size-20: 1.25rem;
+  --ds-p-weight-400: 400;
+  --ds-p-weight-600: 600;
+  --ds-p-weight-650: 650;
+  --ds-p-weight-700: 700;
+  --ds-p-weight-730: 730;
+  --ds-p-weight-760: 760;
+  --ds-p-leading-tight: .99;
+  --ds-p-leading-hero: 1.02;
+  --ds-p-leading-heading: 1.12;
+  --ds-p-leading-question: 1.16;
+  --ds-p-leading-control: 1.25;
+  --ds-p-leading-compact: 1.4;
+  --ds-p-leading-body: 1.62;
+  --ds-p-track-display: -.075em;
+  --ds-p-track-heading: -.042em;
+  --ds-p-track-subhead: -.025em;
+  --ds-p-track-normal: 0;
+  --ds-p-track-overline: .11em;
+
+  /* Примитивы · геометрия, уровни и время */
+  --ds-p-border-0: 0;
+  --ds-p-border-1: 1px;
+  --ds-p-border-2: 2px;
+  --ds-p-border-3: 3px;
+  --ds-p-radius-0: 0;
+  --ds-p-radius-2: 2px;
+  --ds-p-radius-round: 50%;
+  --ds-p-shadow-none: none;
+  --ds-p-opacity-full: 1;
+  --ds-p-opacity-scrim: .36;
+  --ds-p-layer-base: 0;
+  --ds-p-layer-menu: 10;
+  --ds-p-layer-overlay: 20;
+  --ds-p-icon-16: 16px;
+  --ds-p-icon-18: 18px;
+  --ds-p-icon-20: 20px;
+  --ds-p-icon-24: 24px;
+  --ds-p-target-min: 44px;
+  --ds-p-time-0: 0ms;
+  --ds-p-time-100: 100ms;
+  --ds-p-time-150: 150ms;
+  --ds-p-time-800: 800ms;
+  --ds-p-ease-standard: ease;
+  --ds-p-ease-out: cubic-bezier(.2, .65, .3, 1);
+  --ds-p-ease-linear: linear;
+  --ds-p-break-tablet: 641px;
+  --ds-p-break-two-columns: 820px;
+  --ds-p-break-desktop: 1360px;
+
+  /* Семантика · цвета */
+  --ds-s-color-background: var(--ds-p-color-neutral-0);
+  --ds-s-color-surface: var(--ds-p-color-neutral-0);
+  --ds-s-color-surface-muted: var(--ds-p-color-neutral-50);
+  --ds-s-color-text-primary: var(--ds-p-color-neutral-900);
+  --ds-s-color-text-secondary: var(--ds-p-color-neutral-700);
+  --ds-s-color-text-muted: var(--ds-p-color-neutral-700);
+  --ds-s-color-border: var(--ds-p-color-neutral-500);
+  --ds-s-color-border-pressed: var(--ds-p-color-neutral-900);
+  --ds-s-color-divider: var(--ds-p-color-neutral-200);
+  --ds-s-color-accent: var(--ds-p-color-red-700);
+  --ds-s-color-action-primary: var(--ds-p-color-red-700);
+  --ds-s-color-action-primary-hover: var(--ds-p-color-red-800);
+  --ds-s-color-action-primary-pressed: var(--ds-p-color-red-800);
+  --ds-s-color-action-primary-text: var(--ds-p-color-neutral-0);
+  --ds-s-color-action-secondary: var(--ds-p-color-neutral-0);
+  --ds-s-color-action-secondary-text: var(--ds-p-color-neutral-900);
+  --ds-s-color-action-secondary-hover: var(--ds-p-color-neutral-50);
+  --ds-s-color-action-secondary-pressed: var(--ds-p-color-neutral-200);
+  --ds-s-color-focus: var(--ds-p-color-red-700);
+  --ds-s-color-selected-surface: var(--ds-p-color-red-50);
+  --ds-s-color-selected-border: var(--ds-p-color-red-700);
+  --ds-s-color-success-text: var(--ds-p-color-green-800);
+  --ds-s-color-success-surface: var(--ds-p-color-green-50);
+  --ds-s-color-warning-text: var(--ds-p-color-amber-800);
+  --ds-s-color-warning-surface: var(--ds-p-color-amber-50);
+  --ds-s-color-error-text: var(--ds-p-color-rust-800);
+  --ds-s-color-error-surface: var(--ds-p-color-rust-50);
+  --ds-s-color-info-text: var(--ds-p-color-blue-800);
+  --ds-s-color-info-surface: var(--ds-p-color-blue-50);
+  --ds-s-color-disabled-text: var(--ds-p-color-neutral-700);
+  --ds-s-color-disabled-surface: var(--ds-p-color-neutral-50);
+  --ds-s-color-disabled-border: var(--ds-p-color-neutral-200);
+  --ds-s-color-inverse-text: var(--ds-p-color-neutral-0);
+  --ds-s-color-inverse-surface: var(--ds-p-color-neutral-900);
+
+  /* Семантика · компоновка и взаимодействие */
+  --ds-s-layout-max: 1200px;
+  --ds-s-layout-safe-width: 320px;
+  --ds-s-layout-columns: 4;
+  --ds-s-layout-gutter: var(--ds-p-space-12);
+  --ds-s-layout-gutter-tablet: var(--ds-p-space-16);
+  --ds-s-layout-gutter-laptop: var(--ds-p-space-24);
+  --ds-s-layout-gutter-desktop: var(--ds-p-space-32);
+  --ds-s-layout-margin: clamp(18px, 5.3vw, 76px);
+  --ds-s-layout-section-gap: clamp(var(--ds-p-space-16), 3vw, var(--ds-p-space-44));
+  --ds-s-layout-panel-padding: clamp(var(--ds-p-space-16), 2.8vw, var(--ds-p-space-32));
+  --ds-s-layout-page-start: clamp(26px, 4.2vw, 62px);
+  --ds-s-layout-page-end: var(--ds-p-space-68);
+  --ds-s-layout-content: min(100%, var(--ds-s-layout-max), calc(100% - 2 * var(--ds-s-layout-margin)));
+  --ds-s-layout-reading: 68ch;
+  --ds-s-layout-intro: 64ch;
+  --ds-s-layout-today-goal: 54ch;
+  --ds-s-layout-form: 42rem;
+  --ds-s-layout-reference: 60rem;
+  --ds-s-layout-exercise: 56rem;
+  --ds-s-layout-answer-line: 78ch;
+  --ds-s-layout-aside-min: 14.75rem;
+  --ds-s-layout-aside-max: 18rem;
+  --ds-s-layout-dashboard-main: 2.2fr;
+  --ds-s-layout-dashboard-aside: 1fr;
+  --ds-s-layout-lesson-main: 1fr;
+  --ds-s-layout-lesson-aside: .41fr;
+  --ds-s-layout-inset-small: var(--ds-p-space-16);
+  --ds-s-layout-inset-regular: var(--ds-p-space-24);
+  --ds-s-layout-inset-large: var(--ds-p-space-32);
+  --ds-s-control-min: max(var(--ds-p-target-min), var(--ds-p-space-44));
+  --ds-s-control-gap: var(--ds-p-space-8);
+  --ds-s-control-padding-inline: var(--ds-p-space-16);
+  --ds-s-control-padding-block: var(--ds-p-space-8);
+  --ds-s-ring-size: var(--ds-p-border-3);
+  --ds-s-ring-offset: var(--ds-p-border-3);
+  --ds-s-radius-control: var(--ds-p-radius-2);
+  --ds-s-radius-surface: var(--ds-p-radius-2);
+  --ds-s-radius-media: var(--ds-p-radius-0);
+  --ds-s-border-default: var(--ds-p-border-1);
+  --ds-s-border-rule: var(--ds-p-border-2);
+  --ds-s-border-accent: var(--ds-p-border-3);
+  --ds-s-shadow-default: var(--ds-p-shadow-none);
+  --ds-s-opacity-disabled: var(--ds-p-opacity-full);
+  --ds-s-scrim: color-mix(in srgb, var(--ds-p-color-neutral-900) calc(var(--ds-p-opacity-scrim) * 100%), transparent);
+  --ds-s-icon-inline: var(--ds-p-icon-16);
+  --ds-s-icon-control: var(--ds-p-icon-18);
+  --ds-s-icon-standalone: var(--ds-p-icon-20);
+  --ds-s-icon-status-large: var(--ds-p-icon-24);
+  --ds-s-time-control: var(--ds-p-time-100);
+  --ds-s-time-reveal: var(--ds-p-time-150);
+  --ds-s-time-loading: var(--ds-p-time-800);
+  --ds-s-time-page: var(--ds-p-time-0);
+  --ds-s-ease-control: var(--ds-p-ease-standard);
+  --ds-s-ease-reveal: var(--ds-p-ease-out);
+  --ds-s-ease-loading: var(--ds-p-ease-linear);
+
+  /* Семантика · текстовые роли */
+  --ds-s-type-display: var(--ds-p-weight-760) clamp(2.75rem, 8vw, 7rem)/var(--ds-p-leading-tight) var(--ds-p-font-family);
+  --ds-s-track-display: var(--ds-p-track-display);
+  --ds-s-type-h1: var(--ds-p-weight-760) clamp(2.35rem, 6vw, 5.25rem)/var(--ds-p-leading-hero) var(--ds-p-font-family);
+  --ds-s-track-h1: var(--ds-p-track-display);
+  --ds-s-type-h2: var(--ds-p-weight-760) clamp(1.45rem, 3vw, 2.35rem)/var(--ds-p-leading-heading) var(--ds-p-font-family);
+  --ds-s-track-h2: var(--ds-p-track-heading);
+  --ds-s-type-h3: var(--ds-p-weight-700) var(--ds-p-font-size-20)/var(--ds-p-leading-compact) var(--ds-p-font-family);
+  --ds-s-track-h3: var(--ds-p-track-subhead);
+  --ds-s-type-h4: var(--ds-p-weight-700) var(--ds-p-font-size-16)/var(--ds-p-leading-compact) var(--ds-p-font-family);
+  --ds-s-track-h4: var(--ds-p-track-normal);
+  --ds-s-type-h5: var(--ds-p-weight-700) var(--ds-p-font-size-14)/var(--ds-p-leading-compact) var(--ds-p-font-family);
+  --ds-s-track-h5: var(--ds-p-track-normal);
+  --ds-s-type-body-large: var(--ds-p-weight-400) var(--ds-p-font-size-18)/var(--ds-p-leading-body) var(--ds-p-font-family);
+  --ds-s-track-body-large: var(--ds-p-track-normal);
+  --ds-s-type-body: var(--ds-p-weight-400) var(--ds-p-font-size-16)/var(--ds-p-leading-body) var(--ds-p-font-family);
+  --ds-s-track-body: var(--ds-p-track-normal);
+  --ds-s-type-body-small: var(--ds-p-weight-400) var(--ds-p-font-size-14)/var(--ds-p-leading-body) var(--ds-p-font-family);
+  --ds-s-track-body-small: var(--ds-p-track-normal);
+  --ds-s-type-label: var(--ds-p-weight-650) var(--ds-p-font-size-14)/var(--ds-p-leading-control) var(--ds-p-font-family);
+  --ds-s-track-label: var(--ds-p-track-normal);
+  --ds-s-type-caption: var(--ds-p-weight-400) var(--ds-p-font-size-12)/var(--ds-p-leading-compact) var(--ds-p-font-family);
+  --ds-s-track-caption: var(--ds-p-track-normal);
+  --ds-s-type-overline: var(--ds-p-weight-700) var(--ds-p-font-size-12)/var(--ds-p-leading-control) var(--ds-p-font-family);
+  --ds-s-track-overline: var(--ds-p-track-overline);
+  --ds-s-type-button: var(--ds-p-weight-730) var(--ds-p-font-size-14-4)/var(--ds-p-leading-control) var(--ds-p-font-family);
+  --ds-s-track-button: var(--ds-p-track-normal);
+  --ds-s-type-navigation: var(--ds-p-weight-650) var(--ds-p-font-size-14)/var(--ds-p-leading-control) var(--ds-p-font-family);
+  --ds-s-track-navigation: var(--ds-p-track-normal);
+  --ds-s-type-metadata: var(--ds-p-weight-600) var(--ds-p-font-size-13)/var(--ds-p-leading-compact) var(--ds-p-font-family);
+  --ds-s-track-metadata: var(--ds-p-track-normal);
+  --ds-s-type-learning: var(--ds-p-weight-400) var(--ds-p-font-size-16)/var(--ds-p-leading-body) var(--ds-p-font-family);
+  --ds-s-track-learning: var(--ds-p-track-normal);
+  --ds-s-type-vocabulary: var(--ds-p-weight-700) var(--ds-p-font-size-18)/var(--ds-p-leading-compact) var(--ds-p-font-family);
+  --ds-s-track-vocabulary: var(--ds-p-track-normal);
+  --ds-s-type-translation: var(--ds-p-weight-400) var(--ds-p-font-size-16)/var(--ds-p-leading-body) var(--ds-p-font-family);
+  --ds-s-track-translation: var(--ds-p-track-normal);
+  --ds-s-type-question: var(--ds-p-weight-760) clamp(1.35rem, 3.6vw, 2.2rem)/var(--ds-p-leading-question) var(--ds-p-font-family);
+  --ds-s-track-question: var(--ds-p-track-subhead);
+  --ds-s-type-feedback: var(--ds-p-weight-700) var(--ds-p-font-size-16)/var(--ds-p-leading-compact) var(--ds-p-font-family);
+  --ds-s-track-feedback: var(--ds-p-track-normal);
+  --ds-s-transform-default: none;
+  --ds-s-transform-overline: uppercase;
+
+  /* Компоненты · алиасы для существующих и условных паттернов */
+  --ds-c-button-height: var(--ds-s-control-min);
+  --ds-c-button-px: var(--ds-s-control-padding-inline);
+  --ds-c-button-py: var(--ds-s-control-padding-block);
+  --ds-c-button-gap: var(--ds-s-control-gap);
+  --ds-c-button-icon: var(--ds-s-icon-control);
+  --ds-c-button-radius: var(--ds-s-radius-control);
+  --ds-c-button-primary-bg: var(--ds-s-color-action-primary);
+  --ds-c-button-secondary-bg: var(--ds-s-color-action-secondary);
+  --ds-c-button-icon-width: var(--ds-s-control-min);
+  --ds-c-input-height: var(--ds-s-control-min);
+  --ds-c-input-px: var(--ds-p-space-12);
+  --ds-c-input-py: var(--ds-s-control-padding-block);
+  --ds-c-input-radius: var(--ds-s-radius-control);
+  --ds-c-input-bg: var(--ds-s-color-surface);
+  --ds-c-input-border: var(--ds-s-color-border);
+  --ds-c-input-textarea-min: var(--ds-p-space-80);
+  --ds-c-input-toggle-mark: var(--ds-s-icon-control);
+  --ds-c-input-switch-width: var(--ds-p-space-36);
+  --ds-c-input-switch-height: var(--ds-p-space-20);
+  --ds-c-input-switch-thumb: var(--ds-s-icon-inline);
+  --ds-c-card-padding: var(--ds-s-layout-panel-padding);
+  --ds-c-card-gap: var(--ds-p-space-16);
+  --ds-c-card-border: var(--ds-s-color-divider);
+  --ds-c-card-radius: var(--ds-s-radius-surface);
+  --ds-c-card-bg: var(--ds-s-color-surface);
+  --ds-c-sidebar-open: var(--ds-s-layout-aside-min);
+  --ds-c-sidebar-collapsed: 3.5rem;
+  --ds-c-sidebar-padding: var(--ds-p-space-16);
+  --ds-c-today-title-size: clamp(1.95rem, 4.8vw, 4rem);
+  --ds-c-today-progress-title-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  --ds-c-navigation-header-min: 76px;
+  --ds-c-navigation-mark-size: var(--ds-p-space-40);
+  --ds-c-navigation-height: var(--ds-s-control-min);
+  --ds-c-navigation-px: var(--ds-p-space-12);
+  --ds-c-navigation-gap: var(--ds-p-space-4);
+  --ds-c-navigation-mobile-gap: var(--ds-p-space-4);
+  --ds-c-navigation-mobile-py: var(--ds-p-space-12);
+  --ds-c-dialog-max: 35rem;
+  --ds-c-dialog-viewport-gap: var(--ds-p-space-16);
+  --ds-c-dialog-padding: var(--ds-s-layout-panel-padding);
+  --ds-c-dialog-gap: var(--ds-p-space-16);
+  --ds-c-dialog-radius: var(--ds-s-radius-surface);
+  --ds-c-drawer-width: 24rem;
+  --ds-c-drawer-padding: var(--ds-s-layout-panel-padding);
+  --ds-c-overlay-menu-min: 12rem;
+  --ds-c-overlay-menu-max: 20rem;
+  --ds-c-overlay-menu-padding: var(--ds-p-space-4);
+  --ds-c-overlay-tooltip-max: 16rem;
+  --ds-c-overlay-tooltip-px: var(--ds-p-space-8);
+  --ds-c-overlay-tooltip-py: var(--ds-p-space-4);
+  --ds-c-overlay-offset: var(--ds-p-space-8);
+  --ds-c-overlay-toast-max: 24rem;
+  --ds-c-overlay-toast-padding: var(--ds-p-space-12);
+  --ds-c-overlay-toast-gap: var(--ds-p-space-8);
+  --ds-c-lesson-row-height: var(--ds-p-space-64);
+  --ds-c-lesson-row-gap: var(--ds-p-space-12);
+  --ds-c-lesson-row-py: var(--ds-p-space-8);
+  --ds-c-lesson-number-width: 2.5rem;
+  --ds-c-lesson-nav-gap: var(--ds-p-space-16);
+  --ds-c-lesson-completed-text: var(--ds-s-color-success-text);
+  --ds-c-lesson-current-text: var(--ds-s-color-accent);
+  --ds-c-lesson-locked-text: var(--ds-s-color-disabled-text);
+  --ds-c-lesson-article-width: var(--ds-s-layout-reading);
+  --ds-c-lesson-audio-aside: var(--ds-s-layout-aside-min);
+  --ds-c-exercise-max: var(--ds-s-layout-exercise);
+  --ds-c-exercise-padding: var(--ds-s-layout-panel-padding);
+  --ds-c-exercise-gap: var(--ds-p-space-16);
+  --ds-c-exercise-options-gap: var(--ds-p-space-8);
+  --ds-c-exercise-answer-min: var(--ds-s-control-min);
+  --ds-c-progress-height: var(--ds-p-space-4);
+  --ds-c-progress-gap: var(--ds-p-space-8);
+  --ds-c-progress-track: var(--ds-s-color-divider);
+  --ds-c-progress-fill: var(--ds-s-color-accent);
+  --ds-c-flashcard-max: 28rem;
+  --ds-c-flashcard-min-height: 10rem;
+  --ds-c-flashcard-padding: var(--ds-s-layout-panel-padding);
+  --ds-c-vocabulary-min: var(--ds-s-control-min);
+  --ds-c-vocabulary-py: var(--ds-p-space-12);
+  --ds-c-vocabulary-gap: var(--ds-p-space-4);
+  --ds-c-feedback-padding: var(--ds-p-space-16);
+  --ds-c-feedback-gap: var(--ds-p-space-8);
+  --ds-c-feedback-icon: var(--ds-s-icon-control);
+  --ds-c-feedback-line: var(--ds-s-border-accent);
+  --ds-c-feedback-radius: var(--ds-s-radius-control);
+  --ds-c-table-cell-px: var(--ds-p-space-12);
+  --ds-c-table-cell-py: var(--ds-p-space-8);
+  --ds-c-table-cell-min: 3.75rem;
+  --ds-c-tag-px: var(--ds-p-space-8);
+  --ds-c-tag-py: var(--ds-p-space-4);
+  --ds-c-avatar-size: var(--ds-p-space-40);
+  --ds-c-skeleton-height: var(--ds-p-space-16);
+  --ds-c-spinner-size: var(--ds-s-icon-control);
+  --ds-c-audio-height: var(--ds-s-control-min);
+  --ds-c-audio-max: 33.125rem;
+  --ds-c-audio-inline-max: 26.25rem;
+}
+
+/* CSS custom properties не подставляются в условия @media.
+   Эти три порога сверяются с --ds-p-break-* при проверке токенов. */
+@media (min-width: 641px) {
+  :root {
+    --ds-s-layout-columns: 8;
+    --ds-s-layout-gutter: var(--ds-s-layout-gutter-tablet);
+  }
+}
+
+@media (min-width: 820px) {
+  :root {
+    --ds-s-layout-columns: 12;
+    --ds-s-layout-gutter: var(--ds-s-layout-gutter-laptop);
+  }
+}
+
+@media (min-width: 1360px) {
+  :root {
+    --ds-s-layout-gutter: var(--ds-s-layout-gutter-desktop);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-s-time-control: var(--ds-p-time-0);
+    --ds-s-time-reveal: var(--ds-p-time-0);
+    --ds-s-time-loading: var(--ds-p-time-0);
+  }
+}

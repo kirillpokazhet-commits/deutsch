@@ -1,26 +1,28 @@
 ---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
 import Layout from '../../layouts/Layout.astro';
 import { skills } from '../../lib/skills';
 import { coursePath, skillUrl } from '../../lib/paths';
 ---
 <Layout title="Языковые навыки" active="skills">
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Навыки</span></div>
+  <Breadcrumbs items={[{ label: 'Курс', href: coursePath('course/') }, { label: 'Навыки' }]} />
   <header class="lesson-hero">
     <div><h1>Языковые навыки<span>.</span></h1><p>Чтение, аудирование, письмо и говорение в каждом модуле. От первой встречи до аргументированного выступления.</p></div>
   </header>
   <section class="panel skills-directory">
     <h2>Практика по блокам</h2>
     <ol class="course-list">
-      {skills.filter(skill => !skill.advanced).map(skill => <li><a class="lesson-row" href={skillUrl(skill.id)} data-skill-entry={skill.id}><span class="lesson-label"><strong>{skill.title}</strong><small>{skill.level}</small></span><span class="row-status" aria-hidden="true">↗</span></a></li>)}
+      {skills.filter(skill => !skill.advanced).map(skill => <li><a class="lesson-row" href={skillUrl(skill.id)} data-skill-entry={skill.id}><span class="lesson-label"><strong>{skill.title}</strong><small>{skill.level}</small></span></a></li>)}
     </ol>
   </section>
   <section class="panel practice-panel skills-directory" id="advanced">
     <h2>Практика B2–C1</h2>
     <p>Сопоставляйте текст и аудио, пишите в заданном регистре и отвечайте на возражения. Результат по каждому навыку оценивается отдельно.</p>
     <ol class="course-list">
-      {skills.filter(skill => skill.advanced).map(skill => <li><a class="lesson-row" href={skillUrl(skill.id)} data-skill-entry={skill.id}><span class="lesson-label"><strong>{skill.title}</strong><small>{skill.level}</small></span><span class="row-status" aria-hidden="true">↗</span></a></li>)}
+      {skills.filter(skill => skill.advanced).map(skill => <li><a class="lesson-row" href={skillUrl(skill.id)} data-skill-entry={skill.id}><span class="lesson-label"><strong>{skill.title}</strong><small>{skill.level}</small></span></a></li>)}
     </ol>
-    <p class="resource-links"><a class="quiet-link" target="_blank" rel="noopener" href="https://www.goethe.de/de/spr/prf/ueb/pc1.html">Полноформатные материалы Goethe-Institut C1 ↗</a></p>
+    <p class="resource-links"><ExternalLink href="https://www.goethe.de/de/spr/prf/ueb/pc1.html">Полноформатные материалы Goethe-Institut C1</ExternalLink></p>
   </section>
 </Layout>
 <script>

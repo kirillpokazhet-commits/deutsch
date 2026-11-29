@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+  inline?: boolean;
+}
+const { name, inline = false } = Astro.props;
+const icons = import.meta.glob<string>('../assets/phosphor/*.svg', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+const svg = icons[`../assets/phosphor/${name}.svg`];
+if (!svg) throw new Error(`Phosphor icon not available: ${name}`);
+---
+<span class:list={['icon', { 'icon-inline': inline }]} aria-hidden="true" set:html={svg} />

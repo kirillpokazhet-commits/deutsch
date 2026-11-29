@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Путь к странице">
+  <ol>
+    {items.map(({ label, href }, index) => (
+      <li>
+        {index > 0 && <Icon name="caret-right" inline />}
+        {href ? <a href={href}>{label}</a> : <span aria-current={index === items.length - 1 ? 'page' : undefined}>{label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

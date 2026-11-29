@@ -1,8 +1,11 @@
 ---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
 import Layout from '../../layouts/Layout.astro';
 import SkillQuestions from '../../components/SkillQuestions.astro';
+import { skillChoices } from '../../data/skill-choices';
 import { skills, skillSections } from '../../lib/skills';
-import { coursePath, lessonUrl, skillUrl } from '../../lib/paths';
+import { coursePath, skillUrl, studyLessonUrl, studyUrl } from '../../lib/paths';
 import { blocks } from '../../lib/blocks';
 
 export function getStaticPaths() {
@@ -13,40 +16,44 @@ const index = skills.findIndex(entry => entry.id === skill.id);
 const blockIndex = blocks.findIndex(block => block.skill === skill.id);
 const nextBlock = blockIndex >= 0 ? blocks[blockIndex + 1] : undefined;
 const nextSkill = skills[index + 1];
-const nextUrl = nextBlock ? lessonUrl(nextBlock.first) : nextSkill ? skillUrl(nextSkill.id) : coursePath('skills/');
+const nextUrl = nextBlock ? studyLessonUrl(nextBlock.first) : nextSkill ? studyUrl(skillUrl(nextSkill.id)) : coursePath('course/#advanced');
+const choices = skillChoices[skill.id];
 const nextLabel = nextBlock ? 'К следующему блоку' : nextSkill ? 'Следующий модуль' : 'К списку навыков';
 ---
 <Layout title={skill.title} active="skills">
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><a href={coursePath('skills/')}>Навыки</a></div>
-  <header class="lesson-hero"><div><p class="eyebrow">{skill.level}</p><h1>{skill.title}<span>.</span></h1><p>{skill.goal}</p></div><span class="lesson-hero-note" aria-hidden="true">↗</span></header>
+  <Breadcrumbs items={[{ label: 'Курс', href: coursePath('course/') }, { label: 'Навыки', href: coursePath('skills/') }]} />
+  <header class="lesson-hero"><div><p class="eyebrow">{skill.level}</p><h1>{skill.title}<span>.</span></h1><p>{skill.goal}</p></div><a class="button button-dark" id="start-skill" href={studyUrl(skillUrl(skill.id), '#reading')}>Начать практику</a></header>
   <nav class="lesson-nav" aria-label="Задания по навыкам">
-    {skillSections.map(section => <a href={'#' + section.id}>{section.label}</a>)}
+    {skillSections.map(section => <a href={'#' + section.id} data-skill-step-link>{section.label}</a>)}
+    <a href="#skill-summary" data-skill-step-link>Итог</a>
   </nav>
   <div data-skill={skill.id} class="skill-stack">
-    <section class="panel" id="reading">
+    <p class="muted" data-skill-status role="status" hidden></p>
+    <section class="panel" id="reading" data-skill-step tabindex="-1">
       <div class="panel-head"><h2>Чтение</h2><span class="muted" lang="de">Lesen</span></div>
       <h3 lang="de">{skill.readingTitle}</h3>
       <p class="source-text skill-reading" lang="de">{skill.reading}</p>
-      <SkillQuestions id="reading" questions={skill.readingQuestions} />
+      <SkillQuestions id="reading" questions={skill.readingQuestions} alternatives={choices?.reading} />
       <label class="skill-check"><input type="checkbox" data-skill-check="reading" /> Чтение выполнено и ответы сверены</label>
     </section>
-    <section class="panel" id="listening">
+    <section class="panel" id="listening" data-skill-step tabindex="-1">
       <div class="panel-head"><h2>Аудирование</h2><span class="muted" lang="de">Hören</span></div>
       <p>Первый раз послушайте целиком. Со второго прослушивания ответьте на вопросы.</p>
       <audio class="skill-audio" controls preload="none" src={coursePath('media/listening/' + skill.id + '.wav')} aria-label="Учебная запись на немецком"></audio>
-      <p class="muted">Учебная запись с синтезированной речи.</p>
-      <SkillQuestions id="listening" questions={skill.listeningQuestions} />
+      <p class="muted">Запись озвучена синтезированным голосом.</p>
+      <p class="muted" data-skill-audio-status role="status"></p>
+      <SkillQuestions id="listening" questions={skill.listeningQuestions} alternatives={choices?.listening} />
       <details class="model"><summary>Открыть транскрипт</summary><p class="source-text" lang="de">{skill.transcript}</p></details>
       <label class="skill-check"><input type="checkbox" data-skill-check="listening" /> Аудирование выполнено и ответы сверены</label>
     </section>
-    <section class="panel" id="writing">
+    <section class="panel" id="writing" data-skill-step tabindex="-1">
       <div class="panel-head"><h2>Письмо</h2><span class="muted" lang="de">Schreiben</span></div>
       <label for="writing-answer">{skill.writing}</label>
       <textarea id="writing-answer" rows="7" maxlength="5000" data-skill-input placeholder="Ваш текст на немецком" lang="de"></textarea>
       <details class="model"><summary>Пример ответа</summary><p lang="de">{skill.writingModel}</p></details>
       <label class="skill-check"><input type="checkbox" data-skill-check="writing" /> Текст написан и проверен по критериям</label>
     </section>
-    <section class="panel" id="speaking">
+    <section class="panel" id="speaking" data-skill-step tabindex="-1">
       <div class="panel-head"><h2>Говорение</h2><span class="muted" lang="de">Sprechen</span></div>
       <label for="speaking-notes">{skill.speaking}</label>
       <textarea id="speaking-notes" rows="3" maxlength="2000" data-skill-input placeholder="Заметки для выступления" lang="de"></textarea>
@@ -59,53 +66,118 @@ const nextLabel = nextBlock ? 'К следующему блоку' : nextSkill ?
       <details class="model"><summary>Пример формулировки</summary><p lang="de">{skill.speakingModel}</p></details>
       <label class="skill-check"><input type="checkbox" data-skill-check="speaking" /> Устный ответ выполнен и проверен</label>
     </section>
-    <section class="panel">
+    <section class="panel" id="skill-summary" data-skill-step tabindex="-1">
       <div class="panel-head"><h2>Критерии самопроверки</h2><span class="tag" data-skill-count>0 / 4</span></div>
       <ul class="criteria">{skill.criteria.map(criterion => <li>{criterion}</li>)}</ul>
-      <p class="muted" data-skill-status role="status"></p>
       <div class="finish-row">
         <a class="quiet-link" href={coursePath('skills/')}>Все модули навыков</a>
-        <a class="button button-dark" href={nextUrl}>{nextLabel} <span aria-hidden="true">→</span></a>
+        <a class="button button-dark" href={nextUrl}>{nextLabel}</a>
       </div>
-      {skill.id === 'final-c1' && <p class="section-note resource-links">Этот мини-пробник помогает выбрать темы для повторения. Полноформатную проверку можно пройти на сайте Goethe-Institut. <a class="quiet-link" href="https://www.goethe.de/de/spr/prf/ueb/pc1.html" target="_blank" rel="noopener">Официальные задания ↗</a></p>}
+      {skill.id === 'final-c1' && <p class="section-note resource-links">Этот мини-пробник помогает выбрать темы для повторения. Полноформатную проверку можно пройти на сайте Goethe-Institut. <ExternalLink href="https://www.goethe.de/de/spr/prf/ueb/pc1.html">Официальные задания</ExternalLink></p>}
     </section>
+    <div class="action-row"><a class="button button-outline" data-skill-next-step href="#listening" hidden>Дальше</a></div>
   </div>
 </Layout>
 <script>
-  import { loadProgress, saveProgress, skillWork, updateSkill } from '../../lib/progress';
+  import { loadProgress, saveProgress, skillWork, studyWork, updateSkill } from '../../lib/progress';
   import { startRecorder } from '../../lib/recorder';
 
   const root = document.querySelector<HTMLElement>('[data-skill]')!;
   const id = root.dataset.skill!;
   const text = [...root.querySelectorAll<HTMLTextAreaElement>('[data-skill-input]')];
   const checks = [...root.querySelectorAll<HTMLInputElement>('[data-skill-check]')];
+  const choices = [...root.querySelectorAll<HTMLInputElement>('[data-skill-choice]')];
+  const steps = [...root.querySelectorAll<HTMLElement>('[data-skill-step]')];
+  const stepLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-skill-step-link]')];
+  const nextStep = root.querySelector<HTMLAnchorElement>('[data-skill-next-step]')!;
+  const player = root.querySelector<HTMLAudioElement>('#listening audio')!;
+  const explicitStart = new URLSearchParams(location.search).get('study') === '1';
+  const route = 'skill-' + id;
   const state = loadProgress();
   const work = skillWork(state, id);
   text.forEach(input => { input.value = work.text[input.id] ?? ''; });
   checks.forEach(input => { input.checked = work.checks[input.dataset.skillCheck!] ?? false; });
+  choices.forEach(input => {
+    if (work.text[input.name] === input.value) {
+      input.checked = true;
+      showChoice(input);
+    }
+  });
 
-  const status = root.querySelector('[data-skill-status]')!;
+  const status = root.querySelector<HTMLElement>('[data-skill-status]')!;
   function updateCount() {
     const count = checks.filter(input => input.checked).length;
     root.querySelector('[data-skill-count]')!.textContent = count + ' / 4';
     return count;
   }
+  function showChoice(input: HTMLInputElement) {
+    const group = input.closest('[data-skill-choice-group]')!;
+    const response = group.querySelector<HTMLElement>('[data-skill-choice-status]')!;
+    response.dataset.feedbackState = input.dataset.correct === 'yes' ? 'success' : 'warning';
+    response.textContent = input.dataset.correct === 'yes' ? 'Верно.' : 'Послушайте или прочитайте ещё раз, либо откройте образец.';
+  }
+  function visibleStep() {
+    return steps.find(step => '#' + step.id === location.hash) ?? steps[0];
+  }
+  function recordStep(current: ReturnType<typeof loadProgress>) {
+    const step = visibleStep().id;
+    current.lastLocation = { route, task: step };
+    studyWork(current).skillSteps[id] = { at: Date.now(), value: step };
+  }
   function save() {
     const current = loadProgress();
-    current.lastLocation = { route: 'skill-' + id };
+    recordStep(current);
     updateSkill(current, id, {
-      text: Object.fromEntries(text.map(input => [input.id, input.value])),
+      text: {
+        ...skillWork(current, id).text,
+        ...Object.fromEntries(text.map(input => [input.id, input.value])),
+        ...Object.fromEntries(choices.filter(input => input.checked).map(input => [input.name, input.value])),
+      },
       checks: Object.fromEntries(checks.map(input => [input.dataset.skillCheck!, input.checked])),
     });
     const ok = saveProgress(current);
     const count = updateCount();
+    status.hidden = false;
     status.textContent = !ok ? 'Браузер не сохранил данные. Скопируйте ваш текст перед закрытием страницы.'
       : count === 4 ? 'Все четыре задания отмечены. Прогресс сохранён.' : 'Прогресс сохранён.';
   }
   text.forEach(input => input.addEventListener('input', save));
   checks.forEach(input => input.addEventListener('change', save));
+  choices.forEach(input => input.addEventListener('change', () => { showChoice(input); save(); }));
+  function showStep(focus = false) {
+    const selected = visibleStep();
+    steps.forEach(step => { step.hidden = step !== selected; });
+    stepLinks.forEach(link => {
+      if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    const next = steps[steps.indexOf(selected) + 1];
+    nextStep.hidden = !next;
+    if (next) nextStep.href = '#' + next.id;
+    if (selected.id !== 'listening') player.pause();
+    if (focus) {
+      selected.focus({ preventScroll: true });
+      selected.scrollIntoView({ block: 'start' });
+    }
+  }
+  function updatePosition() {
+    const current = loadProgress();
+    if (explicitStart || current.lastLocation?.route === route) {
+      recordStep(current);
+      if (!saveProgress(current)) {
+        status.hidden = false;
+        status.textContent = 'Этот шаг не удалось сохранить.';
+      }
+    }
+  }
+  window.addEventListener('hashchange', () => { showStep(true); updatePosition(); });
+  player.addEventListener('error', () => {
+    const transcript = root.querySelector<HTMLDetailsElement>('#listening details.model:last-of-type');
+    if (transcript) transcript.open = true;
+    root.querySelector('[data-skill-audio-status]')!.textContent = 'Запись недоступна. Можно прочитать транскрипт.';
+  });
   updateCount();
-  state.lastLocation = { route: 'skill-' + id };
-  saveProgress(state);
+  showStep();
+  if (explicitStart) updatePosition();
   startRecorder(root);
 </script>

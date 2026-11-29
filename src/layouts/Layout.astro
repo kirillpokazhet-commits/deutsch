@@ -1,13 +1,15 @@
 ---
 import '../styles/site.css';
+import '../styles/course.css';
 import { coursePath } from '../lib/paths';
-interface Props { title: string; active?: 'route' | 'review' | 'test' | 'skills'; }
-const { title, active = 'route' } = Astro.props;
+interface Props { title: string; active?: 'today' | 'course' | 'review' | 'reference' | 'test' | 'skills' | 'none'; localPreview?: boolean }
+const { title, active = 'course', localPreview = false } = Astro.props;
+const section = active === 'skills' || active === 'test' ? 'course' : active;
 const nav = [
-  { id: 'route', href: coursePath(), text: 'Мой маршрут' },
-  { id: 'skills', href: coursePath('skills/'), text: 'Навыки' },
+  { id: 'today', href: coursePath(), text: 'Сегодня' },
+  { id: 'course', href: coursePath('course/'), text: 'Курс' },
   { id: 'review', href: coursePath('review/'), text: 'Повторение' },
-  { id: 'test', href: coursePath('checks/'), text: 'Проверки' },
+  { id: 'reference', href: coursePath('reference/'), text: 'Справочник' },
 ] as const;
 ---
 <!doctype html>
@@ -15,7 +17,7 @@ const nav = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f8f6ee" />
+  {localPreview && <meta name="robots" content="noindex" />}
   <meta name="description" content="Личный курс немецкого: уроки, аудио, упражнения и повторение." />
   <title>{title} · Deutschkurs</title>
 </head>
@@ -23,16 +25,16 @@ const nav = [
   <a href="#main" class="skip">К основному содержанию</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href={coursePath()} aria-label="Deutschkurs, на главную">
+      <a class="brand" href={coursePath()}>
         <span class="brand-mark" aria-hidden="true">D<span>.</span></span>
         <span>Deutschkurs<small>Немецкий с нуля</small></span>
       </a>
       <nav class="top-nav" aria-label="Разделы курса">
-        {nav.map(item => <a href={item.href} aria-current={active === item.id ? 'page' : undefined}>{item.text}</a>)}
+        {nav.map(item => <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.text}</a>)}
       </nav>
     </div>
   </header>
-  <main id="main" class="shell page"><slot /></main>
+  <main id="main" class="shell page" tabindex="-1"><slot /></main>
   <footer class="shell site-footer">
     <span>Deutschkurs</span>
     <a href={coursePath('progress/')}>Данные прогресса</a>

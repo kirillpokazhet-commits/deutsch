@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { getAudio } from '../../lib/course';
+import { blocks } from '../../lib/blocks';
+import { coursePath, lessonUrl, skillUrl, testUrl } from '../../lib/paths';
+import { skills } from '../../lib/skills';
+
+const lessons = (await getCollection('lessons')).map(lesson => lesson.data).sort((a, b) => a.number - b.number);
+---
+<Layout title="Курс" active="course">
+  <h1 class="page-title">Курс</h1>
+  <p class="page-intro">Выберите блок, чтобы посмотреть уроки, контрольную и практику.</p>
+  <div class="route-blocks" id="route">
+    {blocks.map((block, index) => (
+      <details class="route-block" id={'block-' + block.first} data-course-block={block.first} open={index === 0}>
+        <summary>
+          <span class="lesson-label"><strong>{block.title}</strong><small>Уроки {block.first}–{block.last} · {block.description}</small></span>
+          <span class="muted" data-block-status></span>
+        </summary>
+        <ol class="course-list">
+          {lessons.filter(lesson => lesson.number >= block.first && lesson.number <= block.last).map(lesson => (
+            <li><a class="lesson-row" href={lessonUrl(lesson.number)} data-course-lesson={lesson.number}>
+              <span class="lesson-num">{lesson.number}</span>
+              <span class="lesson-label"><strong>{lesson.title}</strong><small>{lesson.subtitle}</small></span>
+              {getAudio(lesson.number).length > 0 && <span class="tag audio-tag">Аудио</span>}
+              <span class="row-status" data-lesson-status></span>
+            </a></li>
+          ))}
+          <li><a class="lesson-row" href={testUrl(block.test)}><span class="lesson-label"><strong>{block.testTitle}</strong>
+            <small data-test-status={block.test}>Грамматика · ответы с печатью</small></span></a></li>
+          <li><a class="lesson-row" href={skillUrl(block.skill)}><span class="lesson-label"><strong>Практика блока</strong>
+            <small data-skill-status={block.skill}>Чтение, аудирование, письмо и говорение</small></span></a></li>
+        </ol>
+      </details>
+    ))}
+  </div>
+  <section class="panel practice-panel" id="advanced" aria-labelledby="advanced-title">
+    <h2 id="advanced-title">Практика B2–C1</h2>
+    <p class="section-note page-intro">Отдельные задания по четырём навыкам, включая мини-пробник C1.</p>
+    <ul class="course-list">
+      {skills.filter(skill => skill.advanced).map(skill => <li>
+        <a class="lesson-row" href={skillUrl(skill.id)}><span class="lesson-label">
+          <strong>{skill.title}</strong><small>{skill.level}</small>
+        </span></a>
+      </li>)}
+    </ul>
+  </section>
+  <p class="resource-links"><a class="quiet-link" href={coursePath('checks/')}>Все контрольные</a> · <a class="quiet-link" href={coursePath('skills/')}>Все модули навыков</a></p>
+</Layout>
+<script>
+  import { blocks } from '../../lib/blocks';
+  import { loadProgress, skillWork, testDraft } from '../../lib/progress';
+  import { skillDone } from '../../lib/skills';
+
+  function render() {
+    const progress = loadProgress();
+    const completed = new Set(progress.completedLessons);
+    const active = Number(progress.lastLocation?.route);
+    for (const link of document.querySelectorAll<HTMLElement>('[data-course-lesson]')) {
+      const number = Number(link.dataset.courseLesson);
+      const started = progress.cursors['guided-' + number] || progress.cursors[String(number)];
+      const label = completed.has(number) ? 'Пройден' : started ? 'Начат' : '';
+      link.querySelector('[data-lesson-status]')!.textContent = label;
+      link.dataset.lessonState = completed.has(number) ? 'completed' : active === number ? 'current' : '';
+    }
+    for (const block of blocks) {
+      const panel = document.querySelector<HTMLDetailsElement>('#block-' + block.first)!;
+      const count = [...completed].filter(number => number >= block.first && number <= block.last).length;
+      panel.querySelector('[data-block-status]')!.textContent = count + ' из ' + (block.last - block.first + 1);
+      const test = testDraft(progress, block.test).value;
+      panel.querySelector('[data-test-status]')!.textContent = test.submitted ? 'Сдан · открыть разбор' :
+        Object.keys(test.answers).length ? 'Есть черновик · ответы с печатью' : 'Грамматика · ответы с печатью';
+      if (skillDone(skillWork(progress, block.skill))) panel.querySelector('[data-skill-status]')!.textContent = 'Практика завершена';
+    }
+    const requested = location.hash.match(/^#block-(\d+)$/)?.[1];
+    const selected = requested ?? blocks.find(block => active >= block.first && active <= block.last)?.first.toString();
+    if (selected) {
+      const panel = document.querySelector<HTMLDetailsElement>('#block-' + selected);
+      if (panel) panel.open = true;
+    }
+  }
+  render();
+  window.addEventListener('pageshow', render);
+  window.addEventListener('hashchange', render);
+</script>
