@@ -51,3 +51,10 @@ Playwright запускает отдельный локальный сервер
 Сценарий `.github/workflows/deploy.yml` собирает сайт для адреса `https://kirillpokazhet-commits.github.io/deutsch/`. В настройках репозитория для Pages выбирается источник **GitHub Actions**. Файлы курса в `public/media/` входят в опубликованную сборку.
 
 Для локальной проверки публикационной сборки задайте `$env:DEUTSCHKURS_GITHUB_PAGES = 'true'` перед командами `npm.cmd run build` и `npm.cmd run test:e2e`. Адрес превью включает путь `/deutsch/`. Для обычной локальной сборки уберите эту переменную.
+
+
+## Работа над проектом
+
+- [Ежедневная работа](docs/WORKFLOW.md)
+- [Резервные копии и восстановление](docs/RECOVERY.md)
+- [Публикация и превью](docs/DEPLOYMENT.md)

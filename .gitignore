@@ -4,3 +4,15 @@ dist/
 .source-text/
 test-results/
 playwright-report/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local.json
+*.pem
+*.pfx
+*.p12
+.openai/
+.DS_Store
+Thumbs.db
