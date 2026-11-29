@@ -13,6 +13,7 @@ export default defineConfig({
       'astro:config:setup': ({ command, injectRoute }) => {
         if (command === 'dev') {
           injectRoute({ pattern: '/design-lab', entrypoint: './src/design-lab/DesignLab.astro' });
+          injectRoute({ pattern: '/design-system', entrypoint: './src/design-system/Playground.astro' });
         }
       },
     },

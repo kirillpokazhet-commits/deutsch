@@ -60,3 +60,14 @@ Playwright запускает отдельный локальный сервер
 - [Ежедневная работа](docs/WORKFLOW.md)
 - [Резервные копии и восстановление](docs/RECOVERY.md)
 - [Публикация и превью](docs/DEPLOYMENT.md)
+- [Дизайн-система Swiss Modernism](docs/design/DESIGN.md)
+
+Для локальных эталонов запустите `npm.cmd run design:lab`. На порту 4390 доступны [Design System Playground](http://127.0.0.1:4390/design-system/) и [Design Lab](http://127.0.0.1:4390/design-lab/).
+
+```powershell
+npm.cmd run check:design
+$env:DEUTSCHKURS_BROWSER = 'msedge'
+npm.cmd run test:design
+```
+
+Проверка системы запускает отдельный локальный сервер на порту 4391, проверяет контраст, адаптивность и состояния ключевых экранов. Скриншоты прикладываются к результатам браузерных тестов.

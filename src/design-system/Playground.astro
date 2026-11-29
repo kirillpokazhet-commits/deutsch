@@ -1,0 +1,209 @@
+---
+import postcss from 'postcss';
+import Layout from '../layouts/Layout.astro';
+import GuidedPractice from '../components/GuidedPractice.astro';
+import Icon from '../components/Icon.astro';
+import { guidedSets } from '../lib/guided-bank';
+import { screens } from '../design-lab/options';
+import source from '../styles/design-tokens.css?raw';
+import './playground.css';
+
+const tokens = new Map<string, string>();
+postcss.parse(source).walkDecls(/^--ds-/, ({ prop, value }) => {
+  if (!tokens.has(prop)) tokens.set(prop, value);
+});
+const byPrefix = (prefix: string) => [...tokens].filter(([name]) => name.startsWith('--ds-' + prefix));
+const palette = byPrefix('p-color-');
+const spacing = byPrefix('p-space-');
+const fonts = byPrefix('s-type-');
+const geometry = ['p-radius-', 'p-border-', 'p-shadow-', 'p-layer-', 'p-opacity-'].flatMap(byPrefix);
+const names = ['arrow-left', 'arrow-right', 'arrow-up-right', 'caret-down', 'check', 'warning-circle', 'warning', 'info', 'magnifying-glass'];
+const messages = [
+  ['success', 'Верно', 'einen Apfel'],
+  ['error', 'Проверьте ответ', 'После kaufen для мужского рода нужен einen.'],
+  ['warning', 'Сравните с образцом', 'Ich kaufe einen Apfel.'],
+  ['info', 'Источник', 'Полная таблица находится в теории урока.'],
+] as const;
+---
+<Layout title="Дизайн-система" active="none" localPreview>
+  <div class="system-content shell">
+    <header>
+      <p class="eyebrow">Swiss Modernism</p>
+      <h1 class="page-title">Дизайн-система</h1>
+      <nav class="lesson-nav" aria-label="Разделы дизайн-системы">
+        <a href="#tokens">Токены</a>
+        <a href="#components">Компоненты</a>
+        <a href="#study-sample">Упражнение</a>
+        <a href="#responsive">Адаптивность</a>
+      </nav>
+    </header>
+
+    <section class="system-section" id="tokens" aria-labelledby="tokens-title">
+      <h2 id="tokens-title">Токены</h2>
+      <h3>Цвет</h3>
+      <ul class="swatches">
+        {palette.map(([name, value]) => (
+          <li>
+            <span class="swatch-chip" style={`--sample:var(${name});`} aria-hidden="true"></span>
+            <button type="button" class="button button-tertiary copy-token" data-copy={name}>{name.replace('--ds-p-color-', '')}</button>
+            <code>{value}</code>
+          </li>
+        ))}
+      </ul>
+      <p class="muted" role="status" id="token-copy-status"></p>
+
+      <details class="panel open-section token-section">
+        <summary>Типографическая шкала</summary>
+        {fonts.map(([name]) => (
+          <div class="font-sample">
+            <p class="muted"><code>{name}</code></p>
+            <p lang="de" style={`font:var(${name});letter-spacing:var(${name.replace('-type-', '-track-')});`}>
+              Grüezi · Ich kaufe einen Apfel.
+            </p>
+            <span class="muted token-value" data-token-value={name}></span>
+          </div>
+        ))}
+      </details>
+
+      <details class="panel open-section token-section">
+        <summary>Отступы, радиусы, границы и слои</summary>
+        <ul class="scale-list">
+          {spacing.map(([name]) => (
+            <li>
+              <code>{name}</code>
+              <span data-token-value={name}></span>
+              <span class="space-sample" style={`--sample:var(${name});`} aria-hidden="true"></span>
+            </li>
+          ))}
+        </ul>
+        <ul class="scale-list">
+          {geometry.map(([name]) => <li><code>{name}</code> <span data-token-value={name}></span></li>)}
+        </ul>
+        <div class="action-row" aria-label="Примеры формы">
+          <div class="shape-sample" data-shape="square">0 px</div>
+          <div class="shape-sample" data-shape="control">2 px</div>
+          <div class="shape-sample" data-shape="circle">50%</div>
+        </div>
+      </details>
+
+      {([['p-', 'Примитивы'], ['s-', 'Семантика'], ['c-', 'Компоненты']] as const).map(([prefix, label]) => (
+        <details class="panel open-section token-section">
+          <summary>{label} · определения</summary>
+          <dl class="token-list">
+            {byPrefix(prefix).map(([name, value]) => (
+              <div><dt><code>{name}</code></dt><dd><code>{value}</code><span class="muted token-value" data-token-value={name}></span></dd></div>
+            ))}
+          </dl>
+        </details>
+      ))}
+    </section>
+
+    <section class="system-section" id="components" aria-labelledby="components-title">
+      <h2 id="components-title">Компоненты</h2>
+      <h3>Действия</h3>
+      <div class="action-row">
+        <button type="button" class="button button-dark">Основное</button>
+        <button type="button" class="button button-outline">Вторичное</button>
+        <button type="button" class="button button-tertiary">Третичное</button>
+        <button type="button" class="button button-ghost">Без контура</button>
+        <button type="button" class="icon-button" aria-label="Следующий элемент"><Icon name="arrow-right" /></button>
+        <button type="button" class="button button-outline" disabled>Недоступно</button>
+      </div>
+      <ul class="icon-samples" aria-label="Иконки Phosphor Regular">
+        {names.map(name => <li><Icon {name} /><code>{name}</code></li>)}
+      </ul>
+      <h3>Формы</h3>
+      <div class="panel form-samples">
+        <label class="form-field">Слово или тема<input type="search" placeholder="Например, gefallen" /></label>
+        <label class="form-field">Набор<select><option>Основная практика</option><option>Дополнительная практика</option></select></label>
+        <label class="form-field">Ответ для чтения<input type="text" value="einen Apfel" readonly /></label>
+        <div class="form-field">
+          <label for="sample-error">Ваш ответ</label>
+          <input type="text" id="sample-error" aria-invalid="true" aria-describedby="sample-error-help" value="ein Apfel" />
+          <p class="form-message" id="sample-error-help" data-feedback-state="error">Проверьте артикль винительного падежа.</p>
+        </div>
+        <label class="choice-label"><input type="checkbox" checked /> Ответ сверен</label>
+        <fieldset class="skill-options">
+          <legend>Следующий шаг</legend>
+          <label><input type="radio" name="demo-step" checked /> К правилу</label>
+          <label><input type="radio" name="demo-step" /> К заданию</label>
+        </fieldset>
+      </div>
+      <h3>Учебные строки и статусы</h3>
+      <details class="route-block" open>
+        <summary><span class="lesson-label"><strong>Первые фразы</strong><small>Уроки 1–8</small></span><span data-block-status>1 из 8</span></summary>
+        <ol class="course-list">
+          <li><a class="lesson-row" href="/lessons/1/" data-lesson-state="completed">
+            <span class="lesson-num">1</span><span class="lesson-label"><strong>Числительные</strong><small>От eins до zwanzig</small></span><span class="tag audio-tag">Аудио</span><span class="row-status">Пройден</span>
+          </a></li>
+        </ol>
+      </details>
+      <div class="text-content open-section">
+        <div class="reading-table">
+          <table>
+            <caption>Неопределённый артикль</caption>
+            <thead><tr><th scope="col">Падеж</th><th scope="col">Мужской род</th><th scope="col">Средний род</th></tr></thead>
+            <tbody><tr><th scope="row">Nominativ</th><td lang="de">ein</td><td lang="de">ein</td></tr><tr><th scope="row">Akkusativ</th><td lang="de">einen</td><td lang="de">ein</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <section class="panel">
+        <h3>Прогресс</h3>
+        <label for="sample-progress">Пройден 1 из 8 уроков</label>
+        <progress class="system-progress" id="sample-progress" max="8" value="1"></progress>
+      </section>
+      <div class="message-samples">
+        {messages.map(([state, title, message]) => (
+          <div class="feedback" data-feedback-state={state}>
+            <p class="feedback-label">{title}</p>
+            <p>{message}</p>
+          </div>
+        ))}
+      </div>
+      <div class="action-row system-loading" role="group" aria-label="Пример состояния загрузки">
+        <span class="loading-indicator"><Icon name="arrow-clockwise" /></span>
+        <span class="muted">Загрузка аудио</span>
+      </div>
+      <div class="system-empty">
+        <h3>Очередь пуста</h3>
+        <p>Здесь появятся задания, которые стоит повторить.</p>
+        <a class="button button-outline" href="/course/">Открыть курс</a>
+      </div>
+    </section>
+
+    <section class="system-section" id="study-sample" aria-labelledby="study-sample-title">
+      <h2 id="study-sample-title">Учебное упражнение</h2>
+      <p class="muted">Пример из урока 9. Ответы сохраняются в памяти до перезагрузки этой страницы.</p>
+      <div class="system-rule" id="theory">
+        <h3>Akkusativ</h3>
+        <p lang="de">Ich kaufe <strong>einen</strong> Apfel.</p>
+        <p class="muted">Я покупаю яблоко.</p>
+      </div>
+      <GuidedPractice sets={guidedSets(9)} lesson={9} preview />
+    </section>
+  </div>
+
+  <section class="system-section" id="responsive" aria-labelledby="responsive-title">
+    <div class="shell">
+      <h2 id="responsive-title">Адаптивность</h2>
+      <div class="action-row viewport-controls">
+        <label class="form-field">Ширина просмотра
+          <select id="system-width">
+            {[320, 390, 768, 1280, 1440].map(width => <option value={width} selected={width === 1440}>{width} px</option>)}
+          </select>
+        </label>
+        <label class="form-field">Экран курса
+          <select id="system-screen">
+            {Object.values(screens).map(({ label, url }) => <option value={url}>{label}</option>)}
+          </select>
+        </label>
+        <p class="muted" id="system-viewport"></p>
+      </div>
+      <div class="system-grid" aria-hidden="true"></div>
+    </div>
+    <iframe class="system-preview" src="/" title="Курс в выбранной ширине" loading="lazy"></iframe>
+  </section>
+</Layout>
+<script>
+  import './playground';
+</script>
