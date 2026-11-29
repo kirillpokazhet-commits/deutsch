@@ -1,0 +1,95 @@
+---
+import { screens, themes, widths } from './options';
+import desktop from './vendor/phosphor/desktop.svg?raw';
+import laptop from './vendor/phosphor/laptop.svg?raw';
+import tablet from './vendor/phosphor/device-tablet.svg?raw';
+import mobile from './vendor/phosphor/device-mobile.svg?raw';
+import columns from './vendor/phosphor/columns.svg?raw';
+import reload from './vendor/phosphor/arrow-clockwise.svg?raw';
+import './lab.css';
+
+const devices = { desktop, laptop, tablet, mobile };
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Design Lab · Deutschkurs</title>
+  </head>
+  <body>
+    <header class="lab-header">
+      <div>
+        <p class="lab-product">Deutschkurs</p>
+        <h1>Design Lab</h1>
+      </div>
+      <p class="lab-note">Четыре концепции на одном курсе. Действия сохраняются в локальном прогрессе лаборатории.</p>
+    </header>
+    <main>
+      <div class="controls">
+        <fieldset class="theme-controls">
+          <legend>Концепция</legend>
+          <div class="theme-options">
+            {Object.entries(themes).map(([id, name]) => (
+              <label class="theme-option" data-swatch={id}>
+                <input type="radio" name="theme" value={id} checked={id === 'modernism'} />
+                <span class="swatch" aria-hidden="true"></span>{name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="control-row">
+          <label class="control">
+            Экран
+            <select id="screen">
+              {Object.entries(screens).map(([id, screen]) => <option value={id}>{screen.label}</option>)}
+            </select>
+          </label>
+          <fieldset class="width-controls">
+            <legend>Ширина, px</legend>
+            <div class="width-options">
+              {Object.entries(widths).map(([key, width]) => (
+                <label class="width-option">
+                  <input type="radio" name="device" value={key} checked={key === 'desktop'} />
+                  <span class="icon" aria-hidden="true" set:html={devices[key as keyof typeof devices]} />
+                  <span>{width}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label class="control">
+            Сравнить с
+            <span class="select-with-icon">
+              <span class="icon" aria-hidden="true" set:html={columns} />
+              <select id="compare">
+                <option value="">Один вариант</option>
+                {Object.entries(themes).map(([id, name]) => <option value={id}>{name}</option>)}
+              </select>
+            </span>
+          </label>
+          <button type="button" id="sync" hidden title="Открыть текущий экран в обоих вариантах с последним сохранённым прогрессом">
+            <span class="icon" aria-hidden="true" set:html={reload} />
+            Синхронизировать
+          </button>
+        </div>
+      </div>
+      <div class="previews" id="previews">
+        {['primary', 'comparison'].map(id => (
+          <section class="preview" data-preview={id} hidden={id === 'comparison'} aria-labelledby={id + '-title'}>
+            <div class="preview-bar">
+              <h2 id={id + '-title'} data-title>Swiss Modernism</h2>
+              <p data-width></p>
+            </div>
+            <iframe title="Экран курса"></iframe>
+          </section>
+        ))}
+      </div>
+      <noscript><p>Включите JavaScript, чтобы открыть прототипы.</p></noscript>
+    </main>
+    <script>
+      import './lab';
+    </script>
+  </body>
+</html>

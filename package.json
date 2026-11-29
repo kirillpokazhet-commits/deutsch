@@ -5,6 +5,7 @@
   "scripts": {
     "sync:media": "node scripts/sync-media.mjs",
     "dev": "astro dev",
+    "design:lab": "node scripts/design-lab.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
