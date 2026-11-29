@@ -1,12 +1,53 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { coursePath } from '../../lib/paths';
+import { coursePath, lessonUrl } from '../../lib/paths';
 import reference from '../../data/reference.json';
+import irregular from '../../data/irregular-verbs.json';
+import { conversation } from '../../lib/conversation';
+
+type Entry = { kind: string; title: string; detail: string; href: string; terms: string };
+const grammar = (await getCollection('lessons')).map(({ data, body }) => ({
+  kind: 'Правило', title: data.title, detail: 'Урок ' + data.number + ' · ' + data.subtitle,
+  href: lessonUrl(data.number) + '#theory',
+  terms: data.goal + ' ' + (body ?? '').replace(/[*#|`]/g, ' ') +
+    ({ 9: ' винительный падеж', 10: ' дательный падеж', 36: ' родительный падеж' }[data.number as 9 | 10 | 36] ?? ''),
+}));
+const words = irregular.map(([verb, past, participle, meaning]) => ({
+  kind: 'Глагол', title: verb, detail: past + ' · ' + participle + ' · ' + meaning,
+  href: coursePath('media/pdf/verbs-1.pdf'), terms: verb + ' ' + past + ' ' + participle + ' ' + meaning,
+}));
+const drills = conversation.map(entry => ({
+  kind: 'Разговор', title: entry.title, detail: entry.examples, terms: entry.examples + ' ' + entry.model,
+  href: coursePath('practice/#conversation-' + entry.id),
+}));
+const government = reference.map(section => ({
+  kind: 'Управление', title: 'Управление глаголов · часть ' + section.id,
+  detail: 'Задания и ответы из курса', terms: section.practice + ' ' + section.key,
+  href: '#government-' + section.id,
+}));
+const entries: Entry[] = [...grammar, ...words, ...drills, ...government];
+const index = JSON.stringify(entries).replaceAll('<', '\\u003c');
 ---
-<Layout title="Справочник" active="skills">
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Справочник</span></div>
-  <header class="lesson-hero"><div><h1>Справочник<span>.</span></h1><p>Формы неправильных глаголов и четыре комплекта на управление.</p></div></header>
-  <section class="panel">
+<Layout title="Справочник" active="reference">
+  <div class="breadcrumbs"><a href={coursePath()}>Сегодня</a><span aria-hidden="true">/</span><span>Справочник</span></div>
+  <header class="lesson-hero"><div><h1>Справочник<span>.</span></h1><p>Найдите правило, форму глагола или разговорное выражение.</p></div></header>
+  <section class="panel reference-search" aria-labelledby="search-title">
+    <h2 id="search-title">Поиск по материалам</h2>
+    <form role="search" id="reference-search">
+      <label for="reference-query">Слово или тема</label>
+      <input id="reference-query" name="q" type="search" placeholder="Например, Akkusativ или gefahren" />
+      <label for="reference-filter">Искать в</label>
+      <select id="reference-filter" name="kind">
+        <option value="">Все материалы</option>
+        {['Правило', 'Глагол', 'Разговор', 'Управление'].map(kind => <option value={kind}>{kind}</option>)}
+      </select>
+      <button class="button button-dark" type="submit">Найти</button>
+    </form>
+    <p class="muted" id="reference-status" role="status"></p>
+    <ul id="reference-results" class="course-list"></ul>
+  </section>
+  <section class="panel practice-panel">
     <h2>Неправильные глаголы</h2>
     <ul class="resource-links">
       <li><a class="quiet-link" href={coursePath('media/pdf/verbs-2.pdf')} target="_blank" rel="noopener">Основной список ↗</a></li>
@@ -15,6 +56,76 @@ import reference from '../../data/reference.json';
   </section>
   <section class="panel practice-panel">
     <h2>Управление глаголов</h2>
-    {reference.map(section => <details class="model reference-set"><summary>Часть {section.id}</summary><div class="source-text">{section.practice}</div><details class="model"><summary>Открыть ключ</summary><div class="source-text">{section.key}</div></details></details>)}
+    {reference.map(section => <details class="model reference-set" id={'government-' + section.id}><summary>Часть {section.id}</summary><div class="source-text">{section.practice}</div><details class="model"><summary>Открыть ключ</summary><div class="source-text">{section.key}</div></details></details>)}
   </section>
+  <section class="panel practice-panel">
+    <h2>Разговорные темы</h2>
+    <p class="resource-links"><a class="button button-outline" href={coursePath('practice/')}>Открыть все темы</a></p>
+  </section>
+  <script is:inline type="application/json" id="reference-index" set:html={index}></script>
 </Layout>
+<script>
+  type Entry = { kind: string; title: string; detail: string; href: string; terms: string };
+  const index: Entry[] = JSON.parse(document.querySelector('#reference-index')!.textContent ?? '[]');
+  const form = document.querySelector<HTMLFormElement>('#reference-search')!;
+  const query = document.querySelector<HTMLInputElement>('#reference-query')!;
+  const filter = document.querySelector<HTMLSelectElement>('#reference-filter')!;
+  const status = document.querySelector('#reference-status')!;
+  const results = document.querySelector('#reference-results')!;
+
+  function fold(value: string) {
+    return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ß', 'ss');
+  }
+  function search() {
+    const terms = fold(query.value.trim()).split(/\s+/).filter(Boolean);
+    if (!terms.length && !filter.value) {
+      results.replaceChildren();
+      status.textContent = '';
+      return;
+    }
+    const found = index.filter(entry => (!filter.value || entry.kind === filter.value) &&
+      terms.every(term => fold(entry.title + ' ' + entry.detail + ' ' + entry.terms).includes(term)));
+    found.sort((a, b) => Number(terms.every(term => fold(b.title + ' ' + b.detail).includes(term))) -
+      Number(terms.every(term => fold(a.title + ' ' + a.detail).includes(term))));
+    status.textContent = found.length ? 'Найдено: ' + found.length + (found.length > 30 ? ' · показано 30' : '') :
+      'Ничего не найдено. Попробуйте более короткий запрос или другой раздел.';
+    results.replaceChildren(...found.slice(0, 30).map(entry => {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      const title = document.createElement('strong');
+      const detail = document.createElement('small');
+      link.className = 'reference-result';
+      link.href = entry.href;
+      title.textContent = entry.title;
+      detail.textContent = entry.kind + ' · ' + entry.detail;
+      link.append(title, detail);
+      row.append(link);
+      return row;
+    }));
+  }
+  function read() {
+    const params = new URLSearchParams(location.search);
+    query.value = params.get('q') ?? '';
+    filter.value = params.get('kind') ?? '';
+    search();
+  }
+  function run() {
+    const url = new URL(location.href);
+    query.value.trim() ? url.searchParams.set('q', query.value.trim()) : url.searchParams.delete('q');
+    filter.value ? url.searchParams.set('kind', filter.value) : url.searchParams.delete('kind');
+    history.replaceState(null, '', url);
+    search();
+  }
+  function openReference() {
+    if (!/^#government-[1-4]$/.test(location.hash)) return;
+    const section = document.querySelector<HTMLDetailsElement>(location.hash);
+    if (section) section.open = true;
+  }
+  form.addEventListener('submit', event => { event.preventDefault(); run(); });
+  query.addEventListener('input', run);
+  filter.addEventListener('change', run);
+  window.addEventListener('popstate', read);
+  window.addEventListener('hashchange', openReference);
+  read();
+  openReference();
+</script>

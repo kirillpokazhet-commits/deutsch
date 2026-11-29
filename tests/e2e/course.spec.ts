@@ -6,8 +6,10 @@ const exercises = JSON.parse(readFileSync(new URL('../../src/data/exercises.json
 
 test('маршрут, исправление ошибки и восстановление позиции', async ({ page, request }, testInfo) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Немецкий с нуля.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Сегодня', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Выбрать тему' }).click();
   await expect(page.locator('[data-course-lesson]')).toHaveCount(50);
+  await page.goto('./');
   await page.screenshot({ path: 'test-results/course-' + testInfo.project.name + '.png' });
   await page.getByRole('link', { name: 'Начать урок 1' }).click();
   await expect(page.getByRole('heading', { name: 'Числительные.' })).toBeVisible();
@@ -23,16 +25,18 @@ test('маршрут, исправление ошибки и восстанов�
     await first.play();
     first.pause();
   });
+  await page.locator('#written-bank summary').click();
   await page.locator('[data-answer]').fill('zwei');
-  await page.getByRole('button', { name: 'Проверить', exact: true }).click();
+  await page.locator('#exercises').getByRole('button', { name: 'Проверить', exact: true }).click();
   await expect(page.locator('[data-feedback-label]')).toContainText('Есть отличие');
   await page.locator('#exercises').screenshot({ path: 'test-results/trainer-' + testInfo.project.name + '.png' });
   await page.goto('./review/');
+  await page.locator('#written-review summary').click();
   await expect(page.locator('[data-total]')).toHaveText('В очереди: 1');
   await page.locator('[data-answer]').fill('eins');
-  await page.getByRole('button', { name: 'Проверить', exact: true }).click();
+  await page.locator('#exercises').getByRole('button', { name: 'Проверить', exact: true }).click();
   await expect(page.getByText('Очередь пуста.', { exact: false })).toBeVisible();
-  await page.goto('./lessons/1/');
+  await page.goto('./lessons/1/#exercises');
   await page.getByRole('button', { name: 'Следующее задание' }).click();
   await page.reload();
   await expect(page.locator('[data-prompt]')).toHaveText('2');
@@ -67,7 +71,7 @@ test('восемь уроков, черновик белого теста и п�
     await answer.fill(items[i].answers[0]);
   }
   await page.getByRole('button', { name: 'Завершить попытку' }).click();
-  await expect(page.locator('[data-test-status]')).toContainText('Подтверждено 60 из 60');
+  await expect(page.locator('[data-test-status]')).toContainText('Совпали с ключом: 60');
   await expect(page.locator('[data-solutions]')).toContainText(items[0].answers[0]);
   await page.reload();
   await expect(page.locator('[data-feedback]')).toBeVisible();
@@ -78,7 +82,7 @@ test('восемь уроков, черновик белого теста и п�
 });
 
 test('немецкие символы и перенос прогресса', async ({ page, browser, baseURL }) => {
-  await page.goto('./lessons/1/');
+  await page.goto('./lessons/1/#exercises');
   await page.locator('[data-answer]').fill('f');
   await page.getByRole('button', { name: 'Вставить ü', exact: true }).click();
   await expect(page.locator('[data-answer]')).toHaveValue('fü');
@@ -121,7 +125,7 @@ test('границы пяти блоков, независимые контро�
   await page.goto('./test/yellow/');
   await expect(answer).toHaveValue('gelber Entwurf');
 
-  await page.goto('./skills/final-c1/');
+  await page.goto('./skills/final-c1/#listening');
   await expect(page.getByRole('heading', { name: 'Итоговая практика C1.' })).toBeVisible();
   const audioSource = await page.locator('#listening audio').getAttribute('src');
   const audioFile = await request.get(audioSource!, { headers: { Range: 'bytes=0-127' } });
@@ -133,11 +137,67 @@ test('границы пяти блоков, независимые контро�
     await player.play();
     player.pause();
   });
+  await page.getByRole('link', { name: 'Письмо', exact: true }).click();
   await page.locator('#writing-answer').fill('Die Stadt sollte den Zugang zum Angebot verbessern.');
   await page.getByRole('checkbox', { name: 'Текст написан и проверен по критериям' }).check();
   await page.reload();
   await expect(page.locator('#writing-answer')).toHaveValue('Die Stadt sollte den Zugang zum Angebot verbessern.');
+  await page.getByRole('link', { name: 'Итог', exact: true }).click();
   await expect(page.locator('[data-skill-count]')).toHaveText('1 / 4');
   await page.getByRole('link', { name: 'Все модули навыков' }).click();
   await expect(page.getByRole('link', { name: /Итоговая практика C1.*1 \/ 4 навыков/ })).toBeVisible();
+});
+
+test('практика без печати, сохранение и повторение', async ({ page }) => {
+  await page.goto('./lessons/9/');
+  await page.getByRole('link', { name: 'К практике', exact: true }).click();
+  const panel = page.locator('#guided');
+  await expect(panel.locator('textarea')).toHaveCount(0);
+  await panel.getByRole('button', { name: 'ein', exact: true }).click();
+  await page.goto('./reference/?q=gefahren');
+  await expect(page.getByRole('link', { name: /fahren Глагол/ })).toBeVisible();
+  await page.goto('./lessons/1/#theory');
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Продолжить урок 9' }).click();
+  await expect(page).toHaveURL(/lessons\/9\/\?study=1#guided$/);
+  await expect(panel.getByRole('button', { name: 'ein', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await panel.getByRole('button', { name: 'Проверить', exact: true }).click();
+  await expect(panel.locator('[data-guided-explanation]')).toContainText('einen');
+  await page.reload();
+  await expect(panel.locator('[data-guided-result]')).toHaveText('Проверьте ответ');
+  await page.goto('./review/');
+  const review = page.locator('#guided-review');
+  await review.getByRole('button', { name: 'einen', exact: true }).click();
+  await review.getByRole('button', { name: 'Проверить', exact: true }).click();
+  await expect(review.locator('[data-guided-result]')).toHaveText('Верно');
+  await review.getByRole('button', { name: 'Дальше', exact: true }).click();
+  await expect(review.getByRole('heading', { name: 'Подборка завершена' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/На сегодня заданий нет/)).toBeVisible();
+});
+
+test('пары, сборка фразы и дополнительные наборы', async ({ page }) => {
+  await page.goto('./lessons/9/#guided');
+  const panel = page.locator('#guided');
+  for (let i = 0; i < 3; i++) await panel.getByRole('button', { name: 'Пропустить' }).click();
+  await expect(panel.locator('[data-guided-selection]')).toContainText('der');
+  for (const word of ['den', 'die', 'das']) await panel.getByRole('button', { name: word, exact: true }).click();
+  await panel.getByRole('button', { name: 'Проверить', exact: true }).click();
+  await expect(panel.locator('[data-guided-result]')).toHaveText('Верно');
+  await panel.getByRole('button', { name: 'Дальше', exact: true }).click();
+  for (let i = 0; i < 2; i++) await panel.getByRole('button', { name: 'Пропустить' }).click();
+  await panel.getByRole('button', { name: 'Ich', exact: true }).click();
+  await panel.getByRole('button', { name: 'kaufe', exact: true }).click();
+  await page.reload();
+  await expect(panel.locator('[data-guided-selection]')).toHaveText('Ich kaufe');
+  await panel.getByRole('button', { name: 'Убрать последнее' }).click();
+  await expect(panel.locator('[data-guided-selection]')).toHaveText('Ich');
+  for (const word of ['kaufe', 'einen', 'Tisch.']) await panel.getByRole('button', { name: word, exact: true }).click();
+  await panel.getByRole('button', { name: 'Проверить', exact: true }).click();
+  await expect(panel.locator('[data-guided-result]')).toHaveText('Верно');
+  await panel.getByRole('button', { name: 'Дальше', exact: true }).click();
+  for (let i = 0; i < 3; i++) await panel.getByRole('button', { name: 'Пропустить' }).click();
+  await expect(panel.getByRole('heading', { name: 'Набор завершён' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Ещё практика' }).click();
+  await expect(panel.locator('[data-set]')).toHaveValue('forms');
 });

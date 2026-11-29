@@ -1,140 +1,110 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import { getAudio } from '../lib/course';
-import { blocks, lessonCount } from '../lib/blocks';
-import { coursePath, lessonUrl, skillUrl, testUrl } from '../lib/paths';
-
-const lessons = (await getCollection('lessons')).map(lesson => lesson.data).sort((a, b) => a.number - b.number);
+import { coursePath, studyLessonUrl } from '../lib/paths';
+const topics = (await getCollection('lessons')).map(({ data }) => ({ number: data.number, title: data.title, goal: data.goal }));
+const first = topics.find(topic => topic.number === 1)!;
+const data = JSON.stringify(topics).replaceAll('<', '\\u003c');
 ---
-<Layout title="Мой маршрут">
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow hero-eyebrow"><span></span> 50 уроков и практика навыков</p>
-      <h1>Немецкий<br />с нуля<span>.</span></h1>
-      <p>Пять блоков грамматики, разговорные ситуации и отдельная практика для выхода на C1.</p>
-      <a class="button button-yellow" id="resume" href={lessonUrl(1)}>Начать урок 1 <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-grid"></div>
-      <div class="flash flash-back"><b>Wie geht’s?</b></div>
-      <div class="flash flash-front"><b>Hallo!</b><i>Привет</i></div>
-      <div class="art-star">✳</div>
+<Layout title="Сегодня" active="today">
+  <h1 class="page-title">Сегодня</h1>
+  <section class="panel today-panel" aria-labelledby="today-topic">
+    <p class="muted" id="today-place">Урок 1 · Первые фразы</p>
+    <h2 id="today-topic">{first.title}</h2>
+    <p id="today-goal">{first.goal}</p>
+    <div class="action-row">
+      <a class="button button-dark" id="resume" href={studyLessonUrl(1)}>Начать урок 1</a>
+      <a class="button button-outline" id="route" href={coursePath('course/')}>Выбрать тему</a>
     </div>
   </section>
-  <div class="route-grid">
-    <section aria-labelledby="route-title" id="route">
-      <div class="section-heading"><div><p class="eyebrow">МОЙ МАРШРУТ</p><h2 id="route-title">Грамматика и практика</h2></div><span class="muted">{lessonCount} уроков</span></div>
-      <div class="route-blocks">
-        {blocks.map((block, index) => (
-          <details class="route-block" data-block-index={index} open={index === 0}>
-            <summary>
-              <span class="lesson-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <span class="lesson-label"><strong>{block.title}</strong><small>Уроки {block.first}–{block.last} · {block.description}</small></span>
-              <span class="block-status muted" data-block-status>{'0/' + (block.last - block.first + 1)}</span>
-            </summary>
-            <ol class="course-list">
-              {lessons.filter(data => data.number >= block.first && data.number <= block.last).map(data => (
-                <li><a class="lesson-row" href={lessonUrl(data.number)} data-course-lesson={data.number}>
-                  <span class="lesson-num" aria-hidden="true">{String(data.number).padStart(2, '0')}</span>
-                  <span class="lesson-label"><strong>{data.title}</strong><small>{data.subtitle}</small></span>
-                  {getAudio(data.number).length > 0 && <span class="tag audio-tag">Аудио</span>}
-                  <span class="row-status" data-lesson-status aria-hidden="true">↗</span>
-                </a></li>
-              ))}
-              <li><a href={testUrl(block.test)} class="lesson-row test-row"><span class="lesson-num" aria-hidden="true">✓</span><span class="lesson-label"><strong>{block.testTitle}</strong><small data-test-status={block.test}>Грамматическая проверка</small></span><span class="row-status" aria-hidden="true">↗</span></a></li>
-              <li><a href={skillUrl(block.skill)} class="lesson-row"><span class="lesson-num" aria-hidden="true">↗</span><span class="lesson-label"><strong>Практика блока</strong><small data-skill-status={block.skill}>Чтение, аудирование, письмо и говорение</small></span><span class="row-status" aria-hidden="true">↗</span></a></li>
-            </ol>
-          </details>
-        ))}
-      </div>
-      <a class="lesson-row advanced-link" href={coursePath('skills/#advanced')}><span class="lesson-num" aria-hidden="true">C1</span><span class="lesson-label"><strong>Практика B2–C1</strong><small>Аргументация, работа с источниками и итоговый пробник</small></span><span class="row-status" aria-hidden="true">↗</span></a>
-    </section>
-    <aside class="route-aside">
-      <section class="stat-card" aria-labelledby="stat-title">
-        <p class="eyebrow" id="stat-title">ПРОГРЕСС ГРАММАТИКИ</p>
-        <div class="stat"><strong id="completed-count">0</strong><span> / {lessonCount}</span></div>
-        <label class="sr-only" for="lesson-progress">Пройдено уроков</label>
-        <progress id="lesson-progress" value="0" max={lessonCount}></progress>
-        <p id="progress-caption">Пройдено 0 из {lessonCount} уроков</p>
-      </section>
-      <a class="aside-link" href={coursePath('review/')}><span class="aside-icon" aria-hidden="true">↻</span><span><strong>Повторение</strong><small id="review-caption">Здесь появятся отмеченные задания</small></span><span aria-hidden="true">↗</span></a>
-      <a class="aside-link" href={coursePath('practice/')}><span class="aside-icon" aria-hidden="true">« »</span><span><strong>Разговорная практика</strong><small>13 тем из курса</small></span><span aria-hidden="true">↗</span></a>
-      <a class="aside-link" href={coursePath('reference/')}><span class="aside-icon" aria-hidden="true">§</span><span><strong>Справочник</strong><small>Формы и управление глаголов</small></span><span aria-hidden="true">↗</span></a>
-    </aside>
-  </div>
+  <section class="panel today-panel" aria-labelledby="today-progress-title">
+    <h2 id="today-progress-title">Прогресс</h2>
+    <p id="today-progress">Первые фразы · пройдено 0 из 8 уроков</p>
+    <p class="muted" id="overall">Всего пройдено <strong id="completed-count">0</strong> из 50 уроков</p>
+    <div id="today-review" hidden>
+      <a class="button button-outline" href={coursePath('review/')}>Коротко повторить</a>
+      <p class="muted" id="review-caption"></p>
+    </div>
+  </section>
+  <script is:inline type="application/json" id="today-topics" set:html={data}></script>
 </Layout>
 <script>
-  import { loadProgress, reviewIds, skillWork, testDraft } from '../lib/progress';
+  import { dueReviewIds, loadProgress, skillWork, testDraft } from '../lib/progress';
   import { blocks, blockForLesson, lessonCount } from '../lib/blocks';
-  import { coursePath, lessonUrl, skillUrl, testUrl } from '../lib/paths';
+  import { coursePath, skillUrl, studyLessonUrl, studyUrl, testUrl } from '../lib/paths';
   import { skills, skillDone } from '../lib/skills';
 
-  const progress = loadProgress();
-  const done = new Set(progress.completedLessons.filter(number => number >= 1 && number <= lessonCount));
-  document.querySelector('#completed-count')!.textContent = String(done.size);
-  document.querySelector<HTMLProgressElement>('#lesson-progress')!.value = done.size;
-  document.querySelector('#progress-caption')!.textContent = 'Пройдено ' + done.size + ' из ' + lessonCount + ' уроков';
-
-  function doneSkill(id: string) {
-    return skillDone(skillWork(progress, id));
-  }
-
-  for (const link of document.querySelectorAll<HTMLElement>('[data-course-lesson]')) {
-    if (done.has(Number(link.dataset.courseLesson))) {
-      link.querySelector('[data-lesson-status]')!.textContent = '✓';
-      link.setAttribute('aria-label', link.querySelector('strong')!.textContent + ', пройдено');
-    }
-  }
-  for (const [index, block] of blocks.entries()) {
-    const panel = document.querySelector<HTMLDetailsElement>('[data-block-index="' + index + '"]')!;
-    const count = [...done].filter(n => n >= block.first && n <= block.last).length;
-    panel.querySelector('[data-block-status]')!.textContent = count + '/' + (block.last - block.first + 1);
-    const testStatus = document.querySelector('[data-test-status="' + block.test + '"]')!;
-    if (testDraft(progress, block.test).value.submitted) testStatus.textContent = 'Попытка завершена · открыть разбор';
-    if (doneSkill(block.skill)) document.querySelector('[data-skill-status="' + block.skill + '"]')!.textContent = 'Практика завершена';
-  }
-
+  const content = document.querySelector('#today-topics')!;
+  const topics: { number: number; title: string; goal: string }[] = JSON.parse(content.textContent ?? '[]');
   const resume = document.querySelector<HTMLAnchorElement>('#resume')!;
-  function setResume(url: string, label: string, index = -1) {
-    resume.href = url;
-    resume.firstChild!.textContent = label + ' ';
-    if (index !== -1) {
-      for (const panel of document.querySelectorAll<HTMLDetailsElement>('[data-block-index]')) {
-        panel.open = Number(panel.dataset.blockIndex) === index;
-      }
-    }
-  }
-  function chooseResume() {
-    const active = progress.lastLocation;
-    if (active) {
-      const number = Number(active.route);
-      if (Number.isInteger(number) && number > 0 && number <= lessonCount && !done.has(number)) {
-        setResume(lessonUrl(number) + (active.task ? '#exercises' : ''), 'Продолжить урок ' + number, blocks.indexOf(blockForLesson(number)));
-        return;
-      }
-      const index = blocks.findIndex(block => block.test === active.route);
-      if (index !== -1 && !testDraft(progress, active.route).value.submitted) {
-        setResume(testUrl(active.route), 'Продолжить тест', index);
-        return;
-      }
-      const skill = skills.find(entry => 'skill-' + entry.id === active.route && !doneSkill(entry.id));
-      if (skill) {
-        setResume(skillUrl(skill.id), 'Продолжить практику', blocks.findIndex(block => block.skill === skill.id));
-        return;
-      }
-    }
-    for (const [index, block] of blocks.entries()) {
-      const next = Array.from({ length: block.last - block.first + 1 }, (_, n) => n + block.first).find(n => !done.has(n));
-      if (next) return setResume(lessonUrl(next), 'Начать урок ' + next, index);
-      if (!testDraft(progress, block.test).value.submitted) return setResume(testUrl(block.test), 'Открыть ' + block.testTitle.toLowerCase(), index);
-      if (!doneSkill(block.skill)) return setResume(skillUrl(block.skill), 'К практике блока', index);
-    }
-    const nextSkill = skills.find(entry => entry.advanced && !doneSkill(entry.id));
-    setResume(nextSkill ? skillUrl(nextSkill.id) : coursePath('skills/'), nextSkill ? 'Продолжить практику B2–C1' : 'Вернуться к навыкам');
-  }
-  chooseResume();
 
-  const reviewCount = reviewIds(progress).length;
-  if (reviewCount) document.querySelector('#review-caption')!.textContent = 'Заданий в очереди: ' + reviewCount;
+  function render() {
+    const progress = loadProgress();
+    const done = new Set(progress.completedLessons.filter(number => number >= 1 && number <= lessonCount));
+    const isSkillDone = (id: string) => skillDone(skillWork(progress, id));
+    const active = progress.lastLocation;
+    const number = Number(active?.route);
+    const activeBlock = blocks.find(block => block.test === active?.route);
+    const activeSkill = skills.find(skill => 'skill-' + skill.id === active?.route && !isSkillDone(skill.id));
+    const status = document.querySelector('#today-progress')!;
+    document.querySelector('#completed-count')!.textContent = String(done.size);
+    const reviewCount = dueReviewIds(progress).length;
+    document.querySelector<HTMLElement>('#today-review')!.hidden = !reviewCount;
+    document.querySelector('#review-caption')!.textContent = 'Отмечено заданий: ' + reviewCount;
+
+    type Block = (typeof blocks)[number];
+    function show(title: string, goal: string, label: string, href: string, place: string, block?: Block) {
+      document.querySelector('#today-topic')!.textContent = title;
+      document.querySelector('#today-goal')!.textContent = goal;
+      document.querySelector('#today-place')!.textContent = place;
+      resume.textContent = label;
+      resume.href = href;
+      status.textContent = block
+        ? block.title + ' · пройдено ' + [...done].filter(n => n >= block.first && n <= block.last).length +
+          ' из ' + (block.last - block.first + 1) + ' уроков'
+        : 'Основной курс · пройдено ' + done.size + ' из ' + lessonCount + ' уроков';
+    }
+
+    function showLesson(n: number, activeTask?: string, continuing = false) {
+      const block = blockForLesson(n);
+      const topic = topics.find(entry => entry.number === n)!;
+      const fragment = activeTask?.startsWith('guided-') ? '#guided' : activeTask ? '#exercises' : '';
+      show(topic.title, topic.goal, (continuing ? 'Продолжить урок ' : 'Начать урок ') + n,
+        studyLessonUrl(n, fragment), 'Урок ' + n + ' · ' + block.title, block);
+    }
+
+    function showTest(block: Block, continuing = false) {
+      show(block.testTitle, 'Проверьте темы блока. Для ответов потребуется печатать.', continuing ? 'Продолжить тест' : 'Открыть ' + block.testTitle.toLowerCase(),
+        studyUrl(testUrl(block.test)), block.title, block);
+    }
+
+    function showSkill(skill: (typeof skills)[number], continuing: boolean) {
+      const block = blocks.find(item => item.skill === skill.id);
+      const saved = progress.study?.skillSteps[skill.id]?.value;
+      const step = ['reading', 'listening', 'writing', 'speaking', 'skill-summary'].includes(saved ?? '') ? '#' + saved : '';
+      show(skill.title, skill.goal, continuing ? 'Продолжить практику' : 'К практике', studyUrl(skillUrl(skill.id), step),
+        block?.title ?? 'Практика B2–C1', block);
+    }
+
+    if (Number.isInteger(number) && number >= 1 && number <= lessonCount &&
+      (!done.has(number) || (active?.task?.startsWith('guided-') && active.task !== 'guided-summary'))) {
+      return showLesson(number, active?.task, true);
+    }
+    if (activeBlock && !testDraft(progress, activeBlock.test).value.submitted) return showTest(activeBlock, true);
+    if (activeSkill) return showSkill(activeSkill, true);
+    for (const block of blocks) {
+      for (let next = block.first; next <= block.last; next++) {
+        if (!done.has(next)) return showLesson(next, undefined, Boolean(progress.cursors['guided-' + next] || progress.cursors[String(next)]));
+      }
+      if (!testDraft(progress, block.test).value.submitted) return showTest(block);
+      if (!isSkillDone(block.skill)) return showSkill(skills.find(skill => skill.id === block.skill)!, false);
+    }
+    const nextSkill = skills.find(skill => skill.advanced && !isSkillDone(skill.id));
+    if (nextSkill) return showSkill(nextSkill, false);
+    show('Курс пройден', 'Можно повторить тему или снова открыть задания.', 'Открыть курс', coursePath('course/'), 'Обучение');
+  }
+
+  if (location.hash === '#route') location.replace(coursePath('course/'));
+  else render();
+  window.addEventListener('pageshow', render);
 </script>

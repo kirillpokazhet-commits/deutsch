@@ -8,7 +8,7 @@
   Короткое повторение по необходимости → /review/
   Текущий блок и ссылка на маршрут
 Курс  /course/
-  Пять блоков  /course/#block-1 … #block-5
+  Пять блоков  /course/#block-1, #block-9, #block-19, #block-26, #block-36
     Уроки  /lessons/1/ … /lessons/50/
       Цель → разбор и пример → практика → применение → итог
     Контрольная каждого блока  /test/, /test/{yellow,orange,green,black}/

@@ -11,8 +11,8 @@ import { coursePath } from '../../lib/paths';
     <h2>Резервная копия</h2>
     <div class="action-row">
       <button id="export-progress" class="button button-dark">Скачать прогресс</button>
-      <label for="import-progress" class="button button-outline">Загрузить сохранённый прогресс</label>
-      <input type="file" accept=".json,application/json" class="sr-only" id="import-progress" />
+      <button type="button" class="button button-outline" id="select-progress">Загрузить сохранённый прогресс</button>
+      <input type="file" accept=".json,application/json" id="import-progress" hidden />
     </div>
     <p class="muted">Загруженная копия объединится с прогрессом в этом браузере. Для совпадающих записей сохранится более свежая версия.</p>
     <p id="transfer-status" role="status"></p>
@@ -33,17 +33,19 @@ import { coursePath } from '../../lib/paths';
   });
 
   const input = document.querySelector<HTMLInputElement>('#import-progress')!;
+  document.querySelector('#select-progress')!.addEventListener('click', () => input.click());
   input.addEventListener('change', async () => {
     const file = input.files?.[0];
     input.value = '';
     if (!file) return;
+    status.textContent = 'Читаем копию…';
     try {
       const incoming = readProgress(await file.text());
       if (!incoming) throw new Error('invalid progress');
       const merged = mergeProgress(loadProgress(), incoming);
       status.textContent = saveProgress(merged)
         ? 'Прогресс загружен. Можно вернуться к маршруту.'
-        : 'Копия загружена на время этой сессии. Браузер не сохранил её между страницами.';
+        : 'Не удалось полностью сохранить копию. Можно попробовать загрузить её снова.';
     } catch {
       status.textContent = 'Не удалось прочитать файл. Выберите JSON, скачанный из Deutschkurs.';
     }

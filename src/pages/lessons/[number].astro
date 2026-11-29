@@ -2,12 +2,14 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Trainer from '../../components/Trainer.astro';
+import GuidedPractice from '../../components/GuidedPractice.astro';
 import Conversation from '../../components/Conversation.astro';
 import { exercises, getAudio } from '../../lib/course';
-import { coursePath, lessonUrl, testUrl } from '../../lib/paths';
+import { coursePath, studyLessonUrl, studyUrl, testUrl } from '../../lib/paths';
 import { blockForLesson, lessonCount } from '../../lib/blocks';
 import { conversation } from '../../lib/conversation';
 import sourceKeys from '../../data/lesson-keys.json';
+import { guidedSets } from '../../lib/guided-bank';
 
 export async function getStaticPaths() {
   return (await getCollection('lessons')).map(lesson => ({ params: { number: String(lesson.data.number) }, props: { lesson } }));
@@ -19,22 +21,25 @@ const audio = getAudio(number);
 const groups = exercises[String(number)];
 const block = blockForLesson(number);
 const drills = conversation.filter(entry => entry.lesson === number);
+const sets = guidedSets(number);
+const nextUrl = number === block.last ? studyUrl(testUrl(block.test)) : studyLessonUrl(number + 1);
 const key = (sourceKeys as Record<string, string>)[String(number)];
 ---
-<Layout title={title}>
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>{block.title}</span><span aria-hidden="true">/</span><span>Урок {number} из {lessonCount}</span></div>
+<Layout title={title} active="course">
+  <div class="breadcrumbs"><a href={coursePath('course/#block-' + block.first)}>Курс</a><span aria-hidden="true">/</span><span>{block.title}</span><span aria-hidden="true">/</span><span>Урок {number} из {lessonCount}</span></div>
   <header class="lesson-hero">
     <div><p class="eyebrow">УРОК {String(number).padStart(2,'0')}</p><h1>{title}<span>.</span></h1><p>{goal}</p></div>
-    <span class="lesson-hero-note" aria-hidden="true" lang="de">{['eins','zwei','drei','vier','fünf','sechs','sieben','acht'][number - 1] ?? String(number).padStart(2, '0')}</span>
+    {sets.length > 0 && <a class="button button-dark" href="#guided" data-start-guided>К практике</a>}
   </header>
   <nav class="lesson-nav" aria-label="На этой странице">
-    <a href="#theory">Теория</a>{audio.length > 0 && <a href="#audio">Аудио</a>}<a href="#exercises">Упражнения</a>{drills.length > 0 && <a href="#conversation">Разговорная практика</a>}<a href="#practice">Речевая задача</a>
+    <a href="#theory">Теория</a>{audio.length > 0 && <a href="#audio">Аудио</a>}{sets.length > 0 && <a href="#guided">Практика без печати</a>}<a href="#exercises">Задания с печатью</a>{drills.length > 0 && <a href="#conversation">Разговорная практика</a>}<a href="#practice">Речевая задача</a>
   </nav>
   <div class="lesson-grid">
-    <article class="panel text-content" id="theory">
+    <article class="panel text-content" id="theory" tabindex="-1">
       <div class="panel-head"><h2>Теория</h2><a class="quiet-link" href={coursePath('media/pdf/lesson-' + number + '.pdf')} target="_blank" rel="noopener">Исходный PDF ↗</a></div>
       <p class="section-note">{subtitle}</p>
       <Content />
+      {sets.length > 0 && <p class="resource-links"><a class="quiet-link" href="#guided">Вернуться к практике</a></p>}
     </article>
     {audio.length > 0 && <section class="panel audio-panel" id="audio" aria-labelledby="audio-title">
       <div class="panel-head"><h2 id="audio-title">Аудио</h2><span class="muted">{audio.length}</span></div>
@@ -43,7 +48,11 @@ const key = (sourceKeys as Record<string, string>)[String(number)];
       </ul>
     </section>}
   </div>
-  <Trainer {groups} route={String(number)} />
+  {sets.length > 0 && <GuidedPractice {sets} lesson={number} {nextUrl} />}
+  <details class="panel practice-panel written-bank" id="written-bank" open={sets.length === 0}>
+    <summary>Задания с печатью и устной сверкой</summary>
+    <Trainer {groups} route={String(number)} />
+  </details>
   {key && <details class="panel practice-panel source-answers"><summary>Ключ к заданиям в исходном PDF</summary><div class="source-text">{key}</div></details>}
   {drills.length > 0 && <section class="panel practice-panel" id="conversation"><h2>Разговорная практика</h2>{drills.map(entry => <Conversation {entry} />)}</section>}
   <section class="panel practice-panel" id="practice" aria-labelledby="practice-title">
@@ -53,7 +62,7 @@ const key = (sourceKeys as Record<string, string>)[String(number)];
     <div class="finish-row">
       <button class="button button-dark" id="finish-lesson" data-lesson={number}>Отметить урок пройденным</button>
       <p class="muted" id="finish-status" role="status"></p>
-      <a class="button button-outline" href={number === block.last ? testUrl(block.test) : lessonUrl(number + 1)}>{number === 8 ? 'К белому тесту' : number === block.last ? 'К контрольной' : 'Следующий урок'} <span aria-hidden="true">→</span></a>
+      <a class="button button-outline" href={nextUrl}>{number === 8 ? 'К белому тесту' : number === block.last ? 'К контрольной' : 'Следующий урок'} <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </Layout>
@@ -68,15 +77,26 @@ const key = (sourceKeys as Record<string, string>)[String(number)];
     finish.textContent = completed ? '✓ Урок пройден' : 'Отметить урок пройденным';
   }
   const progress = loadProgress();
-  if (progress.lastLocation?.route !== String(n)) {
-    const previous = progress.cursors[String(n)]?.value;
+  const explicitStart = new URLSearchParams(location.search).get('study') === '1';
+  if (explicitStart && progress.lastLocation?.route !== String(n)) {
+    const previousSet = progress.cursors['guided-' + n]?.value;
+    const guidedTask = previousSet ? progress.cursors['guided-' + n + '-' + previousSet]?.value : undefined;
+    const previous = guidedTask === 'summary' ? 'guided-summary' : guidedTask ?? progress.cursors[String(n)]?.value;
     progress.lastLocation = { route: String(n), task: previous };
     saveProgress(progress);
   }
+  const written = document.querySelector<HTMLDetailsElement>('#written-bank')!;
+  function showWrittenAnchor() {
+    if (location.hash !== '#exercises') return;
+    written.open = true;
+    document.querySelector('#exercises')?.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', showWrittenAnchor);
+  showWrittenAnchor();
   finish.addEventListener('click', () => {
     const state = loadProgress();
     if (!state.completedLessons.includes(n)) state.completedLessons.push(n);
-    if (!saveProgress(state)) status.textContent = 'Не удалось записать прогресс в браузер. Его можно выгрузить в разделе «Данные прогресса».';
+    if (!saveProgress(state)) status.textContent = 'Не удалось записать прогресс в браузер. Посмотрите результат до закрытия страницы.';
     else status.textContent = 'Прогресс сохранён.';
     render();
   });

@@ -1,13 +1,14 @@
 ---
 import '../styles/site.css';
 import { coursePath } from '../lib/paths';
-interface Props { title: string; active?: 'route' | 'review' | 'test' | 'skills'; }
-const { title, active = 'route' } = Astro.props;
+interface Props { title: string; active?: 'today' | 'course' | 'review' | 'reference' | 'test' | 'skills'; }
+const { title, active = 'course' } = Astro.props;
+const section = active === 'skills' || active === 'test' ? 'course' : active;
 const nav = [
-  { id: 'route', href: coursePath(), text: 'Мой маршрут' },
-  { id: 'skills', href: coursePath('skills/'), text: 'Навыки' },
+  { id: 'today', href: coursePath(), text: 'Сегодня' },
+  { id: 'course', href: coursePath('course/'), text: 'Курс' },
   { id: 'review', href: coursePath('review/'), text: 'Повторение' },
-  { id: 'test', href: coursePath('checks/'), text: 'Проверки' },
+  { id: 'reference', href: coursePath('reference/'), text: 'Справочник' },
 ] as const;
 ---
 <!doctype html>
@@ -28,7 +29,7 @@ const nav = [
         <span>Deutschkurs<small>Немецкий с нуля</small></span>
       </a>
       <nav class="top-nav" aria-label="Разделы курса">
-        {nav.map(item => <a href={item.href} aria-current={active === item.id ? 'page' : undefined}>{item.text}</a>)}
+        {nav.map(item => <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.text}</a>)}
       </nav>
     </div>
   </header>

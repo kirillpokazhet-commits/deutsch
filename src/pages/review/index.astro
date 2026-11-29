@@ -1,15 +1,21 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Trainer from '../../components/Trainer.astro';
+import GuidedPractice from '../../components/GuidedPractice.astro';
+import { guidedBank } from '../../lib/guided-bank';
 import { exercises } from '../../lib/course';
 import { coursePath } from '../../lib/paths';
 const groups = Object.values(exercises).flat();
 ---
 <Layout title="Повторение" active="review">
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Повторение</span></div>
+  <div class="breadcrumbs"><a href={coursePath()}>Сегодня</a><span aria-hidden="true">/</span><span>Повторение</span></div>
   <header class="lesson-hero review-hero">
-    <div><p class="eyebrow">ПРАКТИКА</p><h1>Повторение<span>.</span></h1><p>Вернитесь к трудным заданиям. После уверенного ответа уберите задание из очереди.</p></div>
+    <div><p class="eyebrow">ПРАКТИКА</p><h1>Повторение<span>.</span></h1><p>Вернитесь к заданиям, которые вызвали трудности.</p></div>
     <span class="lesson-hero-note" aria-hidden="true">↻</span>
   </header>
-  <Trainer {groups} route="review" mode="review" />
+  <GuidedPractice sets={[{ id: 'review', title: 'Повторение', tasks: guidedBank }]} />
+  <details class="panel practice-panel written-bank" id="written-review">
+    <summary>Повторение с печатью и устной сверкой</summary>
+    <Trainer {groups} route="review" mode="review" />
+  </details>
 </Layout>

@@ -4,8 +4,8 @@ import Conversation from '../../components/Conversation.astro';
 import { conversation } from '../../lib/conversation';
 import { coursePath, lessonUrl } from '../../lib/paths';
 ---
-<Layout title="Разговорная практика" active="skills">
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Разговорная практика</span></div>
+<Layout title="Разговорная практика" active="reference">
+  <div class="breadcrumbs"><a href={coursePath('reference/')}>Справочник</a><span aria-hidden="true">/</span><span>Разговорная практика</span></div>
   <header class="lesson-hero"><div><h1>Разговорная практика<span>.</span></h1><p>13 тем из разговорного курса. Сначала произнесите свой ответ, затем сравните его с образцом.</p></div></header>
   <div class="panel">
     {conversation.map(entry => <><p class="resource-anchor"><a class="quiet-link" href={lessonUrl(entry.lesson)}>К уроку {entry.lesson} ↗</a></p><Conversation {entry} /></>)}

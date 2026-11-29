@@ -209,3 +209,57 @@ progress::-moz-progress-bar { background: var(--forest); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-block: 0 18px;
+}
+.page-intro { margin-bottom: 16px; }
+.today-panel { max-width: 720px; margin-bottom: 16px; }
+.today-panel h2 { margin-block: 6px 10px; }
+.today-panel .action-row, #today-review { margin-top: 16px; }
+#review-caption { margin-top: 6px; }
+.top-nav { flex-wrap: wrap; overflow: visible; }
+.top-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.lesson-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.lesson-nav [aria-current="step"] { text-decoration-thickness: 3px; }
+.lesson-hero { flex-wrap: wrap; }
+.route-block > summary { grid-template-columns: minmax(0, 1fr) auto; min-height: 52px; }
+[data-lesson-status] { font-size: .8rem; }
+.written-bank > summary { cursor: pointer; font-weight: 700; min-height: 44px; }
+.written-bank > .trainer { margin: 0; padding: 0; border: 0; }
+.guided-panel { margin-top: 18px; }
+.guided-panel h2 + p { margin-block: 6px 12px; }
+.guided-set { margin-bottom: 16px; }
+.guided-set select { min-height: 44px; }
+.guided-panel h3 { margin-block: 5px 8px; }
+.guided-context { font-size: clamp(1rem, 3vw, 1.25rem); overflow-wrap: anywhere; }
+.guided-actions, .guided-options, [data-guided-audio] audio { margin-top: 12px; }
+.guided-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.guided-option { text-align: left; max-width: 100%; overflow-wrap: anywhere; }
+.guided-option[aria-pressed="true"] { border: 2px solid var(--forest); background: #e9eee4; }
+.guided-option[aria-pressed="true"]:disabled { opacity: .8; }
+.guided-selection:not(:empty) { border: 1px solid var(--line); border-radius: 8px; margin-top: 10px; padding: 10px; }
+.guided-selection ol { margin: 0; padding-left: 1.5em; }
+.guided-selection li[aria-current="step"] { font-weight: 750; text-decoration: underline; }
+.guided-solution { white-space: pre-line; margin-block: 5px; overflow-wrap: anywhere; }
+[data-guided-audio] audio { width: min(100%, 420px); }
+[data-guided-empty] .button { margin-top: 8px; }
+[data-guided-storage] { margin-top: 10px; }
+.skill-options { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; min-inline-size: 0; }
+.skill-options label { display: flex; align-items: center; min-height: 44px; gap: 8px; cursor: pointer; }
+.reference-search form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 14px 0; }
+.reference-search input, .reference-search select {
+  min-height: 44px; max-width: 100%; padding: 6px 10px; border: 1px solid #b6c4b7;
+  border-radius: 8px; font: inherit; background: var(--surface); color: var(--ink);
+}
+.reference-search input { flex: 1 1 260px; min-width: 0; }
+#reference-results:not(:empty) { margin-top: 10px; }
+.reference-result { display: grid; min-height: 44px; align-content: center; padding: 8px 0; overflow-wrap: anywhere; }
+.reference-result small { color: var(--muted); }
+@media (max-width: 420px) {
+  .top-nav a { padding-inline: 7px; }
+  .reference-search form { display: grid; }
+  .route-block .lesson-row { gap: 7px; }
+  .route-block .audio-tag { grid-column: 2; }
+}

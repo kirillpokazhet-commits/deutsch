@@ -4,7 +4,7 @@ import type { conversation } from '../lib/conversation';
 interface Props { entry: typeof conversation[number]; }
 const { entry } = Astro.props;
 ---
-<article class="conversation-item">
+<article class="conversation-item" id={'conversation-' + entry.id}>
   <h3>{entry.title}</h3>
   <p lang="de"><strong>{entry.examples}</strong></p>
   <p>{entry.prompt}</p>
