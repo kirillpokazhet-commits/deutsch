@@ -1,4 +1,4 @@
-@import './vendor/inter/font.css';
+@import '../assets/inter/font.css';
 
 :root {
   font: 15px/1.5 'Inter Variable', system-ui, sans-serif;

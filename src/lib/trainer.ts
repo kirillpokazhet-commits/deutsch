@@ -45,8 +45,9 @@ export function startTrainer(root: HTMLElement) {
     });
   }
 
-  function showFeedback(task: Task, message: string) {
+  function showFeedback(task: Task, state: 'success' | 'error' | 'warning' | 'info', message: string) {
     feedbackVisible = true;
+    get('feedback').dataset.feedbackState = state;
     get('feedback-label').textContent = message;
     get('solutions').replaceChildren(...task.answers.map(answer => {
       const li = document.createElement('li');
@@ -113,6 +114,7 @@ export function startTrainer(root: HTMLElement) {
     if (review) get('task-context').textContent = groupTitle.get(groupByItem.get(task.id)!) ?? '';
     get('prompt').textContent = task.prompt;
     textarea.hidden = task.mode === 'spoken';
+    get('answer-label').hidden = textarea.hidden;
     textarea.required = task.mode !== 'spoken' && !test;
     textarea.readOnly = submitted;
     textarea.value = test ? draft.answers[task.id] ?? '' : review ? '' :
@@ -125,7 +127,8 @@ export function startTrainer(root: HTMLElement) {
     if (submitted) {
       const mark = state.attempts[task.id]?.value.mark;
       const skipped = !draft.answers[task.id]?.trim();
-      showFeedback(task, skipped ? 'Задание пропущено. Можно посмотреть образец.' : mark === 'accepted' ?
+      showFeedback(task, skipped ? 'info' : mark === 'accepted' ? 'success' : 'warning',
+        skipped ? 'Задание пропущено. Можно посмотреть образец.' : mark === 'accepted' ?
         'Ответ засчитан.' : mark === 'review' ? 'Добавлено на повторение.' : 'Сравните свой ответ с образцом.');
       get('mark-actions').querySelectorAll<HTMLButtonElement>('[data-accept], [data-repeat]').forEach(control => {
         control.hidden = skipped;
@@ -181,7 +184,8 @@ export function startTrainer(root: HTMLElement) {
     const matched = task.mode !== 'spoken' && matchesAnswer(answer, task.answers);
     const mark = matched ? 'accepted' : task.mode === 'exact' ? 'review' : 'compare';
     writeMark(task, answer, mark, mark === 'compare' ? undefined : 'auto');
-    showFeedback(task, matched ? 'Совпадает с ответом.' : task.mode === 'exact' ? 'Есть отличие. Задание добавлено на повторение.' : 'Сравните с образцом и отметьте результат.');
+    showFeedback(task, matched ? 'success' : task.mode === 'exact' ? 'error' : 'warning',
+      matched ? 'Совпадает с ответом.' : task.mode === 'exact' ? 'Есть отличие. Задание добавлено на повторение.' : 'Сравните с образцом и отметьте результат.');
     if (matched && review) {
       refreshReview();
       render();
@@ -235,7 +239,8 @@ export function startTrainer(root: HTMLElement) {
       render();
       return;
     }
-    showFeedback(task, mark === 'accepted' ? 'Ответ засчитан.' : 'Задание добавлено на повторение.');
+    showFeedback(task, mark === 'accepted' ? 'success' : 'info',
+      mark === 'accepted' ? 'Ответ засчитан.' : 'Задание добавлено на повторение.');
     if (test) testSummary(loadProgress());
   }
 

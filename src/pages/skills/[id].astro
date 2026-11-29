@@ -1,4 +1,6 @@
 ---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
 import Layout from '../../layouts/Layout.astro';
 import SkillQuestions from '../../components/SkillQuestions.astro';
 import { skillChoices } from '../../data/skill-choices';
@@ -19,7 +21,7 @@ const choices = skillChoices[skill.id];
 const nextLabel = nextBlock ? 'К следующему блоку' : nextSkill ? 'Следующий модуль' : 'К списку навыков';
 ---
 <Layout title={skill.title} active="skills">
-  <div class="breadcrumbs"><a href={coursePath('course/')}>Курс</a><span aria-hidden="true">/</span><a href={coursePath('skills/')}>Навыки</a></div>
+  <Breadcrumbs items={[{ label: 'Курс', href: coursePath('course/') }, { label: 'Навыки', href: coursePath('skills/') }]} />
   <header class="lesson-hero"><div><p class="eyebrow">{skill.level}</p><h1>{skill.title}<span>.</span></h1><p>{skill.goal}</p></div><a class="button button-dark" id="start-skill" href={studyUrl(skillUrl(skill.id), '#reading')}>Начать практику</a></header>
   <nav class="lesson-nav" aria-label="Задания по навыкам">
     {skillSections.map(section => <a href={'#' + section.id} data-skill-step-link>{section.label}</a>)}
@@ -69,9 +71,9 @@ const nextLabel = nextBlock ? 'К следующему блоку' : nextSkill ?
       <ul class="criteria">{skill.criteria.map(criterion => <li>{criterion}</li>)}</ul>
       <div class="finish-row">
         <a class="quiet-link" href={coursePath('skills/')}>Все модули навыков</a>
-        <a class="button button-dark" href={nextUrl}>{nextLabel} <span aria-hidden="true">→</span></a>
+        <a class="button button-dark" href={nextUrl}>{nextLabel}</a>
       </div>
-      {skill.id === 'final-c1' && <p class="section-note resource-links">Этот мини-пробник помогает выбрать темы для повторения. Полноформатную проверку можно пройти на сайте Goethe-Institut. <a class="quiet-link" href="https://www.goethe.de/de/spr/prf/ueb/pc1.html" target="_blank" rel="noopener">Официальные задания ↗</a></p>}
+      {skill.id === 'final-c1' && <p class="section-note resource-links">Этот мини-пробник помогает выбрать темы для повторения. Полноформатную проверку можно пройти на сайте Goethe-Institut. <ExternalLink href="https://www.goethe.de/de/spr/prf/ueb/pc1.html">Официальные задания</ExternalLink></p>}
     </section>
     <div class="action-row"><a class="button button-outline" data-skill-next-step href="#listening" hidden>Дальше</a></div>
   </div>
@@ -110,7 +112,8 @@ const nextLabel = nextBlock ? 'К следующему блоку' : nextSkill ?
   }
   function showChoice(input: HTMLInputElement) {
     const group = input.closest('[data-skill-choice-group]')!;
-    const response = group.querySelector('[data-skill-choice-status]')!;
+    const response = group.querySelector<HTMLElement>('[data-skill-choice-status]')!;
+    response.dataset.feedbackState = input.dataset.correct === 'yes' ? 'success' : 'warning';
     response.textContent = input.dataset.correct === 'yes' ? 'Верно.' : 'Послушайте или прочитайте ещё раз, либо откройте образец.';
   }
   function visibleStep() {

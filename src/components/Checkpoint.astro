@@ -1,4 +1,6 @@
 ---
+import Breadcrumbs from './Breadcrumbs.astro';
+import ExternalLink from './ExternalLink.astro';
 import Trainer from './Trainer.astro';
 import { exercises } from '../lib/course';
 import { coursePath, lessonUrl, skillUrl, studyUrl } from '../lib/paths';
@@ -9,13 +11,16 @@ const { block } = Astro.props;
 const groups = exercises[block.test];
 const total = groups.reduce((count, group) => count + group.items.length, 0);
 ---
-<div class="breadcrumbs"><a href={coursePath('course/#block-' + block.first)}>Курс</a><span aria-hidden="true">/</span><a href={lessonUrl(block.last)}>Урок {block.last}</a><span aria-hidden="true">/</span><span>Проверка</span></div>
+<Breadcrumbs items={[
+  { label: 'Курс', href: coursePath('course/#block-' + block.first) },
+  { label: 'Урок ' + block.last, href: lessonUrl(block.last) },
+  { label: 'Проверка' },
+]} />
 <header class="lesson-hero test-hero">
   <div><p class="eyebrow">ПОСЛЕ УРОКА {block.last}</p><h1>{block.testTitle}<span>.</span></h1><p>{total} заданий с печатью. Ответы откроются после завершения попытки. Черновик сохраняется автоматически.</p></div>
-  <span class="lesson-hero-note" aria-hidden="true">✓</span>
 </header>
 <Trainer {groups} route={block.test} mode="test" />
 <div class="finish-row">
-  <a class="quiet-link" href={coursePath('media/pdf/' + block.test + '-test.pdf')} target="_blank" rel="noopener">Открыть исходный PDF с условиями ↗</a>
-  <a class="button button-outline" href={studyUrl(skillUrl(block.skill))}>К практике навыков <span aria-hidden="true">→</span></a>
+  <ExternalLink href={coursePath('media/pdf/' + block.test + '-test.pdf')}>Открыть исходный PDF с условиями</ExternalLink>
+  <a class="button button-outline" href={studyUrl(skillUrl(block.skill))}>К практике навыков</a>
 </div>

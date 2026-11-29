@@ -41,6 +41,7 @@ const empty = (): Progress => ({
   version: 1, updatedAt: 0, completedLessons: [],
   cursors: {}, attempts: {}, review: {}, test: { at: 0, value: { answers: {}, submitted: false } },
 });
+export { empty as createEmptyProgress };
 let unsaved: Progress | undefined;
 
 const object = (value: unknown): value is Record<string, unknown> =>

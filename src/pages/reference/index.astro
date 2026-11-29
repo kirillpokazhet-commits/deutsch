@@ -1,4 +1,6 @@
 ---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { coursePath, lessonUrl } from '../../lib/paths';
@@ -30,18 +32,22 @@ const entries: Entry[] = [...grammar, ...words, ...drills, ...government];
 const index = JSON.stringify(entries).replaceAll('<', '\\u003c');
 ---
 <Layout title="Справочник" active="reference">
-  <div class="breadcrumbs"><a href={coursePath()}>Сегодня</a><span aria-hidden="true">/</span><span>Справочник</span></div>
+  <Breadcrumbs items={[{ label: 'Сегодня', href: coursePath() }, { label: 'Справочник' }]} />
   <header class="lesson-hero"><div><h1>Справочник<span>.</span></h1><p>Найдите правило, форму глагола или разговорное выражение.</p></div></header>
   <section class="panel reference-search" aria-labelledby="search-title">
     <h2 id="search-title">Поиск по материалам</h2>
     <form role="search" id="reference-search">
-      <label for="reference-query">Слово или тема</label>
-      <input id="reference-query" name="q" type="search" placeholder="Например, Akkusativ или gefahren" />
-      <label for="reference-filter">Искать в</label>
-      <select id="reference-filter" name="kind">
-        <option value="">Все материалы</option>
-        {['Правило', 'Глагол', 'Разговор', 'Управление'].map(kind => <option value={kind}>{kind}</option>)}
-      </select>
+      <div class="form-field search-field">
+        <label for="reference-query">Слово или тема</label>
+        <input id="reference-query" name="q" type="search" placeholder="Например, Akkusativ или gefahren" />
+      </div>
+      <div class="form-field">
+        <label for="reference-filter">Искать в</label>
+        <select id="reference-filter" name="kind">
+          <option value="">Все материалы</option>
+          {['Правило', 'Глагол', 'Разговор', 'Управление'].map(kind => <option value={kind}>{kind}</option>)}
+        </select>
+      </div>
       <button class="button button-dark" type="submit">Найти</button>
     </form>
     <p class="muted" id="reference-status" role="status"></p>
@@ -50,8 +56,8 @@ const index = JSON.stringify(entries).replaceAll('<', '\\u003c');
   <section class="panel practice-panel">
     <h2>Неправильные глаголы</h2>
     <ul class="resource-links">
-      <li><a class="quiet-link" href={coursePath('media/pdf/verbs-2.pdf')} target="_blank" rel="noopener">Основной список ↗</a></li>
-      <li><a class="quiet-link" href={coursePath('media/pdf/verbs-1.pdf')} target="_blank" rel="noopener">Расширенный список ↗</a></li>
+      <li><ExternalLink href={coursePath('media/pdf/verbs-2.pdf')}>Основной список</ExternalLink></li>
+      <li><ExternalLink href={coursePath('media/pdf/verbs-1.pdf')}>Расширенный список</ExternalLink></li>
     </ul>
   </section>
   <section class="panel practice-panel">

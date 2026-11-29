@@ -6,19 +6,6 @@ const screenSelect = document.querySelector<HTMLSelectElement>('#screen')!;
 const compareSelect = document.querySelector<HTMLSelectElement>('#compare')!;
 const syncButton = document.querySelector<HTMLButtonElement>('#sync')!;
 
-function feedbackStyling(doc: Document) {
-  for (const result of doc.querySelectorAll<HTMLElement>('[data-guided-result]')) {
-    const reflect = () => {
-      // Read the player's displayed result without repeating its answer evaluation.
-      const text = result.textContent?.trim();
-      result.dataset.designResult = text === 'Верно' ? 'correct' :
-        text === 'Сравните с образцом' ? 'compare' : text ? 'incorrect' : '';
-    };
-    new MutationObserver(reflect).observe(result, { childList: true, characterData: true, subtree: true });
-    reflect();
-  }
-}
-
 function createPreview(id: string) {
   const section = document.querySelector<HTMLElement>('[data-preview="' + id + '"]')!;
   const frame = section.querySelector<HTMLIFrameElement>('iframe')!;
@@ -35,9 +22,6 @@ function createPreview(id: string) {
     sheet.id = 'design-lab-style';
     sheet.textContent = previewCss;
     doc.head.append(sheet);
-    // Use the visible brand text as the accessible name in the preview.
-    doc.querySelector('.site-header .brand')?.removeAttribute('aria-label');
-    feedbackStyling(doc);
 
     const view = doc.defaultView;
     const target = view && doc.getElementById(view.location.hash.slice(1));

@@ -7,8 +7,9 @@ const first = topics.find(topic => topic.number === 1)!;
 const data = JSON.stringify(topics).replaceAll('<', '\\u003c');
 ---
 <Layout title="Сегодня" active="today">
+  <div class="today-layout">
   <h1 class="page-title">Сегодня</h1>
-  <section class="panel today-panel" aria-labelledby="today-topic">
+  <section class="today-panel" aria-labelledby="today-topic">
     <p class="muted" id="today-place">Урок 1 · Первые фразы</p>
     <h2 id="today-topic">{first.title}</h2>
     <p id="today-goal">{first.goal}</p>
@@ -17,7 +18,7 @@ const data = JSON.stringify(topics).replaceAll('<', '\\u003c');
       <a class="button button-outline" id="route" href={coursePath('course/')}>Выбрать тему</a>
     </div>
   </section>
-  <section class="panel today-panel" aria-labelledby="today-progress-title">
+  <section class="today-panel" aria-labelledby="today-progress-title">
     <h2 id="today-progress-title">Прогресс</h2>
     <p id="today-progress">Первые фразы · пройдено 0 из 8 уроков</p>
     <p class="muted" id="overall">Всего пройдено <strong id="completed-count">0</strong> из 50 уроков</p>
@@ -26,6 +27,7 @@ const data = JSON.stringify(topics).replaceAll('<', '\\u003c');
       <p class="muted" id="review-caption"></p>
     </div>
   </section>
+  </div>
   <script is:inline type="application/json" id="today-topics" set:html={data}></script>
 </Layout>
 <script>

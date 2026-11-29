@@ -1,5 +1,5 @@
-/* Deutschkurs · Swiss Modernism. Проект для согласования в docs/design.
-   Канонические значения спецификации. Файл ещё не подключён к приложению. */
+/* Deutschkurs · Swiss Modernism. Канонические токены.
+   Правила применения и проверенные сочетания описаны в docs/design/DESIGN.md. */
 :root {
   /* Примитивы · цвета */
   --ds-p-color-neutral-0: #FFFFFF;

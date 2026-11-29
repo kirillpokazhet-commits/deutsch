@@ -1,9 +1,10 @@
 ---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Layout from '../../layouts/Layout.astro';
 import { coursePath } from '../../lib/paths';
 ---
-<Layout title="Данные прогресса">
-  <div class="breadcrumbs"><a href={coursePath()}>Мой маршрут</a><span aria-hidden="true">/</span><span>Данные прогресса</span></div>
+<Layout title="Данные прогресса" active="none">
+  <Breadcrumbs items={[{ label: 'Мой маршрут', href: coursePath() }, { label: 'Данные прогресса' }]} />
   <header class="lesson-hero">
     <div><p class="eyebrow">НАСТРОЙКИ</p><h1>Данные прогресса<span>.</span></h1><p>Прогресс хранится в текущем браузере. Скачайте копию, чтобы перенести её на другое устройство.</p></div>
   </header>

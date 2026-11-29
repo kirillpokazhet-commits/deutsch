@@ -1,4 +1,5 @@
 ---
+import ExternalLink from './ExternalLink.astro';
 import { coursePath } from '../lib/paths';
 import type { conversation } from '../lib/conversation';
 interface Props { entry: typeof conversation[number]; }
@@ -10,7 +11,7 @@ const { entry } = Astro.props;
   <p>{entry.prompt}</p>
   <details class="model"><summary>Показать пример</summary><p lang="de">{entry.model}</p></details>
   <div class="action-row resource-links">
-    <a class="quiet-link" href={coursePath('media/pdf/conversation-' + entry.id + '.pdf')} target="_blank" rel="noopener">Упражнения и ключ ↗</a>
-    {entry.video && <a class="quiet-link" href={entry.video} target="_blank" rel="noopener">Видео из курса ↗</a>}
+    <ExternalLink href={coursePath('media/pdf/conversation-' + entry.id + '.pdf')}>Упражнения и ключ</ExternalLink>
+    {entry.video && <ExternalLink href={entry.video}>Видео из курса</ExternalLink>}
   </div>
 </article>

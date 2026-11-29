@@ -1,4 +1,6 @@
 ---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Trainer from '../../components/Trainer.astro';
@@ -26,7 +28,11 @@ const nextUrl = number === block.last ? studyUrl(testUrl(block.test)) : studyLes
 const key = (sourceKeys as Record<string, string>)[String(number)];
 ---
 <Layout title={title} active="course">
-  <div class="breadcrumbs"><a href={coursePath('course/#block-' + block.first)}>Курс</a><span aria-hidden="true">/</span><span>{block.title}</span><span aria-hidden="true">/</span><span>Урок {number} из {lessonCount}</span></div>
+  <Breadcrumbs items={[
+    { label: 'Курс', href: coursePath('course/#block-' + block.first) },
+    { label: block.title },
+    { label: `Урок ${number} из ${lessonCount}` },
+  ]} />
   <header class="lesson-hero">
     <div><p class="eyebrow">УРОК {String(number).padStart(2,'0')}</p><h1>{title}<span>.</span></h1><p>{goal}</p></div>
     {sets.length > 0 && <a class="button button-dark" href="#guided" data-start-guided>К практике</a>}
@@ -36,7 +42,7 @@ const key = (sourceKeys as Record<string, string>)[String(number)];
   </nav>
   <div class="lesson-grid">
     <article class="panel text-content" id="theory" tabindex="-1">
-      <div class="panel-head"><h2>Теория</h2><a class="quiet-link" href={coursePath('media/pdf/lesson-' + number + '.pdf')} target="_blank" rel="noopener">Исходный PDF ↗</a></div>
+      <div class="panel-head"><h2>Теория</h2><ExternalLink href={coursePath('media/pdf/lesson-' + number + '.pdf')}>Исходный PDF</ExternalLink></div>
       <p class="section-note">{subtitle}</p>
       <Content />
       {sets.length > 0 && <p class="resource-links"><a class="quiet-link" href="#guided">Вернуться к практике</a></p>}
@@ -62,19 +68,21 @@ const key = (sourceKeys as Record<string, string>)[String(number)];
     <div class="finish-row">
       <button class="button button-dark" id="finish-lesson" data-lesson={number}>Отметить урок пройденным</button>
       <p class="muted" id="finish-status" role="status"></p>
-      <a class="button button-outline" href={nextUrl}>{number === 8 ? 'К белому тесту' : number === block.last ? 'К контрольной' : 'Следующий урок'} <span aria-hidden="true">→</span></a>
+      <a class="button button-outline" href={nextUrl}>{number === 8 ? 'К белому тесту' : number === block.last ? 'К контрольной' : 'Следующий урок'}</a>
     </div>
   </section>
 </Layout>
 <script>
   import { loadProgress, saveProgress } from '../../lib/progress';
+  import { prepareReadingTables } from '../../lib/reading-tables';
+  prepareReadingTables(document.querySelector<HTMLElement>('#theory')!);
   const finish = document.querySelector<HTMLButtonElement>('#finish-lesson')!;
   const status = document.querySelector<HTMLElement>('#finish-status')!;
   const n = Number(finish.dataset.lesson);
   function render() {
     const completed = loadProgress().completedLessons.includes(n);
     finish.disabled = completed;
-    finish.textContent = completed ? '✓ Урок пройден' : 'Отметить урок пройденным';
+    finish.textContent = completed ? 'Урок пройден' : 'Отметить урок пройденным';
   }
   const progress = loadProgress();
   const explicitStart = new URLSearchParams(location.search).get('study') === '1';

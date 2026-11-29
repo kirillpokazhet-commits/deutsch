@@ -56,11 +56,13 @@ const lessons = (await getCollection('lessons')).map(lesson => lesson.data).sort
   function render() {
     const progress = loadProgress();
     const completed = new Set(progress.completedLessons);
+    const active = Number(progress.lastLocation?.route);
     for (const link of document.querySelectorAll<HTMLElement>('[data-course-lesson]')) {
       const number = Number(link.dataset.courseLesson);
       const started = progress.cursors['guided-' + number] || progress.cursors[String(number)];
       const label = completed.has(number) ? 'Пройден' : started ? 'Начат' : '';
       link.querySelector('[data-lesson-status]')!.textContent = label;
+      link.dataset.lessonState = completed.has(number) ? 'completed' : active === number ? 'current' : '';
     }
     for (const block of blocks) {
       const panel = document.querySelector<HTMLDetailsElement>('#block-' + block.first)!;
@@ -72,7 +74,6 @@ const lessons = (await getCollection('lessons')).map(lesson => lesson.data).sort
       if (skillDone(skillWork(progress, block.skill))) panel.querySelector('[data-skill-status]')!.textContent = 'Практика завершена';
     }
     const requested = location.hash.match(/^#block-(\d+)$/)?.[1];
-    const active = Number(progress.lastLocation?.route);
     const selected = requested ?? blocks.find(block => active >= block.first && active <= block.last)?.first.toString();
     if (selected) {
       const panel = document.querySelector<HTMLDetailsElement>('#block-' + selected);

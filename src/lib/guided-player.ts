@@ -1,8 +1,11 @@
 import { isCorrect, restoreSelection, selectionSize, solution, type GuidedTask, type PracticeSet } from './guided';
-import { dueReviewIds, loadProgress, saveProgress, studyWork, updateGuidedReview, type GuidedResponse } from './progress';
+import { createEmptyProgress, dueReviewIds, loadProgress, saveProgress, studyWork, updateGuidedReview, type GuidedResponse, type Progress } from './progress';
 import { lessonUrl } from './paths';
 
 export function startGuidedPractice(root: HTMLElement) {
+  const preview = root.hasAttribute('data-guided-preview') ? createEmptyProgress() : undefined;
+  const load = () => preview ?? loadProgress();
+  const persist = (state: Progress) => preview ? true : saveProgress(state);
   const get = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>('[data-' + name + ']')!;
   const button = (name: string) => get<HTMLButtonElement>('guided-' + name);
   const sets: PracticeSet[] = JSON.parse(get('sets').textContent ?? '[]');
@@ -29,11 +32,11 @@ export function startGuidedPractice(root: HTMLElement) {
   let currentAudio: string | undefined;
 
   if (review) {
-    const progress = loadProgress();
+    const progress = load();
     const all = sets.flatMap(set => set.tasks);
     let saved: { ids: string[]; index: number; answers: Record<string, GuidedResponse> } | undefined;
     try {
-      const raw = JSON.parse(sessionStorage.getItem(reviewKey) ?? 'null');
+      const raw = JSON.parse(preview ? 'null' : sessionStorage.getItem(reviewKey) ?? 'null');
       if (raw && Array.isArray(raw.ids) && raw.ids.length > 0 && raw.ids.length <= 5 &&
         Number.isInteger(raw.index) && raw.index >= 0 && raw.index < raw.ids.length) saved = raw;
     } catch {
@@ -66,7 +69,7 @@ export function startGuidedPractice(root: HTMLElement) {
   }
 
   if (!sets[0]?.tasks.length) {
-    const next = Math.min(...Object.values(loadProgress().study?.schedule ?? {}).map(({ value }) => value.due)
+    const next = Math.min(...Object.values(load().study?.schedule ?? {}).map(({ value }) => value.due)
       .filter(due => due > Date.now()));
     if (review && Number.isFinite(next)) {
       const date = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long' }).format(next);
@@ -76,7 +79,7 @@ export function startGuidedPractice(root: HTMLElement) {
     return;
   }
 
-  const cursor = loadProgress().cursors;
+  const cursor = load().cursors;
   let setIndex = Math.max(0, sets.findIndex(set => set.id === cursor[activeSet]?.value));
   let index = 0;
   const currentSet = () => sets[setIndex];
@@ -87,7 +90,7 @@ export function startGuidedPractice(root: HTMLElement) {
 
   function save(storeAnswer = false) {
     const task = current();
-    const state = loadProgress();
+    const state = load();
     const at = Date.now();
     if (!review) {
       state.cursors[activeSet] = { at, value: currentSet().id };
@@ -108,9 +111,9 @@ export function startGuidedPractice(root: HTMLElement) {
         }
       }
     }
-    const saved = saveProgress(state);
+    const saved = persist(state);
     let reviewSaved = true;
-    if (review) {
+    if (review && !preview) {
       try {
         if (task) sessionStorage.setItem(reviewKey, JSON.stringify({
           ids: currentSet().tasks.map(entry => entry.id), index, answers: Object.fromEntries(reviewed),
@@ -125,7 +128,7 @@ export function startGuidedPractice(root: HTMLElement) {
 
   function restore() {
     const task = current();
-    const previous = task ? (review ? reviewed.get(task.id) : loadProgress().study?.responses[task.id]?.value) : undefined;
+    const previous = task ? (review ? reviewed.get(task.id) : load().study?.responses[task.id]?.value) : undefined;
     selection = previous ? restoreSelection(task, previous.selection) : [];
     checked = Boolean(previous?.checked && task && selection.length === selectionSize(task));
   }
@@ -136,7 +139,7 @@ export function startGuidedPractice(root: HTMLElement) {
       restore();
       return;
     }
-    const saved = loadProgress().cursors[setCursor()]?.value;
+    const saved = load().cursors[setCursor()]?.value;
     index = saved === 'summary' ? currentSet().tasks.length :
       Math.max(0, currentSet().tasks.findIndex(task => task.id === saved));
     restore();
@@ -207,7 +210,7 @@ export function startGuidedPractice(root: HTMLElement) {
     summary.hidden = Boolean(task);
     if (!task) {
       renderAudio();
-      const state = loadProgress();
+      const state = load();
       const answers = currentSet().tasks.map(entry => review ? reviewed.get(entry.id) : state.study?.responses[entry.id]?.value);
       const answered = answers.filter(answer => answer?.checked).length;
       const correct = currentSet().tasks.filter((entry, i) => answers[i]?.checked && isCorrect(entry, answers[i]!.selection)).length;
@@ -234,13 +237,14 @@ export function startGuidedPractice(root: HTMLElement) {
     feedback.hidden = !checked;
     if (checked) {
       const correct = isCorrect(task, selection);
+      feedback.dataset.feedbackState = correct ? 'success' : task.kind === 'order' ? 'warning' : 'error';
       result.textContent = correct ? 'Верно' : task.kind === 'order' ? 'Сравните с образцом' : 'Проверьте ответ';
       get('guided-solution').textContent = solution(task);
       get('guided-explanation').textContent = task.explanation;
       get<HTMLAnchorElement>('guided-rule').href = review ? lessonUrl(task.lesson) + '#theory' : '#theory';
       button('retry').hidden = correct;
       button('mark').hidden = review || !correct;
-      button('mark').disabled = loadProgress().review[task.id]?.value === true;
+      button('mark').disabled = load().review[task.id]?.value === true;
       button('mark').textContent = button('mark').disabled ? 'Добавлено в повторение' : 'Добавить в повторение';
     }
     if (focus) prompt.focus();
@@ -290,10 +294,10 @@ export function startGuidedPractice(root: HTMLElement) {
     result.focus();
   });
   button('mark').addEventListener('click', () => {
-    const state = loadProgress();
+    const state = load();
     const task = current()!;
     state.review[task.id] = { at: Date.now(), value: true };
-    get('guided-storage').hidden = saveProgress(state);
+    get('guided-storage').hidden = persist(state);
     render();
     button('next').focus();
   });
@@ -313,11 +317,12 @@ export function startGuidedPractice(root: HTMLElement) {
     });
     button('more').addEventListener('click', () => switchSet(setIndex + 1));
     button('back').addEventListener('click', () => {
-      const responses = loadProgress().study?.responses;
+      const responses = load().study?.responses;
       move(Math.max(0, currentSet().tasks.findIndex(task => !responses?.[task.id]?.value.checked)));
     });
     button('finish').addEventListener('click', () => {
-      document.querySelector<HTMLButtonElement>('#finish-lesson')?.click();
+      if (preview) preview.completedLessons.push(Number(lesson));
+      else document.querySelector<HTMLButtonElement>('#finish-lesson')?.click();
       render();
     });
     // Returning from the explanation keeps the feedback on screen.
